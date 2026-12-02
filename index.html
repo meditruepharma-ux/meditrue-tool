@@ -35,7 +35,7 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.5;
       padding-bottom: 40px;
     }
 
@@ -75,17 +75,17 @@
 
     .header p {
       font-size: 13px;
-      opacity: 0.9;
+      opacity: 0.92;
       margin-top: 3px;
     }
 
-    /* Navigation Tabs */
+    /* Navigation Tabs (2x2 clean mobile grid) */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 6px;
       background: #e2e8f0;
-      padding: 5px;
+      padding: 6px;
       border-radius: 12px;
       margin-bottom: 12px;
     }
@@ -96,7 +96,7 @@
       color: var(--muted);
       font-size: 13px;
       font-weight: 600;
-      padding: 10px 6px;
+      padding: 10px 8px;
       border-radius: 9px;
       cursor: pointer;
       transition: all 0.18s ease;
@@ -127,14 +127,20 @@
       border: 1px solid #e2e8f0;
     }
 
+    .card.guide-highlight {
+      border: 2px solid var(--primary);
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.14);
+    }
+
     .card-title {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--primary-dark);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .form-grid {
@@ -145,10 +151,6 @@
 
     .form-group {
       margin-bottom: 10px;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
     }
 
     label {
@@ -252,6 +254,45 @@
       border-radius: 8px;
     }
 
+    /* Patient Guide Lists */
+    .guide-list {
+      list-style: none;
+      margin-top: 6px;
+    }
+
+    .guide-list li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 9px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .guide-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .guide-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.3;
+    }
+
+    .guide-tag {
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
     /* Buttons */
     .btn-whatsapp {
       width: 100%;
@@ -282,8 +323,8 @@
       color: var(--text);
       border: none;
       border-radius: 9px;
-      padding: 8px 12px;
-      font-size: 12.5px;
+      padding: 7px 11px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -303,7 +344,7 @@
     .admin-toggle {
       display: inline-block;
       margin-top: 10px;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--accent);
       text-decoration: underline;
       cursor: pointer;
@@ -341,14 +382,15 @@
   <header class="header">
     <div class="header-badge" id="clinicBadge">Chair-Side Clinical Utility</div>
     <h1 id="clinicTitle">Women's Care &amp; Fertility Assistant</h1>
-    <p id="clinicSubtitle">Instant Antenatal, PCOS &amp; Ovulation Calculator</p>
+    <p id="clinicSubtitle">Instant Antenatal, PCOS, Ovulation &amp; Patient Guides</p>
   </header>
 
   <!-- Navigation Tabs -->
   <nav class="tabs" role="tablist">
-    <button class="tab-btn active" onclick="switchTab('anc', this)">Antenatal &amp; Scans</button>
-    <button class="tab-btn" onclick="switchTab('pcos', this)">PCOS &amp; Metabolic</button>
-    <button class="tab-btn" onclick="switchTab('ovul', this)">Ovulation &amp; hCG</button>
+    <button class="tab-btn active" id="tab-anc" onclick="switchTab('anc')">Antenatal &amp; Scans</button>
+    <button class="tab-btn" id="tab-pcos" onclick="switchTab('pcos')">PCOS &amp; Metabolic</button>
+    <button class="tab-btn" id="tab-ovul" onclick="switchTab('ovul')">Ovulation &amp; hCG</button>
+    <button class="tab-btn" id="tab-guides" onclick="switchTab('guides')">Patient Guides</button>
   </nav>
 
   <!-- TAB 1: ANTENATAL & SCAN WINDOW CALCULATOR -->
@@ -406,7 +448,7 @@
       </div>
 
       <button class="btn-whatsapp" onclick="shareANCWhatsApp()">
-        Share Antenatal Care Slip on WhatsApp
+        Share Antenatal Slip + Trimester Guide
       </button>
     </div>
   </section>
@@ -459,7 +501,7 @@
       </div>
 
       <button class="btn-whatsapp" onclick="sharePCOSWhatsApp()">
-        Share PCOS Wellness Guide on WhatsApp
+        Share PCOS Summary + Diet Guide
       </button>
     </div>
   </section>
@@ -506,7 +548,60 @@
       </div>
 
       <button class="btn-whatsapp" onclick="shareOvulWhatsApp()">
-        Share Fertility Window on WhatsApp
+        Share Fertility Dates + Preconception Guide
+      </button>
+    </div>
+  </section>
+
+  <!-- TAB 4: BUILT-IN PATIENT EDUCATION GUIDES -->
+  <section id="panel-guides" class="panel">
+    <!-- Guide 1: Antenatal -->
+    <div class="card" id="guide-anc">
+      <div class="card-title">
+        <span>1. Pregnancy Trimester &amp; Nutrition Guide</span>
+        <span class="guide-tag">Antenatal Care</span>
+      </div>
+      <ul class="guide-list">
+        <li><strong>Trimester 1 (Weeks 1–13):</strong> Focus on active folate (L-methylfolate) and B-vitamins to support early neural tube formation. Eat small, frequent dry meals if morning nausea occurs, and complete your NT/NB ultrasound between 11 and 13+6 weeks.</li>
+        <li><strong>Trimester 2 (Weeks 14–27):</strong> Baby's brain and bones grow rapidly. Include daily protein (dal, paneer, sprouts, curd, or eggs), choline, DHA, and iron-rich foods. Complete your Anomaly Scan (18–20 weeks) and GDM sugar check (24–28 weeks).</li>
+        <li><strong>Trimester 3 (Weeks 28–40):</strong> Stay well hydrated, sleep on your left side, and maintain adequate magnesium and mineral intake to ease nighttime calf cramps and support restful sleep.</li>
+        <li><strong>Daily Tablet Tip:</strong> Take iron supplements separately from tea, coffee, or milk by at least 2 hours for maximum absorption.</li>
+      </ul>
+      <button class="btn-secondary" style="margin-top: 10px; width: 100%;" onclick="shareGuideOnly('anc', 'Pregnancy Trimester & Nutrition Guide')">
+        Send Only This Pregnancy Guide on WhatsApp
+      </button>
+    </div>
+
+    <!-- Guide 2: PCOS -->
+    <div class="card" id="guide-pcos">
+      <div class="card-title">
+        <span>2. PCOS &amp; Insulin Balance Lifestyle</span>
+        <span class="guide-tag">PCOS Care</span>
+      </div>
+      <ul class="guide-list">
+        <li><strong>Build a Balanced Indian Plate:</strong> Never eat refined carbs alone. Pair chapati or rice with dal, curd, paneer, or vegetables to slow down sugar absorption and reduce insulin spikes.</li>
+        <li><strong>15-Minute Post-Meal Walk:</strong> A brisk 10–15 minute walk right after lunch and dinner helps muscles absorb blood glucose naturally without extra insulin.</li>
+        <li><strong>Why Consistency Matters:</strong> Ovarian follicles take roughly 90 days to mature. Daily nutrition, regular sleep before 11 PM, and consistent insulin-sensitizing supplementation work together over 3–6 months to restore regular cycles.</li>
+        <li><strong>Cut Hidden Sugars:</strong> Replace packaged juices, biscuits, and sugary tea with whole fruits, soaked nuts, buttermilk, or cinnamon water.</li>
+      </ul>
+      <button class="btn-secondary" style="margin-top: 10px; width: 100%;" onclick="shareGuideOnly('pcos', 'PCOS & Insulin Balance Lifestyle Guide')">
+        Send Only This PCOS Guide on WhatsApp
+      </button>
+    </div>
+
+    <!-- Guide 3: Preconception & Fertility -->
+    <div class="card" id="guide-ovul">
+      <div class="card-title">
+        <span>3. Preconception &amp; Fertility Checklist</span>
+        <span class="guide-tag">Fertility Care</span>
+      </div>
+      <ul class="guide-list">
+        <li><strong>The 90-Day Preparation Window:</strong> Both egg maturation and sperm development take about 75–90 days. Starting prenatal folate, antioxidants, and clean nutrition 3 months before conception builds healthier embryos.</li>
+        <li><strong>Timing Your Fertile Window:</strong> Conception is most likely during the 5 days leading up to and including ovulation day. Avoid taking pregnancy tests before your scheduled Beta-hCG or missed-period date to prevent false negatives.</li>
+        <li><strong>Equal Focus on Partner Health:</strong> Avoiding smoking, alcohol, late-night screen stress, and tight heat exposure helps protect sperm motility and DNA quality.</li>
+      </ul>
+      <button class="btn-secondary" style="margin-top: 10px; width: 100%;" onclick="shareGuideOnly('ovul', 'Preconception & Fertility Checklist')">
+        Send Only This Fertility Guide on WhatsApp
       </button>
     </div>
   </section>
@@ -515,150 +610,11 @@
   <footer class="footer">
     <div>Patient Awareness &amp; Clinical Utility Initiative by</div>
     <div><strong>Meditrue Pharmaceuticals</strong></div>
-    <button class="admin-toggle" onclick="toggleAdminBox()">Personalize Link for a Doctor</button>
+    <button class="admin-toggle" id="adminToggleBtn" onclick="toggleAdminBox()">Personalize Link for a Doctor</button>
 
     <!-- Built-in Doctor Link Generator for Field Use -->
     <div class="admin-box" id="adminBox">
       <div class="card-title" style="margin-bottom: 8px; font-size: 14px;">Generate Custom Doctor URL</div>
       <div class="form-group">
         <label for="genDrName">Doctor or Clinic Name</label>
-        <input type="text" id="genDrName" placeholder="e.g. Dr. Kulkarni Maternity Home" oninput="buildCustomUrl()" />
-      </div>
-      <div class="form-group">
-        <label for="genPortalUrl">Patient Education Portal Link (Google Drive / QR URL)</label>
-        <input type="text" id="genPortalUrl" oninput="buildCustomUrl()" />
-      </div>
-      <div class="form-group">
-        <label for="genOutputUrl">Ready-to-Share Personalized Link</label>
-        <input type="text" id="genOutputUrl" readonly />
-      </div>
-      <button class="btn-whatsapp" style="min-height: 40px; font-size: 13.5px; margin-top: 6px;" onclick="copyCustomUrl()">
-        Copy Personalized Link
-      </button>
-      <div class="copy-feedback" id="copyFeedback">Link copied! Paste directly into Doctor's WhatsApp.</div>
-    </div>
-  </footer>
-</div>
-
-<script>
-  // =========================================================================
-  // CONFIGURATION: Replace the URL below with your Meditrue Google Drive
-  // Patient Education Portal link once ready.
-  // =========================================================================
-  const DEFAULT_PORTAL_URL = "https://drive.google.com/";
-
-  let activeDoctorName = "";
-  let activePortalUrl = DEFAULT_PORTAL_URL;
-
-  // Date Helpers (Local noon avoids UTC/IST off-by-one shifts)
-  function parseLocalDate(dateStr) {
-    if (!dateStr) return null;
-    const [y, m, d] = dateStr.split("-").map(Number);
-    return new Date(y, m - 1, d, 12, 0, 0);
-  }
-
-  function toInputDateStr(dateObj) {
-    const y = dateObj.getFullYear();
-    const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-    const d = String(dateObj.getDate()).padStart(2, "0");
-    return `${y}-${m}-${d}`;
-  }
-
-  function addDays(dateObj, days) {
-    const copy = new Date(dateObj.getTime());
-    copy.setDate(copy.getDate() + days);
-    return copy;
-  }
-
-  function formatDate(dateObj) {
-    return dateObj.toLocaleDateString("en-IN", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric"
-    });
-  }
-
-  function formatShortDate(dateObj) {
-    return dateObj.toLocaleDateString("en-IN", {
-      day: "2-digit",
-      month: "short"
-    });
-  }
-
-  // Initialization from URL Parameters (?dr=... & optional ?portal=...)
-  function initApp() {
-    const params = new URLSearchParams(window.location.search);
-    const drParam = params.get("dr") || params.get("clinic") || params.get("doctor");
-    const portalParam = params.get("portal");
-
-    if (drParam && drParam.trim().length > 0) {
-      activeDoctorName = drParam.trim();
-      document.getElementById("clinicTitle").textContent = activeDoctorName;
-      document.getElementById("clinicSubtitle").textContent = "Women's Care & Fertility Assistant";
-      document.title = `${activeDoctorName} | Clinical Assistant`;
-    }
-
-    if (portalParam && portalParam.trim().length > 0) {
-      activePortalUrl = portalParam.trim();
-    }
-
-    document.getElementById("genPortalUrl").value = activePortalUrl;
-    if (activeDoctorName) {
-      document.getElementById("genDrName").value = activeDoctorName;
-    }
-    buildCustomUrl();
-
-    // Set sensible initial dates so calculators work immediately on load
-    const today = new Date();
-    today.setHours(12, 0, 0, 0);
-    document.getElementById("ancLmp").value = toInputDateStr(addDays(today, -60)); // ~8w4d sample
-    document.getElementById("ovulLmp").value = toInputDateStr(addDays(today, -10));
-
-    calcANC();
-    calcPCOS();
-    calcOvul();
-  }
-
-  function switchTab(tabKey, btnEl) {
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-    btnEl.classList.add("active");
-    document.getElementById(`panel-${tabKey}`).classList.add("active");
-  }
-
-  // -------------------------------------------------------------------------
-  // TAB 1: ANTENATAL & SCAN CALCULATOR
-  // -------------------------------------------------------------------------
-  let ancSummaryData = {};
-
-  function resetAncToday() {
-    const today = new Date();
-    today.setHours(12, 0, 0, 0);
-    document.getElementById("ancLmp").value = toInputDateStr(today);
-    document.getElementById("ancCycle").value = 28;
-    calcANC();
-  }
-
-  function calcANC() {
-    const lmpStr = document.getElementById("ancLmp").value;
-    const cycleLen = parseInt(document.getElementById("ancCycle").value, 10) || 28;
-    const lmp = parseLocalDate(lmpStr);
-    if (!lmp) return;
-
-    const today = new Date();
-    today.setHours(12, 0, 0, 0);
-
-    const cycleAdjustment = cycleLen - 28;
-    const effectiveLmp = addDays(lmp, cycleAdjustment);
-    const edd = addDays(effectiveLmp, 280);
-
-    const diffDays = Math.round((today - effectiveLmp) / (1000 * 60 * 60 * 24));
-    let gaText = "Pre-conception / LMP in future";
-    let trimText = "Not yet pregnant";
-
-    if (diffDays >= 0) {
-      const weeks = Math.floor(diffDays / 7);
-      const days = diffDays % 7;
-      gaText = `${weeks}W ${days}D`;
-      if (weeks < 14) trimText = "Trimester 1 (0–13 wks)";
-      else if (weeks < 28) trimText = "Trime
+        <input type="text" id="genDrName" placeh

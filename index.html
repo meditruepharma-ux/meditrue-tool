@@ -1,620 +1,238 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Women's Care & Fertility Assistant | Meditrue Pharmaceuticals</title>
-  <style>
-    :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --primary-light: #f0fdfa;
-      --accent: #0284c7;
-      --whatsapp: #16a34a;
-      --whatsapp-dark: #15803d;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #cbd5e1;
-      --warn-bg: #fef3c7;
-      --warn-text: #92400e;
-      --danger-bg: #fee2e2;
-      --danger-text: #991b1b;
-      --ok-bg: #dcfce7;
-      --ok-text: #166534;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 40px;
-    }
-
-    .app-container {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 12px;
-    }
-
-    /* Header */
-    .header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #ffffff;
-      padding: 18px 16px;
-      border-radius: 14px;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.18);
-      margin-bottom: 12px;
-    }
-
-    .header-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 3px 8px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    .header h1 {
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1.25;
-    }
-
-    .header p {
-      font-size: 13px;
-      opacity: 0.92;
-      margin-top: 3px;
-    }
-
-    /* Navigation Tabs (2x2 clean mobile grid) */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      background: #e2e8f0;
-      padding: 6px;
-      border-radius: 12px;
-      margin-bottom: 12px;
-    }
-
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 8px;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      text-align: center;
-    }
-
-    .tab-btn.active {
-      background: var(--card);
-      color: var(--primary-dark);
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
-    }
-
-    /* Panels & Cards */
-    .panel {
-      display: none;
-    }
-
-    .panel.active {
-      display: block;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      margin-bottom: 12px;
-      border: 1px solid #e2e8f0;
-    }
-
-    .card.guide-highlight {
-      border: 2px solid var(--primary);
-      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.14);
-    }
-
-    .card-title {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .form-group {
-      margin-bottom: 10px;
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    input[type="date"],
-    input[type="number"],
-    input[type="text"] {
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 16px;
-      color: var(--text);
-      background: #f8fafc;
-    }
-
-    input:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
-    }
-
-    /* Results */
-    .highlight-box {
-      background: var(--primary-light);
-      border: 1px solid #99f6e4;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .highlight-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--primary-dark);
-    }
-
-    .highlight-value {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      margin-top: 3px;
-    }
-
-    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
-    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
-    .badge-danger { background: var(--danger-bg); color: var(--danger-text); }
-    .badge-info { background: #e0f2fe; color: #0369a1; }
-
-    .result-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      padding: 9px 0;
-      border-bottom: 1px dashed #e2e8f0;
-      font-size: 13.5px;
-      gap: 10px;
-    }
-
-    .result-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .result-row span:first-child {
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .result-row span:last-child {
-      font-weight: 700;
-      color: var(--text);
-      text-align: right;
-    }
-
-    .sub-note {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 8px;
-      background: #f8fafc;
-      padding: 8px 10px;
-      border-radius: 8px;
-    }
-
-    /* Patient Guide Lists */
-    .guide-list {
-      list-style: none;
-      margin-top: 6px;
-    }
-
-    .guide-list li {
-      position: relative;
-      padding-left: 16px;
-      margin-bottom: 9px;
-      font-size: 13.5px;
-      color: var(--text);
-    }
-
-    .guide-list li:last-child {
-      margin-bottom: 0;
-    }
-
-    .guide-list li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: var(--primary);
-      font-weight: 800;
-      font-size: 16px;
-      line-height: 1.3;
-    }
-
-    .guide-tag {
-      font-size: 11px;
-      font-weight: 700;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    /* Buttons */
-    .btn-whatsapp {
-      width: 100%;
-      min-height: 48px;
-      background: var(--whatsapp);
-      color: #ffffff;
-      border: none;
-      border-radius: 11px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 12px;
-      box-shadow: 0 3px 10px rgba(22, 163, 74, 0.22);
-      transition: background 0.15s ease;
-    }
-
-    .btn-whatsapp:active,
-    .btn-whatsapp:hover {
-      background: var(--whatsapp-dark);
-    }
-
-    .btn-secondary {
-      background: #e2e8f0;
-      color: var(--text);
-      border: none;
-      border-radius: 9px;
-      padding: 7px 11px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* Footer & Link Generator */
-    .footer {
-      text-align: center;
-      margin-top: 18px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .footer strong {
-      color: var(--primary-dark);
-    }
-
-    .admin-toggle {
-      display: inline-block;
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--accent);
-      text-decoration: underline;
-      cursor: pointer;
-      background: none;
-      border: none;
-    }
-
-    .admin-box {
-      display: none;
-      margin-top: 12px;
-      text-align: left;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .admin-box.open {
-      display: block;
-    }
-
-    .copy-feedback {
-      font-size: 12px;
-      color: var(--whatsapp-dark);
-      font-weight: 600;
-      margin-top: 6px;
-      display: none;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Women's Care & Fertility Assistant | Meditrue Pharmaceuticals</title>
+<style>
+:root{--p:#0f766e;--pd:#115e59;--pl:#f0fdfa;--wa:#16a34a;--bg:#f1f5f9;--c:#fff;--t:#0f172a;--m:#475569;--b:#cbd5e1}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--t);line-height:1.45;padding-bottom:36px}
+.wrap{max-width:520px;margin:0 auto;padding:12px}
+.hdr{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;padding:16px;border-radius:14px;margin-bottom:12px}
+.badge-top{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;background:rgba(255,255,255,.18);padding:3px 8px;border-radius:99px;margin-bottom:5px}
+.hdr h1{font-size:19px;font-weight:700}.hdr p{font-size:12.5px;opacity:.92;margin-top:2px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e2e8f0;padding:6px;border-radius:12px;margin-bottom:12px}
+.tbtn{border:none;background:transparent;color:var(--m);font-size:13px;font-weight:600;padding:10px 6px;border-radius:9px;cursor:pointer}
+.tbtn.on{background:var(--c);color:var(--pd);box-shadow:0 2px 5px rgba(0,0,0,.08)}
+.pnl{display:none}.pnl.on{display:block}
+.card{background:var(--c);border-radius:14px;padding:15px;border:1px solid #e2e8f0;margin-bottom:12px}
+.card.hl{border:2px solid var(--p)}
+.ctitle{font-size:15px;font-weight:700;color:var(--pd);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fg{margin-bottom:10px}
+label{display:block;font-size:12px;font-weight:600;color:var(--m);margin-bottom:4px}
+input{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--b);border-radius:10px;font-size:15px;background:#f8fafc;color:var(--t)}
+.hbox{background:var(--pl);border:1px solid #99f6e4;border-radius:12px;padding:11px 13px;margin:8px 0 10px;display:flex;justify-content:space-between;align-items:center}
+.hlbl{font-size:11.5px;font-weight:600;color:var(--pd)}.hval{font-size:18px;font-weight:800;color:var(--pd)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-top:3px;background:#e0f2fe;color:#0369a1}
+.ok{background:#dcfce7;color:#166534}.warn{background:#fef3c7;color:#92400e}.bad{background:#fee2e2;color:#991b1b}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #e2e8f0;font-size:13px;gap:8px}
+.row:last-child{border:none}.row span:first-child{color:var(--m)}.row span:last-child{font-weight:700;text-align:right}
+.glist{padding-left:16px;font-size:13.5px}.glist li{margin-bottom:8px}
+.btn-wa{width:100%;min-height:46px;background:var(--wa);color:#fff;border:none;border-radius:11px;font-size:14.5px;font-weight:700;cursor:pointer;margin-top:10px}
+.btn-sec{background:#e2e8f0;color:var(--t);border:none;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:600;cursor:pointer}
+.ftr{text-align:center;margin-top:16px;font-size:12px;color:var(--m)}.ftr strong{color:var(--pd)}
+.lnk{margin-top:10px;font-size:13px;font-weight:600;color:#0284c7;text-decoration:underline;background:none;border:none;cursor:pointer}
+.gbox{display:none;margin-top:12px;text-align:left;background:#fff;border:1px solid var(--b);border-radius:12px;padding:13px}
+.gbox.open{display:block}
+.note{font-size:11.5px;color:var(--m);background:#f8fafc;padding:8px;border-radius:8px;margin-top:8px}
+</style>
 </head>
 <body>
-
-<div class="app-container">
-  <!-- Personalized Clinic Header -->
-  <header class="header">
-    <div class="header-badge" id="clinicBadge">Chair-Side Clinical Utility</div>
-    <h1 id="clinicTitle">Women's Care &amp; Fertility Assistant</h1>
-    <p id="clinicSubtitle">Instant Antenatal, PCOS, Ovulation &amp; Patient Guides</p>
+<div class="wrap">
+  <header class="hdr">
+    <div class="badge-top" id="cBadge">Chair-Side Clinical Utility</div>
+    <h1 id="cTitle">Women's Care &amp; Fertility Assistant</h1>
+    <p id="cSub">Instant Antenatal, PCOS, Ovulation &amp; Patient Guides</p>
   </header>
 
-  <!-- Navigation Tabs -->
-  <nav class="tabs" role="tablist">
-    <button class="tab-btn active" id="tab-anc" onclick="switchTab('anc')">Antenatal &amp; Scans</button>
-    <button class="tab-btn" id="tab-pcos" onclick="switchTab('pcos')">PCOS &amp; Metabolic</button>
-    <button class="tab-btn" id="tab-ovul" onclick="switchTab('ovul')">Ovulation &amp; hCG</button>
-    <button class="tab-btn" id="tab-guides" onclick="switchTab('guides')">Patient Guides</button>
+  <nav class="tabs">
+    <button class="tbtn on" id="b-anc" onclick="go('anc')">Antenatal &amp; Scans</button>
+    <button class="tbtn" id="b-pcos" onclick="go('pcos')">PCOS &amp; Metabolic</button>
+    <button class="tbtn" id="b-ovul" onclick="go('ovul')">Ovulation &amp; hCG</button>
+    <button class="tbtn" id="b-guides" onclick="go('guides')">Patient Guides</button>
   </nav>
 
-  <!-- TAB 1: ANTENATAL & SCAN WINDOW CALCULATOR -->
-  <section id="panel-anc" class="panel active">
+  <section id="p-anc" class="pnl on">
     <div class="card">
-      <div class="card-title">
-        <span>Antenatal &amp; Scan Planner</span>
-        <button class="btn-secondary" onclick="resetAncToday()">Reset</button>
+      <div class="ctitle"><span>Antenatal &amp; Scan Planner</span><button class="btn-sec" onclick="rstAnc()">Reset</button></div>
+      <div class="grid2">
+        <div class="fg"><label>Last Menstrual Period (LMP)</label><input type="date" id="ancLmp" onchange="cAnc()"></div>
+        <div class="fg"><label>Cycle Length (Days)</label><input type="number" id="ancCyc" value="28" min="21" max="45" oninput="cAnc()"></div>
       </div>
-      <div class="form-grid">
-        <div class="form-group">
-          <label for="ancLmp">Last Menstrual Period (LMP)</label>
-          <input type="date" id="ancLmp" onchange="calcANC()" />
-        </div>
-        <div class="form-group">
-          <label for="ancCycle">Cycle Length (Days)</label>
-          <input type="number" id="ancCycle" value="28" min="21" max="45" oninput="calcANC()" />
-        </div>
+      <div class="hbox">
+        <div><div class="hlbl">Gestational Age</div><div class="hval" id="rGA">--</div><span class="tag" id="rTrim">Trimester --</span></div>
+        <div style="text-align:right"><div class="hlbl">Expected Delivery (EDD)</div><div class="hval" id="rEDD">--</div></div>
       </div>
-
-      <div id="ancResults" style="margin-top: 8px;">
-        <div class="highlight-box">
-          <div>
-            <div class="highlight-label">Current Gestational Age</div>
-            <div class="highlight-value" id="resGA">--</div>
-            <span class="badge badge-info" id="resTrimester">Trimester --</span>
-          </div>
-          <div style="text-align: right;">
-            <div class="highlight-label">Expected Delivery (EDD)</div>
-            <div class="highlight-value" id="resEDD">--</div>
-          </div>
-        </div>
-
-        <div class="result-row">
-          <span>NT / NB Scan (11 – 13+6 wks)</span>
-          <span id="resNT">--</span>
-        </div>
-        <div class="result-row">
-          <span>Anomaly / TIFFA Scan (18 – 20 wks)</span>
-          <span id="resAnomaly">--</span>
-        </div>
-        <div class="result-row">
-          <span>GDM / OGTT Screening (24 – 28 wks)</span>
-          <span id="resGDM">--</span>
-        </div>
-        <div class="result-row">
-          <span>Growth &amp; Doppler Scan (32 – 36 wks)</span>
-          <span id="resGrowth">--</span>
-        </div>
-      </div>
-
-      <div class="form-group" style="margin-top: 12px; margin-bottom: 0;">
-        <label for="ancPatient">Patient First Name (Optional — leave blank for privacy)</label>
-        <input type="text" id="ancPatient" placeholder="e.g. Sneha" />
-      </div>
-
-      <button class="btn-whatsapp" onclick="shareANCWhatsApp()">
-        Share Antenatal Slip + Trimester Guide
-      </button>
+      <div class="row"><span>NT / NB Scan (11–13+6 wks)</span><span id="rNT">--</span></div>
+      <div class="row"><span>Anomaly / TIFFA Scan (18–20 wks)</span><span id="rAnom">--</span></div>
+      <div class="row"><span>GDM / OGTT Screening (24–28 wks)</span><span id="rGDM">--</span></div>
+      <div class="row"><span>Growth &amp; Doppler (32–36 wks)</span><span id="rGrw">--</span></div>
+      <div class="fg" style="margin-top:10px;margin-bottom:0"><label>Patient First Name (Optional)</label><input type="text" id="ancPt" placeholder="e.g. Sneha"></div>
+      <button class="btn-wa" onclick="wAnc()">Share Antenatal Slip + Trimester Guide</button>
     </div>
   </section>
 
-  <!-- TAB 2: PCOS & METABOLIC RISK QUICK-SCORER -->
-  <section id="panel-pcos" class="panel">
+  <section id="p-pcos" class="pnl">
     <div class="card">
-      <div class="card-title">
-        <span>PCOS &amp; Insulin Resistance Scorer</span>
+      <div class="ctitle"><span>PCOS &amp; Insulin Resistance Scorer</span></div>
+      <div class="grid2">
+        <div class="fg"><label>Weight (kg)</label><input type="number" id="pWt" value="64" step="0.1" oninput="cPcos()"></div>
+        <div class="fg"><label>Height (cm)</label><input type="number" id="pHt" value="156" step="0.5" oninput="cPcos()"></div>
+        <div class="fg"><label>Fasting Glucose (mg/dL)</label><input type="number" id="pGlu" value="96" oninput="cPcos()"></div>
+        <div class="fg"><label>Fasting Insulin (µIU/mL)</label><input type="number" id="pIns" value="14.5" step="0.1" oninput="cPcos()"></div>
       </div>
-      <div class="form-grid">
-        <div class="form-group">
-          <label for="pcosWeight">Weight (kg)</label>
-          <input type="number" id="pcosWeight" value="64" min="30" max="180" step="0.1" oninput="calcPCOS()" />
-        </div>
-        <div class="form-group">
-          <label for="pcosHeight">Height (cm)</label>
-          <input type="number" id="pcosHeight" value="156" min="120" max="210" step="0.5" oninput="calcPCOS()" />
-        </div>
-        <div class="form-group">
-          <label for="pcosGlucose">Fasting Glucose (mg/dL)</label>
-          <input type="number" id="pcosGlucose" value="96" min="40" max="400" step="1" oninput="calcPCOS()" />
-        </div>
-        <div class="form-group">
-          <label for="pcosInsulin">Fasting Insulin (µIU/mL)</label>
-          <input type="number" id="pcosInsulin" value="14.5" min="1" max="150" step="0.1" oninput="calcPCOS()" />
-        </div>
+      <div class="grid2">
+        <div class="hbox" style="flex-direction:column;align-items:flex-start;margin:4px 0"><div class="hlbl">Asian-Indian BMI</div><div class="hval" id="rBMI">--</div><span class="tag warn" id="bBMI">--</span></div>
+        <div class="hbox" style="flex-direction:column;align-items:flex-start;margin:4px 0"><div class="hlbl">HOMA-IR Score</div><div class="hval" id="rHoma">--</div><span class="tag warn" id="bHoma">--</span></div>
       </div>
-
-      <div class="form-grid" style="margin-top: 8px;">
-        <div class="highlight-box" style="flex-direction: column; align-items: flex-start; margin-bottom: 0;">
-          <div class="highlight-label">Asian-Indian BMI</div>
-          <div class="highlight-value" id="resBMI">--</div>
-          <span class="badge badge-warn" id="resBMIBadge">--</span>
-        </div>
-        <div class="highlight-box" style="flex-direction: column; align-items: flex-start; margin-bottom: 0;">
-          <div class="highlight-label">HOMA-IR Score</div>
-          <div class="highlight-value" id="resHOMA">--</div>
-          <span class="badge badge-warn" id="resHOMABadge">--</span>
-        </div>
-      </div>
-
-      <div class="result-row" style="margin-top: 10px;">
-        <span>Ideal Weight Range (BMI 18.5–22.9)</span>
-        <span id="resIdealWt">--</span>
-      </div>
-
-      <div class="sub-note">
-        <strong>Clinical Reference:</strong> Asian-Indian BMI cut-offs: Normal 18.5–22.9, Overweight 23.0–24.9, Obese ≥25.0 kg/m². HOMA-IR ≥2.0 suggests early insulin resistance; ≥3.0 indicates significant insulin resistance.
-      </div>
-
-      <button class="btn-whatsapp" onclick="sharePCOSWhatsApp()">
-        Share PCOS Summary + Diet Guide
-      </button>
+      <div class="row"><span>Ideal Weight (BMI 18.5–22.9)</span><span id="rIdl">--</span></div>
+      <div class="note">Asian-Indian BMI: Normal 18.5–22.9, Overweight 23.0–24.9, Obese ≥25.0. HOMA-IR ≥2.0 indicates early insulin resistance.</div>
+      <button class="btn-wa" onclick="wPcos()">Share PCOS Summary + Diet Guide</button>
     </div>
   </section>
 
-  <!-- TAB 3: OVULATION & BETA-HCG TIMELINE PLANNER -->
-  <section id="panel-ovul" class="panel">
+  <section id="p-ovul" class="pnl">
     <div class="card">
-      <div class="card-title">
-        <span>Ovulation &amp; Beta-hCG Planner</span>
+      <div class="ctitle"><span>Ovulation &amp; Beta-hCG Planner</span></div>
+      <div class="grid2">
+        <div class="fg"><label>First Day of Last Period</label><input type="date" id="ovLmp" onchange="cOvul()"></div>
+        <div class="fg"><label>Cycle Length (Days)</label><input type="number" id="ovCyc" value="28" min="21" max="45" oninput="cOvul()"></div>
       </div>
-      <div class="form-grid">
-        <div class="form-group">
-          <label for="ovulLmp">First Day of Last Period</label>
-          <input type="date" id="ovulLmp" onchange="calcOvul()" />
-        </div>
-        <div class="form-group">
-          <label for="ovulCycle">Average Cycle Length (Days)</label>
-          <input type="number" id="ovulCycle" value="28" min="21" max="45" oninput="calcOvul()" />
-        </div>
+      <div class="hbox">
+        <div><div class="hlbl">Peak Fertile Window</div><div class="hval" id="rFert" style="font-size:15.5px">--</div></div>
+        <div style="text-align:right"><div class="hlbl">Est. Ovulation</div><div class="hval" id="rOv" style="font-size:15.5px">--</div></div>
       </div>
-
-      <div class="highlight-box" style="margin-top: 8px;">
-        <div>
-          <div class="highlight-label">Peak Fertile Window</div>
-          <div class="highlight-value" id="resFertile" style="font-size: 16.5px;">--</div>
-        </div>
-        <div style="text-align: right;">
-          <div class="highlight-label">Est. Ovulation</div>
-          <div class="highlight-value" id="resOvulDay" style="font-size: 16.5px;">--</div>
-        </div>
-      </div>
-
-      <div class="result-row">
-        <span>Earliest Serum Beta-hCG Test</span>
-        <span id="resBetaHCG">--</span>
-      </div>
-      <div class="result-row">
-        <span>Earliest Home Urine Test (UPT)</span>
-        <span id="resUPT">--</span>
-      </div>
-      <div class="result-row">
-        <span>Next Expected Period Date</span>
-        <span id="resNextPeriod">--</span>
-      </div>
-
-      <button class="btn-whatsapp" onclick="shareOvulWhatsApp()">
-        Share Fertility Dates + Preconception Guide
-      </button>
+      <div class="row"><span>Earliest Serum Beta-hCG Test</span><span id="rBhcg">--</span></div>
+      <div class="row"><span>Earliest Home Urine Test (UPT)</span><span id="rUpt">--</span></div>
+      <div class="row"><span>Next Expected Period</span><span id="rNxt">--</span></div>
+      <button class="btn-wa" onclick="wOvul()">Share Fertility Dates + Preconception Guide</button>
     </div>
   </section>
 
-  <!-- TAB 4: BUILT-IN PATIENT EDUCATION GUIDES -->
-  <section id="panel-guides" class="panel">
-    <!-- Guide 1: Antenatal -->
-    <div class="card" id="guide-anc">
-      <div class="card-title">
-        <span>1. Pregnancy Trimester &amp; Nutrition Guide</span>
-        <span class="guide-tag">Antenatal Care</span>
-      </div>
-      <ul class="guide-list">
-        <li><strong>Trimester 1 (Weeks 1–13):</strong> Focus on active folate (L-methylfolate) and B-vitamins to support early neural tube formation. Eat small, frequent dry meals if morning nausea occurs, and complete your NT/NB ultrasound between 11 and 13+6 weeks.</li>
-        <li><strong>Trimester 2 (Weeks 14–27):</strong> Baby's brain and bones grow rapidly. Include daily protein (dal, paneer, sprouts, curd, or eggs), choline, DHA, and iron-rich foods. Complete your Anomaly Scan (18–20 weeks) and GDM sugar check (24–28 weeks).</li>
-        <li><strong>Trimester 3 (Weeks 28–40):</strong> Stay well hydrated, sleep on your left side, and maintain adequate magnesium and mineral intake to ease nighttime calf cramps and support restful sleep.</li>
-        <li><strong>Daily Tablet Tip:</strong> Take iron supplements separately from tea, coffee, or milk by at least 2 hours for maximum absorption.</li>
+  <section id="p-guides" class="pnl">
+    <div class="card" id="g-anc">
+      <div class="ctitle"><span>1. Pregnancy Trimester &amp; Nutrition Guide</span></div>
+      <ul class="glist">
+        <li><strong>Trimester 1 (Weeks 1–13):</strong> Take active folate (L-methylfolate) and B-vitamins daily for neural development. Eat small, dry meals for nausea and complete your NT scan at 11–13+6 weeks.</li>
+        <li><strong>Trimester 2 (Weeks 14–27):</strong> Include daily protein (dal, paneer, curd, sprouts, eggs), choline, DHA, and iron. Complete your Anomaly Scan (18–20 wks) and GDM sugar test (24–28 wks).</li>
+        <li><strong>Trimester 3 (Weeks 28–40):</strong> Stay hydrated, sleep on your left side, and maintain adequate magnesium and mineral intake to ease nighttime calf cramps.</li>
+        <li><strong>Tablet Tip:</strong> Keep a 2-hour gap between iron tablets and tea, coffee, or milk for better absorption.</li>
       </ul>
-      <button class="btn-secondary" style="margin-top: 10px; width: 100%;" onclick="shareGuideOnly('anc', 'Pregnancy Trimester & Nutrition Guide')">
-        Send Only This Pregnancy Guide on WhatsApp
-      </button>
+      <button class="btn-sec" style="width:100%;margin-top:8px" onclick="wGuide('anc','Pregnancy Trimester & Nutrition Guide')">Send This Guide on WhatsApp</button>
     </div>
 
-    <!-- Guide 2: PCOS -->
-    <div class="card" id="guide-pcos">
-      <div class="card-title">
-        <span>2. PCOS &amp; Insulin Balance Lifestyle</span>
-        <span class="guide-tag">PCOS Care</span>
-      </div>
-      <ul class="guide-list">
-        <li><strong>Build a Balanced Indian Plate:</strong> Never eat refined carbs alone. Pair chapati or rice with dal, curd, paneer, or vegetables to slow down sugar absorption and reduce insulin spikes.</li>
-        <li><strong>15-Minute Post-Meal Walk:</strong> A brisk 10–15 minute walk right after lunch and dinner helps muscles absorb blood glucose naturally without extra insulin.</li>
-        <li><strong>Why Consistency Matters:</strong> Ovarian follicles take roughly 90 days to mature. Daily nutrition, regular sleep before 11 PM, and consistent insulin-sensitizing supplementation work together over 3–6 months to restore regular cycles.</li>
-        <li><strong>Cut Hidden Sugars:</strong> Replace packaged juices, biscuits, and sugary tea with whole fruits, soaked nuts, buttermilk, or cinnamon water.</li>
+    <div class="card" id="g-pcos">
+      <div class="ctitle"><span>2. PCOS &amp; Insulin Balance Lifestyle</span></div>
+      <ul class="glist">
+        <li><strong>Balanced Indian Plate:</strong> Pair chapati or rice with dal, curd, paneer, or sabzi so blood sugar rises slowly without insulin spikes.</li>
+        <li><strong>15-Minute Post-Meal Walk:</strong> Walk briskly for 10–15 minutes after lunch and dinner to help muscles absorb glucose naturally.</li>
+        <li><strong>90-Day Consistency:</strong> Egg follicles take ~90 days to mature. Daily nutrition, sleep before 11 PM, and consistent insulin-sensitizing care work over 3–6 months.</li>
       </ul>
-      <button class="btn-secondary" style="margin-top: 10px; width: 100%;" onclick="shareGuideOnly('pcos', 'PCOS & Insulin Balance Lifestyle Guide')">
-        Send Only This PCOS Guide on WhatsApp
-      </button>
+      <button class="btn-sec" style="width:100%;margin-top:8px" onclick="wGuide('pcos','PCOS & Insulin Balance Lifestyle')">Send This Guide on WhatsApp</button>
     </div>
 
-    <!-- Guide 3: Preconception & Fertility -->
-    <div class="card" id="guide-ovul">
-      <div class="card-title">
-        <span>3. Preconception &amp; Fertility Checklist</span>
-        <span class="guide-tag">Fertility Care</span>
-      </div>
-      <ul class="guide-list">
-        <li><strong>The 90-Day Preparation Window:</strong> Both egg maturation and sperm development take about 75–90 days. Starting prenatal folate, antioxidants, and clean nutrition 3 months before conception builds healthier embryos.</li>
-        <li><strong>Timing Your Fertile Window:</strong> Conception is most likely during the 5 days leading up to and including ovulation day. Avoid taking pregnancy tests before your scheduled Beta-hCG or missed-period date to prevent false negatives.</li>
-        <li><strong>Equal Focus on Partner Health:</strong> Avoiding smoking, alcohol, late-night screen stress, and tight heat exposure helps protect sperm motility and DNA quality.</li>
+    <div class="card" id="g-ovul">
+      <div class="ctitle"><span>3. Preconception &amp; Fertility Checklist</span></div>
+      <ul class="glist">
+        <li><strong>90-Day Preparation:</strong> Both egg and sperm maturation take 75–90 days. Starting prenatal folate, antioxidants, and clean nutrition 3 months prior supports healthy conception.</li>
+        <li><strong>Testing Window:</strong> Wait until your scheduled Beta-hCG or missed-period date before testing to avoid false negatives.</li>
+        <li><strong>Partner Health:</strong> Avoiding smoking, alcohol, late nights, and excess heat protects sperm motility and DNA quality.</li>
       </ul>
-      <button class="btn-secondary" style="margin-top: 10px; width: 100%;" onclick="shareGuideOnly('ovul', 'Preconception & Fertility Checklist')">
-        Send Only This Fertility Guide on WhatsApp
-      </button>
+      <button class="btn-sec" style="width:100%;margin-top:8px" onclick="wGuide('ovul','Preconception & Fertility Checklist')">Send This Guide on WhatsApp</button>
     </div>
   </section>
 
-  <!-- Ethical Footer -->
-  <footer class="footer">
+  <footer class="ftr">
     <div>Patient Awareness &amp; Clinical Utility Initiative by</div>
     <div><strong>Meditrue Pharmaceuticals</strong></div>
-    <button class="admin-toggle" id="adminToggleBtn" onclick="toggleAdminBox()">Personalize Link for a Doctor</button>
+    <button class="lnk" id="togBtn" onclick="togGen()">Personalize Link for a Doctor</button>
+    <div class="gbox" id="genBox">
+      <div class="ctitle" style="font-size:14px">Generate Custom Doctor URL</div>
+      <div class="fg"><label>Doctor or Clinic Name</label><input type="text" id="drIn" placeholder="e.g. Dr. Pratibha Chavan - Galaxy Hospital" oninput="mkUrl()"></div>
+      <div class="fg"><label>Ready-to-Share Personalized Link</label><input type="text" id="drOut" readonly></div>
+      <button class="btn-wa" style="min-height:40px;font-size:13.5px;margin-top:4px" onclick="cpUrl()">Copy Personalized Link</button>
+      <div id="cpMsg" style="display:none;color:#15803d;font-size:12px;font-weight:700;margin-top:6px">Copied! Paste into Doctor's WhatsApp.</div>
+    </div>
+  </footer>
+</div>
 
-    <!-- Built-in Doctor Link Generator for Field Use -->
-    <div class="admin-box" id="adminBox">
-      <div class="card-title" style="margin-bottom: 8px; font-size: 14px;">Generate Custom Doctor URL</div>
-      <div class="form-group">
-        <label for="genDrName">Doctor or Clinic Name</label>
-        <input type="text" id="genDrName" placeh
+<script>
+let dr="",A={},P={},O={};
+const $=id=>document.getElementById(id);
+const base=()=>location.origin+location.pathname;
+const gUrl=k=>{const u=new URLSearchParams();if(dr)u.set("dr",dr);if(k)u.set("guide",k);const s=u.toString();return s?base()+"?"+s:base();};
+const pD=s=>{if(!s)return null;const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d,12,0,0);};
+const add=(d,n)=>{const c=new Date(d);c.setDate(c.getDate()+n);return c;};
+const fD=d=>d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+const fS=d=>d.toLocaleDateString("en-IN",{day:"2-digit",month:"short"});
+const inD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+
+function go(k){
+  document.querySelectorAll(".tbtn").forEach(b=>b.classList.remove("on"));
+  document.querySelectorAll(".pnl").forEach(p=>p.classList.remove("on"));
+  if($("b-"+k))$("b-"+k).classList.add("on");
+  if($("p-"+k))$("p-"+k).classList.add("on");
+}
+
+function rstAnc(){const t=new Date();t.setHours(12,0,0,0);$("ancLmp").value=inD(t);$("ancCyc").value=28;cAnc();}
+
+function cAnc(){
+  const lmp=pD($("ancLmp").value),cyc=+$("ancCyc").value||28;if(!lmp)return;
+  const t=new Date();t.setHours(12,0,0,0);
+  const eff=add(lmp,cyc-28),edd=add(eff,280),days=Math.round((t-eff)/864e5);
+  let ga="Pre-conception",tr="Not yet pregnant";
+  if(days>=0){const w=Math.floor(days/7),d=days%7;ga=`${w}W ${d}D`;tr=w<14?"Trimester 1 (0–13 wks)":w<28?"Trimester 2 (14–27 wks)":"Trimester 3 (28–40 wks)";}
+  A={ga,tr,edd:fD(edd),nt:`${fS(add(eff,77))} – ${fD(add(eff,97))}`,anom:`${fS(add(eff,126))} – ${fD(add(eff,140))}`,gdm:`${fS(add(eff,168))} – ${fD(add(eff,196))}`};
+  $("rGA").textContent=ga;$("rTrim").textContent=tr;$("rEDD").textContent=A.edd;
+  $("rNT").textContent=A.nt;$("rAnom").textContent=A.anom;$("rGDM").textContent=A.gdm;$("rGrw").textContent=`${fS(add(eff,224))} – ${fD(add(eff,252))}`;
+}
+
+function cPcos(){
+  const wt=+$("pWt").value,ht=+$("pHt").value,glu=+$("pGlu").value,ins=+$("pIns").value;
+  if(wt>0&&ht>0){
+    const hm=ht/100,bmi=wt/(hm*hm),b=$("bBMI");
+    let cat="Normal",cls="ok";
+    if(bmi<18.5){cat="Underweight";cls="warn";}else if(bmi>=25){cat="Obese";cls="bad";}else if(bmi>=23){cat="Overweight";cls="warn";}
+    $("rBMI").textContent=bmi.toFixed(1)+" kg/m²";b.className="tag "+cls;b.textContent=cat;
+    const idl=`${(18.5*hm*hm).toFixed(1)} – ${(22.9*hm*hm).toFixed(1)} kg`;$("rIdl").textContent=idl;
+    P.bmi=bmi.toFixed(1)+" kg/m² ("+cat+")";P.idl=idl;
+  }
+  if(glu>0&&ins>0){
+    const hm=(glu*ins)/405,hb=$("bHoma");
+    let hcat="Optimal",hcls="ok";if(hm>=3){hcat="Significant IR";hcls="bad";}else if(hm>=2){hcat="Early IR";hcls="warn";}
+    $("rHoma").textContent=hm.toFixed(2);hb.className="tag "+hcls;hb.textContent=hcat;
+    P.homa=hm.toFixed(2)+" ("+hcat+")";
+  }
+}
+
+function cOvul(){
+  const lmp=pD($("ovLmp").value),cyc=+$("ovCyc").value||28;if(!lmp)return;
+  const ov=add(lmp,cyc-14);
+  O={fw:`${fS(add(ov,-4))} – ${fD(add(ov,1))}`,ov:fD(ov),bh:fD(add(ov,11)),up:fD(add(ov,14)),nx:fD(add(lmp,cyc))};
+  $("rFert").textContent=O.fw;$("rOv").textContent=O.ov;$("rBhcg").textContent=O.bh;$("rUpt").textContent=O.up;$("rNxt").textContent=O.nx;
+}
+
+const sendWA=m=>window.open("https://wa.me/?text="+encodeURIComponent(m),"_blank");
+function wAnc(){const p=$("ancPt").value.trim();sendWA(`${p?`Dear *${p}*,`:"Hello,"}\nYour *Antenatal & Scan Schedule*:\n${dr?`*Clinic:* ${dr}\n`:""}• *Stage:* ${A.ga} (${A.tr})\n• *EDD:* ${A.edd}\n• *NT Scan:* ${A.nt}\n• *Anomaly Scan:* ${A.anom}\n• *GDM Sugar Check:* ${A.gdm}\n\n*Read Trimester Diet & Care Guide:*\n${gUrl("anc")}`);}
+function wPcos(){sendWA(`Hello,\nYour *PCOS & Metabolic Summary*:\n${dr?`*Clinic:* ${dr}\n`:""}• *BMI:* ${P.bmi}\n• *Ideal Weight:* ${P.idl}\n• *HOMA-IR:* ${P.homa}\n\n*Read PCOS Lifestyle Guide:*\n${gUrl("pcos")}`);}
+function wOvul(){sendWA(`Hello,\nYour *Fertility & Cycle Dates*:\n${dr?`*Clinic:* ${dr}\n`:""}• *Fertile Window:* ${O.fw}\n• *Est. Ovulation:* ${O.ov}\n• *Beta-hCG Test:* ${O.bh}\n• *Home UPT:* ${O.up}\n\n*Read Preconception Checklist:*\n${gUrl("ovul")}`);}
+function wGuide(k,t){sendWA(`Hello,\n${dr?`Shared by *${dr}*\n`:""}Read your *${t}*:\n${gUrl(k)}`);}
+
+function togGen(){const b=$("genBox");b.classList.toggle("open");if(b.classList.contains("open"))b.scrollIntoView({behavior:"smooth"});}
+function mkUrl(){const n=$("drIn").value.trim(),u=new URLSearchParams();if(n)u.set("dr",n);$("drOut").value=u.toString()?base()+"?"+u.toString():base();}
+function cpUrl(){const el=$("drOut");el.select();el.setSelectionRange(0,99999);if(navigator.clipboard)navigator.clipboard.writeText(el.value);document.execCommand("copy");$("cpMsg").style.display="block";setTimeout(()=>$("cpMsg").style.display="none",3000);}
+
+window.addEventListener("DOMContentLoaded",()=>{
+  const q=new URLSearchParams(location.search),d=q.get("dr"),g=q.get("guide");
+  if(d&&d.trim()){dr=d.trim();$("cTitle").textContent=dr;$("cSub").textContent="Women's Care & Fertility Assistant";$("drIn").value=dr;}
+  mkUrl();
+  const t=new Date();t.setHours(12,0,0,0);
+  $("ancLmp").value=inD(add(t,-60));$("ovLmp").value=inD(add(t,-10));
+  cAnc();cPcos();cOvul();
+  if(g){go("guides");$("cBadge").textContent="Patient Care Guide";$("togBtn").style.display="none";if($("g-"+g))$("g-"+g).classList.add("hl");}
+});
+</script>
+</body>
+</html>

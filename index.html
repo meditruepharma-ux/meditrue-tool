@@ -7,36 +7,38 @@
 <style>
 :root{--p:#0f766e;--pd:#115e59;--pl:#f0fdfa;--wa:#16a34a;--bg:#f1f5f9;--c:#fff;--t:#0f172a;--m:#475569;--b:#cbd5e1}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-body{background:var(--bg);color:var(--t);line-height:1.45;padding-bottom:36px}
-.wrap{max-width:520px;margin:0 auto;padding:12px}
-.hdr{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;padding:16px;border-radius:14px;margin-bottom:12px}
-.badge-top{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;background:rgba(255,255,255,.18);padding:3px 8px;border-radius:99px;margin-bottom:5px}
-.hdr h1{font-size:19px;font-weight:700}.hdr p{font-size:12.5px;opacity:.92;margin-top:2px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e2e8f0;padding:6px;border-radius:12px;margin-bottom:12px}
-.tbtn{border:none;background:transparent;color:var(--m);font-size:13px;font-weight:600;padding:10px 6px;border-radius:9px;cursor:pointer}
-.tbtn.on{background:var(--c);color:var(--pd);box-shadow:0 2px 5px rgba(0,0,0,.08)}
+body{background:var(--bg);color:var(--t);line-height:1.45;padding-bottom:30px}
+.wrap{max-width:520px;margin:0 auto;padding:11px}
+.hdr{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;padding:14px;border-radius:14px;margin-bottom:10px}
+.badge-top{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;background:rgba(255,255,255,.18);padding:3px 8px;border-radius:99px;margin-bottom:4px}
+.hdr h1{font-size:18.5px;font-weight:700}.hdr p{font-size:12px;opacity:.92;margin-top:2px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#e2e8f0;padding:5px;border-radius:12px;margin-bottom:10px}
+.tbtn,.lbtn{border:none;background:transparent;color:var(--m);font-size:13px;font-weight:600;padding:9px 5px;border-radius:9px;cursor:pointer}
+.tbtn.on,.lbtn.on{background:var(--c);color:var(--pd);box-shadow:0 2px 5px rgba(0,0,0,.08)}
+.lbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;background:#e2e8f0;padding:5px;border-radius:10px;margin-bottom:10px}
 .pnl{display:none}.pnl.on{display:block}
-.card{background:var(--c);border-radius:14px;padding:15px;border:1px solid #e2e8f0;margin-bottom:12px}
+.card{background:var(--c);border-radius:14px;padding:13px;border:1px solid #e2e8f0;margin-bottom:10px}
 .card.hl{border:2px solid var(--p)}
-.ctitle{font-size:15px;font-weight:700;color:var(--pd);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fg{margin-bottom:10px}
-label{display:block;font-size:12px;font-weight:600;color:var(--m);margin-bottom:4px}
-input{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--b);border-radius:10px;font-size:15px;background:#f8fafc;color:var(--t)}
-.hbox{background:var(--pl);border:1px solid #99f6e4;border-radius:12px;padding:11px 13px;margin:8px 0 10px;display:flex;justify-content:space-between;align-items:center}
-.hlbl{font-size:11.5px;font-weight:600;color:var(--pd)}.hval{font-size:18px;font-weight:800;color:var(--pd)}
-.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-top:3px;background:#e0f2fe;color:#0369a1}
+.ctitle{font-size:14.5px;font-weight:700;color:var(--pd);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fg{margin-bottom:8px}
+label{display:block;font-size:12px;font-weight:600;color:var(--m);margin-bottom:3px}
+input{width:100%;min-height:40px;padding:8px 10px;border:1px solid var(--b);border-radius:10px;font-size:15px;background:#f8fafc;color:var(--t)}
+.hbox{background:var(--pl);border:1px solid #99f6e4;border-radius:11px;padding:9px 11px;margin:7px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.hlbl{font-size:11px;font-weight:600;color:var(--pd)}.hval{font-size:17.5px;font-weight:800;color:var(--pd)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-top:2px;background:#e0f2fe;color:#0369a1}
 .ok{background:#dcfce7;color:#166534}.warn{background:#fef3c7;color:#92400e}.bad{background:#fee2e2;color:#991b1b}
-.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #e2e8f0;font-size:13px;gap:8px}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #e2e8f0;font-size:13px;gap:8px}
 .row:last-child{border:none}.row span:first-child{color:var(--m)}.row span:last-child{font-weight:700;text-align:right}
-.glist{padding-left:16px;font-size:13.5px}.glist li{margin-bottom:8px}
-.btn-wa{width:100%;min-height:46px;background:var(--wa);color:#fff;border:none;border-radius:11px;font-size:14.5px;font-weight:700;cursor:pointer;margin-top:10px}
-.btn-sec{background:#e2e8f0;color:var(--t);border:none;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:600;cursor:pointer}
-.ftr{text-align:center;margin-top:16px;font-size:12px;color:var(--m)}.ftr strong{color:var(--pd)}
-.lnk{margin-top:10px;font-size:13px;font-weight:600;color:#0284c7;text-decoration:underline;background:none;border:none;cursor:pointer}
-.gbox{display:none;margin-top:12px;text-align:left;background:#fff;border:1px solid var(--b);border-radius:12px;padding:13px}
+.glist{padding-left:16px;font-size:13.5px}.glist li{margin-bottom:7px}
+.rflag{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:8px 10px;border-radius:9px;font-size:12.5px;margin-top:7px}
+.btn-wa{width:100%;min-height:44px;background:var(--wa);color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px}
+.btn-sec{background:#e2e8f0;color:var(--t);border:none;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.ftr{text-align:center;margin-top:14px;font-size:12px;color:var(--m)}.ftr strong{color:var(--pd)}
+.lnk{margin-top:8px;font-size:13px;font-weight:600;color:#0284c7;text-decoration:underline;background:none;border:none;cursor:pointer}
+.gbox{display:none;margin-top:10px;text-align:left;background:#fff;border:1px solid var(--b);border-radius:12px;padding:11px}
 .gbox.open{display:block}
-.note{font-size:11.5px;color:var(--m);background:#f8fafc;padding:8px;border-radius:8px;margin-top:8px}
+.note{font-size:11.5px;color:var(--m);background:#f8fafc;padding:8px;border-radius:8px;margin-top:7px}
 </style>
 </head>
 <body>
@@ -46,14 +48,12 @@ input{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--b);bord
     <h1 id="cTitle">Women's Care &amp; Fertility Assistant</h1>
     <p id="cSub">Instant Antenatal, PCOS, Ovulation &amp; Patient Guides</p>
   </header>
-
   <nav class="tabs">
     <button class="tbtn on" id="b-anc" onclick="go('anc')">Antenatal &amp; Scans</button>
     <button class="tbtn" id="b-pcos" onclick="go('pcos')">PCOS &amp; Metabolic</button>
     <button class="tbtn" id="b-ovul" onclick="go('ovul')">Ovulation &amp; hCG</button>
     <button class="tbtn" id="b-guides" onclick="go('guides')">Patient Guides</button>
   </nav>
-
   <section id="p-anc" class="pnl on">
     <div class="card">
       <div class="ctitle"><span>Antenatal &amp; Scan Planner</span><button class="btn-sec" onclick="rstAnc()">Reset</button></div>
@@ -69,11 +69,10 @@ input{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--b);bord
       <div class="row"><span>Anomaly / TIFFA Scan (18–20 wks)</span><span id="rAnom">--</span></div>
       <div class="row"><span>GDM / OGTT Screening (24–28 wks)</span><span id="rGDM">--</span></div>
       <div class="row"><span>Growth &amp; Doppler (32–36 wks)</span><span id="rGrw">--</span></div>
-      <div class="fg" style="margin-top:10px;margin-bottom:0"><label>Patient First Name (Optional)</label><input type="text" id="ancPt" placeholder="e.g. Sneha"></div>
+      <div class="fg" style="margin-top:8px;margin-bottom:0"><label>Patient First Name (Optional)</label><input type="text" id="ancPt" placeholder="e.g. Sneha"></div>
       <button class="btn-wa" onclick="wAnc()">Share Antenatal Slip + Trimester Guide</button>
     </div>
   </section>
-
   <section id="p-pcos" class="pnl">
     <div class="card">
       <div class="ctitle"><span>PCOS &amp; Insulin Resistance Scorer</span></div>
@@ -92,7 +91,6 @@ input{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--b);bord
       <button class="btn-wa" onclick="wPcos()">Share PCOS Summary + Diet Guide</button>
     </div>
   </section>
-
   <section id="p-ovul" class="pnl">
     <div class="card">
       <div class="ctitle"><span>Ovulation &amp; Beta-hCG Planner</span></div>
@@ -101,8 +99,8 @@ input{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--b);bord
         <div class="fg"><label>Cycle Length (Days)</label><input type="number" id="ovCyc" value="28" min="21" max="45" oninput="cOvul()"></div>
       </div>
       <div class="hbox">
-        <div><div class="hlbl">Peak Fertile Window</div><div class="hval" id="rFert" style="font-size:15.5px">--</div></div>
-        <div style="text-align:right"><div class="hlbl">Est. Ovulation</div><div class="hval" id="rOv" style="font-size:15.5px">--</div></div>
+        <div><div class="hlbl">Peak Fertile Window</div><div class="hval" id="rFert" style="font-size:15px">--</div></div>
+        <div style="text-align:right"><div class="hlbl">Est. Ovulation</div><div class="hval" id="rOv" style="font-size:15px">--</div></div>
       </div>
       <div class="row"><span>Earliest Serum Beta-hCG Test</span><span id="rBhcg">--</span></div>
       <div class="row"><span>Earliest Home Urine Test (UPT)</span><span id="rUpt">--</span></div>
@@ -110,41 +108,18 @@ input{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--b);bord
       <button class="btn-wa" onclick="wOvul()">Share Fertility Dates + Preconception Guide</button>
     </div>
   </section>
-
   <section id="p-guides" class="pnl">
-    <div class="card" id="g-anc">
-      <div class="ctitle"><span>1. Pregnancy Trimester &amp; Nutrition Guide</span></div>
-      <ul class="glist">
-        <li><strong>Trimester 1 (Weeks 1–13):</strong> Take your doctor's prescribed prenatal supplements daily without skipping. Eat small, dry meals to ease nausea, include green leafy vegetables and dals, and complete your NT scan at 11–13+6 weeks.</li>
-        <li><strong>Trimester 2 (Weeks 14–27):</strong> Include daily protein and iron-rich foods (dal, paneer, curd, sprouts, nuts, seeds, or eggs) alongside your prescribed supplements. Complete your Anomaly Scan (18–20 wks) and GDM sugar test (24–28 wks).</li>
-        <li><strong>Trimester 3 (Weeks 28–40):</strong> Stay well-hydrated, sleep on your left side, do gentle calf stretches before bed, and consult your doctor if you experience nighttime leg cramps.</li>
-        <li><strong>Tablet Tip:</strong> Keep a 2-hour gap between iron tablets and tea, coffee, or milk for better absorption.</li>
-      </ul>
-      <button class="btn-sec" style="width:100%;margin-top:8px" onclick="wGuide('anc','Pregnancy Trimester & Nutrition Guide')">Send This Guide on WhatsApp</button>
+    <div class="lbar">
+      <button class="lbtn on" id="lg-en" onclick="setL('en')">English</button>
+      <button class="lbtn" id="lg-mr" onclick="setL('mr')">मराठी</button>
+      <button class="lbtn" id="lg-hi" onclick="setL('hi')">हिंदी</button>
     </div>
-
-    <div class="card" id="g-pcos">
-      <div class="ctitle"><span>2. PCOS &amp; Insulin Balance Lifestyle</span></div>
-      <ul class="glist">
-        <li><strong>Balanced Indian Plate:</strong> Pair chapati or rice with dal, curd, paneer, or sabzi so blood sugar rises slowly without insulin spikes.</li>
-        <li><strong>15-Minute Post-Meal Walk:</strong> Walk briskly for 10–15 minutes after lunch and dinner to help muscles absorb glucose naturally.</li>
-        <li><strong>90-Day Consistency:</strong> Egg follicles take ~90 days to mature. Daily nutrition, sleep before 11 PM, and taking your doctor's prescribed therapy regularly work over 3–6 months.</li>
-      </ul>
-      <button class="btn-sec" style="width:100%;margin-top:8px" onclick="wGuide('pcos','PCOS & Insulin Balance Lifestyle')">Send This Guide on WhatsApp</button>
-    </div>
-
-    <div class="card" id="g-ovul">
-      <div class="ctitle"><span>3. Preconception &amp; Fertility Checklist</span></div>
-      <ul class="glist">
-        <li><strong>90-Day Preparation:</strong> Both egg and sperm maturation take 75–90 days. Following a balanced diet, healthy weight, and your doctor's prescribed preconception care 3 months prior supports healthy conception.</li>
-        <li><strong>Testing Window:</strong> Wait until your scheduled Beta-hCG or missed-period date before testing to avoid false negatives.</li>
-        <li><strong>Partner Health:</strong> Avoiding smoking, alcohol, late nights, and excess heat protects sperm motility and DNA quality.</li>
-      </ul>
-      <button class="btn-sec" style="width:100%;margin-top:8px" onclick="wGuide('ovul','Preconception & Fertility Checklist')">Send This Guide on WhatsApp</button>
-      <div class="note">Educational diet &amp; lifestyle checklist only. Always follow your doctor's prescription.</div>
-    </div>
+    <div class="card" id="g-anc"><div class="ctitle"><span id="gt-anc"></span></div><div id="gb-anc"></div><button class="btn-sec" style="width:100%;margin-top:8px" onclick="wGuide('anc',$('gt-anc').textContent)">Send This Guide on WhatsApp</button></div>
+    <div class="card" id="g-pcos"><div class="ctitle"><span id="gt-pcos"></span></div><div id="gb-pcos"></div><button class="btn-sec" style="width:100%;margin-top:8px" onclick="wGuide('pcos',$('gt-pcos').textContent)">Send This Guide on WhatsApp</button></div>
+    <div class="card" id="g-ovul"><div class="ctitle"><span id="gt-ovul"></span></div><div id="gb-ovul"></div><button class="btn-sec" style="width:100%;margin-top:8px" onclick="wGuide('ovul',$('gt-ovul').textContent)">Send This Guide on WhatsApp</button></div>
+    <div class="card" id="g-pnc"><div class="ctitle"><span id="gt-pnc"></span></div><div id="gb-pnc"></div><button class="btn-sec" style="width:100%;margin-top:8px" onclick="wGuide('pnc',$('gt-pnc').textContent)">Send This Guide on WhatsApp</button></div>
+    <div class="note" id="g-note"></div>
   </section>
-
   <footer class="ftr">
     <div>Patient Awareness &amp; Clinical Utility Initiative by</div>
     <div><strong>Meditrue Pharmaceuticals</strong></div>
@@ -158,83 +133,65 @@ input{width:100%;min-height:42px;padding:9px 11px;border:1px solid var(--b);bord
     </div>
   </footer>
 </div>
-
 <script>
-let dr="",A={},P={},O={};
-const $=id=>document.getElementById(id);
-const base=()=>location.origin+location.pathname;
-const gUrl=k=>{const u=new URLSearchParams();if(dr)u.set("dr",dr);if(k)u.set("guide",k);const s=u.toString();return s?base()+"?"+s:base();};
+let dr="",lg="en",A={},P={},O={};
+const $=id=>document.getElementById(id),base=()=>location.origin+location.pathname;
+const gUrl=k=>{const u=new URLSearchParams();if(dr)u.set("dr",dr);if(k)u.set("guide",k);if(lg!=="en")u.set("lang",lg);const s=u.toString();return s?base()+"?"+s:base();};
 const pD=s=>{if(!s)return null;const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d,12,0,0);};
 const add=(d,n)=>{const c=new Date(d);c.setDate(c.getDate()+n);return c;};
 const fD=d=>d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
 const fS=d=>d.toLocaleDateString("en-IN",{day:"2-digit",month:"short"});
 const inD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-
-function go(k){
-  document.querySelectorAll(".tbtn").forEach(b=>b.classList.remove("on"));
-  document.querySelectorAll(".pnl").forEach(p=>p.classList.remove("on"));
-  if($("b-"+k))$("b-"+k).classList.add("on");
-  if($("p-"+k))$("p-"+k).classList.add("on");
-}
-
+const G={
+  en:{
+    t:["1. Pregnancy Care, Comfort & Red-Flag Guide","2. PCOS & Insulin Balance Lifestyle","3. Preconception & Fertility Checklist","4. Post-Delivery & Lactation Care"],
+    b:[
+      ["Trimester 1 (Wks 1–13): Take prescribed prenatal tablets daily. Eat dry snacks before rising for nausea, include greens & dals, and do NT scan (11–13+6 wks).","Trimester 2 (Wks 14–27): Eat daily protein & iron foods (dal, paneer, curd, sprouts, nuts, eggs) with prescribed tablets. Do Anomaly Scan (18–20 wks) & GDM test (24–28 wks).","Trimester 3 (Wks 28–40): Stay hydrated, sleep on your left side, stretch calves before bed, and do Growth & Doppler scan (32–36 wks).","Tablet & Comfort Tips: Keep a 2-hour gap between iron tablets and tea, coffee, or milk. Have an early, light dinner for acidity and fiber + water for constipation."],
+      ["Balanced Indian Plate: Pair chapati or rice with dal, curd, paneer, or sabzi so blood sugar rises slowly.","15-Min Post-Meal Walk: Walk briskly for 10–15 mins after lunch and dinner to support insulin balance.","90-Day Consistency: Egg follicles take ~90 days to mature. Daily nutrition, sleep before 11 PM, and prescribed therapy work over 3–6 months."],
+      ["90-Day Preparation: Egg & sperm maturation take 75–90 days. Balanced diet, healthy weight, and prescribed preconception care 3 months prior support healthy conception.","Testing Window: Wait until your scheduled Beta-hCG or missed-period date before testing.","Partner Health: Avoid smoking, alcohol, late nights, and excess heat to protect sperm quality."],
+      ["Postnatal Nutrition: Drink plenty of water and include dals, paneer, curd, greens, dates, and nuts/seeds for recovery & lactation.","Rest & Follow-Up: Rest when baby sleeps, continue prescribed postnatal tablets, and complete your 6-week checkup."]
+    ],
+    rf:["Contact Clinic Immediately If You Notice","Vaginal bleeding/spotting, severe headache with blurred vision, sudden face/hand swelling, or reduced baby movements in Trimester 3."],
+    n:"Educational diet & lifestyle checklist only. Always follow your doctor's prescription."
+  },
+  mr:{
+    t:["१. गरोदरपणातील काळजी, आहार आणि महत्त्वाची लक्षणे","२. PCOS आणि इन्सुलिन संतुलन जीवनशैली","३. गर्भधारणेपूर्वीची तयारी (Preconception)","४. प्रसूतीनंतरची काळजी आणि स्तनपान"],
+    b:[
+      ["पहिला तिमाही (१–१३ आठवडे): डॉक्टरांची औषधे रोज घ्या. मळमळीसाठी सकाळी कोरडा खाऊ खा, पालेभाज्या व डाळी घ्या आणि ११–१३+६ आठवड्यांत NT स्कॅन करा.","दुसरा तिमाही (१४–२७ आठवडे): रोज प्रथिने व लोहयुक्त आहार (डाळ, पनीर, दही, कडधान्ये, सुकामेवा, अंडी) घ्या. १८–२० आठवड्यांत ॲनॉमली स्कॅन व २४–२८ आठवड्यांत शुगर तपासणी करा.","तिसरा तिमाही (२८–४० आठवडे): भरपूर पाणी प्या, डाव्या कुशीवर झोपा, झोपण्यापूर्वी पायांचे स्ट्रेचिंग करा आणि ३२–३६ आठवड्यांत ग्रोथ स्कॅन करा.","औषध व दैनंदिन उपाय: लोहाच्या गोळ्या आणि चहा, कॉफी किंवा दुधात २ तासांचे अंतर ठेवा. ॲसिडिटीसाठी रात्री लवकर व हलके जेवण घ्या."],
+      ["संतुलित भारतीय आहार: चपाती किंवा भातासोबत डाळ, दही, पनीर किंवा भाजी घ्या.","जेवणानंतर १५ मिनिटे चालणे: दुपारच्या व रात्रीच्या जेवणानंतर १०–१५ मिनिटे झपझप चाला.","९० दिवसांचे सातत्य: स्त्रीबीज तयार होण्यास ~९० दिवस लागतात. नियमित आहार, रात्री ११ पूर्वी झोप व डॉक्टरांचे उपचार ३–६ महिने सुरू ठेवा."],
+      ["९० दिवसांची पूर्वतयारी: स्त्रीबीज व शुक्राणू परिपक्व होण्यास ७५–९० दिवस लागतात. ३ महिने आधीपासून संतुलित आहार व डॉक्टरांची औषधे घ्या.","तपासणीची योग्य वेळ: डॉक्टरांनी सांगितलेल्या Beta-hCG किंवा पाळी चुकल्याच्या तारखेपर्यंत थांबा.","जोडीदाराची काळजी: धूम्रपान, मद्यपान, जागरण व अतिउष्णता टाळा."],
+      ["पोषक आहार व पाणी: दूध वाढीसाठी भरपूर पाणी, डाळी, पनीर, दही, पालेभाज्या, खजूर व सुकामेवा घ्या.","विश्रांती व औषधे: बाळाच्या झोपेनुसार विश्रांती घ्या, प्रसूतीनंतरची औषधे व ६ आठवड्यांची तपासणी पूर्ण करा."]
+    ],
+    rf:["तात्काळ डॉक्टरांशी संपर्क साधा","योनीमार्गे रक्तस्त्राव, तीव्र डोकेदुखी किंवा अंधुक दिसणे, चेहरा व हातांवर अचानक सूज येणे, किंवा तिसऱ्या तिमाहीत बाळाची हालचाल कमी जाणवणे."],
+    n:"ही माहिती केवळ आहार व जीवनशैली मार्गदर्शनासाठी आहे. नेहमी आपल्या डॉक्टरांच्या सल्ल्यानुसारच औषधे घ्या."
+  },
+  hi:{
+    t:["१. गर्भावस्था देखभाल, आहार और जरूरी संकेत","२. PCOS और इंसुलिन संतुलन जीवनशैली","३. गर्भधारण से पहले की तैयारी (Preconception)","४. प्रसव के बाद देखभाल और स्तनपान"],
+    b:[
+      ["पहली तिमाही (१–१३ सप्ताह): डॉक्टर की दवाइयाँ रोज़ लें। मतली के लिए सुबह सूखा नाश्ता लें, हरी सब्ज़ियाँ व दाल खाएँ और ११–१३+६ सप्ताह में NT स्कैन करवाएँ।","दूसरी तिमाही (१४–२७ सप्ताह): रोज़ प्रोटीन व आयरन युक्त आहार (दाल, पनीर, दही, अंकुरित अनाज, सूखे मेवे, अंडे) लें। १८–२० सप्ताह में एनोमली स्कैन व २४–२८ सप्ताह में शुगर जाँच करवाएँ।","तीसरी तिमाही (२८–४० सप्ताह): भरपूर पानी पिएँ, बाईं करवट सोएँ, सोने से पहले पैरों की स्ट्रेचिंग करें और ३२–३६ सप्ताह में ग्रोथ स्कैन करवाएँ।","दवा व रोज़मर्रा के उपाय: आयरन की गोली और चाय, कॉफ़ी या दूध के बीच २ घंटे का अंतर रखें। एसिडिटी से बचने के लिए रात का खाना जल्दी व हल्का लें।"],
+      ["संतुलित भारतीय थाली: रोटी या चावल के साथ दाल, दही, पनीर या सब्ज़ी ज़रूर लें।","खाने के बाद १५ मिनट टहलें: दोपहर और रात के खाने के बाद १०–१५ मिनट तेज़ चलें।","९० दिनों की नियमितता: अंडाणु को परिपक्व होने में ~९० दिन लगते हैं। सही आहार, रात ११ बजे से पहले नींद और डॉक्टर की दवा ३–६ महीने जारी रखें।"],
+      ["९० दिनों की तैयारी: अंडाणु व शुक्राणु के विकास में ७५–९० दिन लगते हैं। ३ महीने पहले से संतुलित आहार और डॉक्टर की दवाइयाँ लें।","जाँच का सही समय: डॉक्टर द्वारा बताई Beta-hCG या पीरियड मिस होने की तारीख़ तक प्रतीक्षा करें।","पार्टनर की सेहत: धूम्रपान, शराब, देर रात जागने और अधिक गर्मी से बचें।"],
+      ["पोषक आहार और पानी: रिकवरी व स्तनपान के लिए भरपूर पानी, दाल, पनीर, दही, हरी सब्ज़ियाँ और सूखे मेवे लें।","आराम और दवाइयाँ: बच्चे की नींद के साथ आराम करें और डॉक्टर द्वारा दी गई दवाइयाँ व ६ सप्ताह की जाँच पूरी करें।"]
+    ],
+    rf:["तुरंत डॉक्टर से संपर्क करें","योनि से रक्तस्राव, तेज़ सिरदर्द या धुंधला दिखना, चेहरे/हाथों पर अचानक सूजन, या तीसरी तिमाही में बच्चे की हलचल कम महसूस होना।"],
+    n:"यह जानकारी केवल आहार और जीवनशैली मार्गदर्शन के लिए है। हमेशा अपने डॉक्टर की सलाह के अनुसार ही दवाइयाँ लें।"
+  }
+};
+function setL(l){lg=G[l]?l:"en";document.querySelectorAll(".lbtn").forEach(b=>b.classList.remove("on"));$("lg-"+lg).classList.add("on");const d=G[lg];["anc","pcos","ovul","pnc"].forEach((k,i)=>{$("gt-"+k).textContent=d.t[i];const h=`<ul class="glist">${d.b[i].map(x=>{const p=x.split(": ");return `<li><b>${p[0]}:</b> ${p.slice(1).join(": ")}</li>`;}).join("")}</ul>`;$("gb-"+k).innerHTML=i===0?h+`<div class="rflag"><b>${d.rf[0]}:</b> ${d.rf[1]}</div>`:h;});$("g-note").textContent=d.n;}
+function go(k){document.querySelectorAll(".tbtn").forEach(b=>b.classList.remove("on"));document.querySelectorAll(".pnl").forEach(p=>p.classList.remove("on"));if($("b-"+k))$("b-"+k).classList.add("on");if($("p-"+k))$("p-"+k).classList.add("on");}
 function rstAnc(){const t=new Date();t.setHours(12,0,0,0);$("ancLmp").value=inD(t);$("ancCyc").value=28;cAnc();}
-
-function cAnc(){
-  const lmp=pD($("ancLmp").value),cyc=+$("ancCyc").value||28;if(!lmp)return;
-  const t=new Date();t.setHours(12,0,0,0);
-  const eff=add(lmp,cyc-28),edd=add(eff,280),days=Math.round((t-eff)/864e5);
-  let ga="Pre-conception",tr="Not yet pregnant";
-  if(days>=0){const w=Math.floor(days/7),d=days%7;ga=`${w}W ${d}D`;tr=w<14?"Trimester 1 (0–13 wks)":w<28?"Trimester 2 (14–27 wks)":"Trimester 3 (28–40 wks)";}
-  A={ga,tr,edd:fD(edd),nt:`${fS(add(eff,77))} – ${fD(add(eff,97))}`,anom:`${fS(add(eff,126))} – ${fD(add(eff,140))}`,gdm:`${fS(add(eff,168))} – ${fD(add(eff,196))}`};
-  $("rGA").textContent=ga;$("rTrim").textContent=tr;$("rEDD").textContent=A.edd;
-  $("rNT").textContent=A.nt;$("rAnom").textContent=A.anom;$("rGDM").textContent=A.gdm;$("rGrw").textContent=`${fS(add(eff,224))} – ${fD(add(eff,252))}`;
-}
-
-function cPcos(){
-  const wt=+$("pWt").value,ht=+$("pHt").value,glu=+$("pGlu").value,ins=+$("pIns").value;
-  if(wt>0&&ht>0){
-    const hm=ht/100,bmi=wt/(hm*hm),b=$("bBMI");
-    let cat="Normal",cls="ok";
-    if(bmi<18.5){cat="Underweight";cls="warn";}else if(bmi>=25){cat="Obese";cls="bad";}else if(bmi>=23){cat="Overweight";cls="warn";}
-    $("rBMI").textContent=bmi.toFixed(1)+" kg/m²";b.className="tag "+cls;b.textContent=cat;
-    const idl=`${(18.5*hm*hm).toFixed(1)} – ${(22.9*hm*hm).toFixed(1)} kg`;$("rIdl").textContent=idl;
-    P.bmi=bmi.toFixed(1)+" kg/m² ("+cat+")";P.idl=idl;
-  }
-  if(glu>0&&ins>0){
-    const hm=(glu*ins)/405,hb=$("bHoma");
-    let hcat="Optimal",hcls="ok";if(hm>=3){hcat="Significant IR";hcls="bad";}else if(hm>=2){hcat="Early IR";hcls="warn";}
-    $("rHoma").textContent=hm.toFixed(2);hb.className="tag "+hcls;hb.textContent=hcat;
-    P.homa=hm.toFixed(2)+" ("+hcat+")";
-  }
-}
-
-function cOvul(){
-  const lmp=pD($("ovLmp").value),cyc=+$("ovCyc").value||28;if(!lmp)return;
-  const ov=add(lmp,cyc-14);
-  O={fw:`${fS(add(ov,-4))} – ${fD(add(ov,1))}`,ov:fD(ov),bh:fD(add(ov,11)),up:fD(add(ov,14)),nx:fD(add(lmp,cyc))};
-  $("rFert").textContent=O.fw;$("rOv").textContent=O.ov;$("rBhcg").textContent=O.bh;$("rUpt").textContent=O.up;$("rNxt").textContent=O.nx;
-}
-
+function cAnc(){const lmp=pD($("ancLmp").value),cyc=+$("ancCyc").value||28;if(!lmp)return;const t=new Date();t.setHours(12,0,0,0);const eff=add(lmp,cyc-28),edd=add(eff,280),days=Math.round((t-eff)/864e5);let ga="Pre-conception",tr="Not yet pregnant";if(days>=0){const w=Math.floor(days/7),d=days%7;ga=`${w}W ${d}D`;tr=w<14?"Trimester 1 (0–13 wks)":w<28?"Trimester 2 (14–27 wks)":"Trimester 3 (28–40 wks)";}A={ga,tr,edd:fD(edd),nt:`${fS(add(eff,77))} – ${fD(add(eff,97))}`,anom:`${fS(add(eff,126))} – ${fD(add(eff,140))}`,gdm:`${fS(add(eff,168))} – ${fD(add(eff,196))}`};$("rGA").textContent=ga;$("rTrim").textContent=tr;$("rEDD").textContent=A.edd;$("rNT").textContent=A.nt;$("rAnom").textContent=A.anom;$("rGDM").textContent=A.gdm;$("rGrw").textContent=`${fS(add(eff,224))} – ${fD(add(eff,252))}`;}
+function cPcos(){const wt=+$("pWt").value,ht=+$("pHt").value,glu=+$("pGlu").value,ins=+$("pIns").value;if(wt>0&&ht>0){const hm=ht/100,bmi=wt/(hm*hm),b=$("bBMI");let cat="Normal",cls="ok";if(bmi<18.5){cat="Underweight";cls="warn";}else if(bmi>=25){cat="Obese";cls="bad";}else if(bmi>=23){cat="Overweight";cls="warn";}$("rBMI").textContent=bmi.toFixed(1)+" kg/m²";b.className="tag "+cls;b.textContent=cat;const idl=`${(18.5*hm*hm).toFixed(1)} – ${(22.9*hm*hm).toFixed(1)} kg`;$("rIdl").textContent=idl;P.bmi=bmi.toFixed(1)+" kg/m² ("+cat+")";P.idl=idl;}if(glu>0&&ins>0){const hm=(glu*ins)/405,hb=$("bHoma");let hcat="Optimal",hcls="ok";if(hm>=3){hcat="Significant IR";hcls="bad";}else if(hm>=2){hcat="Early IR";hcls="warn";}$("rHoma").textContent=hm.toFixed(2);hb.className="tag "+hcls;hb.textContent=hcat;P.homa=hm.toFixed(2)+" ("+hcat+")";}}
+function cOvul(){const lmp=pD($("ovLmp").value),cyc=+$("ovCyc").value||28;if(!lmp)return;const ov=add(lmp,cyc-14);O={fw:`${fS(add(ov,-4))} – ${fD(add(ov,1))}`,ov:fD(ov),bh:fD(add(ov,11)),up:fD(add(ov,14)),nx:fD(add(lmp,cyc))};$("rFert").textContent=O.fw;$("rOv").textContent=O.ov;$("rBhcg").textContent=O.bh;$("rUpt").textContent=O.up;$("rNxt").textContent=O.nx;}
 const sendWA=m=>window.open("https://wa.me/?text="+encodeURIComponent(m),"_blank");
-function wAnc(){const p=$("ancPt").value.trim();sendWA(`${p?`Dear *${p}*,`:"Hello,"}\nYour *Antenatal & Scan Schedule*:\n${dr?`*Clinic:* ${dr}\n`:""}• *Stage:* ${A.ga} (${A.tr})\n• *EDD:* ${A.edd}\n• *NT Scan:* ${A.nt}\n• *Anomaly Scan:* ${A.anom}\n• *GDM Sugar Check:* ${A.gdm}\n\n*Read Trimester Diet & Care Guide:*\n${gUrl("anc")}`);}
+function wAnc(){const p=$("ancPt").value.trim();sendWA(`${p?`Dear *${p}*,`:"Hello,"}\nYour *Antenatal & Scan Schedule*:\n${dr?`*Clinic:* ${dr}\n`:""}• *Stage:* ${A.ga} (${A.tr})\n• *EDD:* ${A.edd}\n• *NT Scan:* ${A.nt}\n• *Anomaly Scan:* ${A.anom}\n• *GDM Sugar Check:* ${A.gdm}\n\n*Read Pregnancy Care & Diet Guide:*\n${gUrl("anc")}`);}
 function wPcos(){sendWA(`Hello,\nYour *PCOS & Metabolic Summary*:\n${dr?`*Clinic:* ${dr}\n`:""}• *BMI:* ${P.bmi}\n• *Ideal Weight:* ${P.idl}\n• *HOMA-IR:* ${P.homa}\n\n*Read PCOS Lifestyle Guide:*\n${gUrl("pcos")}`);}
 function wOvul(){sendWA(`Hello,\nYour *Fertility & Cycle Dates*:\n${dr?`*Clinic:* ${dr}\n`:""}• *Fertile Window:* ${O.fw}\n• *Est. Ovulation:* ${O.ov}\n• *Beta-hCG Test:* ${O.bh}\n• *Home UPT:* ${O.up}\n\n*Read Preconception Checklist:*\n${gUrl("ovul")}`);}
 function wGuide(k,t){sendWA(`Hello,\n${dr?`Shared by *${dr}*\n`:""}Read your *${t}*:\n${gUrl(k)}`);}
-
 function togGen(){const b=$("genBox");b.classList.toggle("open");if(b.classList.contains("open"))b.scrollIntoView({behavior:"smooth"});}
 function mkUrl(){const n=$("drIn").value.trim(),u=new URLSearchParams();if(n)u.set("dr",n);$("drOut").value=u.toString()?base()+"?"+u.toString():base();}
 function cpUrl(){const el=$("drOut");el.select();el.setSelectionRange(0,99999);if(navigator.clipboard)navigator.clipboard.writeText(el.value);document.execCommand("copy");$("cpMsg").style.display="block";setTimeout(()=>$("cpMsg").style.display="none",3000);}
-
-window.addEventListener("DOMContentLoaded",()=>{
-  const q=new URLSearchParams(location.search),d=q.get("dr"),g=q.get("guide");
-  if(d&&d.trim()){dr=d.trim();$("cTitle").textContent=dr;$("cSub").textContent="Women's Care & Fertility Assistant";$("drIn").value=dr;}
-  mkUrl();
-  const t=new Date();t.setHours(12,0,0,0);
-  $("ancLmp").value=inD(add(t,-60));$("ovLmp").value=inD(add(t,-10));
-  cAnc();cPcos();cOvul();
-  if(g){go("guides");$("cBadge").textContent="Patient Care Guide";$("togBtn").style.display="none";if($("g-"+g))$("g-"+g).classList.add("hl");}
-});
+window.addEventListener("DOMContentLoaded",()=>{const q=new URLSearchParams(location.search),d=q.get("dr"),g=q.get("guide"),l=q.get("lang");if(d&&d.trim()){dr=d.trim();$("cTitle").textContent=dr;$("cSub").textContent="Women's Care & Fertility Assistant";$("drIn").value=dr;}setL(l||"en");mkUrl();const t=new Date();t.setHours(12,0,0,0);$("ancLmp").value=inD(add(t,-60));$("ovLmp").value=inD(add(t,-10));cAnc();cPcos();cOvul();if(g){go("guides");$("cBadge").textContent="Patient Care Guide";$("togBtn").style.display="none";if($("g-"+g)){$("g-"+g).classList.add("hl");$("g-"+g).scrollIntoView({behavior:"smooth"});}}});
 </script>
 </body>
-                                                                              </html>
-        
+</html>

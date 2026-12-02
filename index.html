@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Women's Care & Fertility Assistant | Meditrue Pharmaceuticals</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #f0fdfa;
+      --accent: #0284c7;
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 40px;
+    }
+
+    .app-container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 18px 16px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.18);
+      margin-bottom: 12px;
+    }
+
+    .header-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .header p {
+      font-size: 13px;
+      opacity: 0.9;
+      margin-top: 3px;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--primary-dark);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Panels & Cards */
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      margin-bottom: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="date"],
+    input[type="number"],
+    input[type="text"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px;
+      color: var(--text);
+      background: #f8fafc;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    /* Results */
+    .highlight-box {
+      background: var(--primary-light);
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .highlight-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .highlight-value {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-top: 3px;
+    }
+
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger-text); }
+    .badge-info { background: #e0f2fe; color: #0369a1; }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 9px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 13.5px;
+      gap: 10px;
+    }
+
+    .result-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .result-row span:first-child {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .result-row span:last-child {
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .sub-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 8px;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    /* Buttons */
+    .btn-whatsapp {
+      width: 100%;
+      min-height: 48px;
+      background: var(--whatsapp);
+      color: #ffffff;
+      border: none;
+      border-radius: 11px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      box-shadow: 0 3px 10px rgba(22, 163, 74, 0.22);
+      transition: background 0.15s ease;
+    }
+
+    .btn-whatsapp:active,
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+      border: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Footer & Link Generator */
+    .footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer strong {
+      color: var(--primary-dark);
+    }
+
+    .admin-toggle {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--accent);
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .admin-box {
+      display: none;
+      margin-top: 12px;
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .admin-box.open {
+      display: block;
+    }
+
+    .copy-feedback {
+      font-size: 12px;
+      color: var(--whatsapp-dark);
+      font-weight: 600;
+      margin-top: 6px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Personalized Clinic Header -->
+  <header class="header">
+    <div class="header-badge" id="clinicBadge">Chair-Side Clinical Utility</div>
+    <h1 id="clinicTitle">Women's Care &amp; Fertility Assistant</h1>
+    <p id="clinicSubtitle">Instant Antenatal, PCOS &amp; Ovulation Calculator</p>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" onclick="switchTab('anc', this)">Antenatal &amp; Scans</button>
+    <button class="tab-btn" onclick="switchTab('pcos', this)">PCOS &amp; Metabolic</button>
+    <button class="tab-btn" onclick="switchTab('ovul', this)">Ovulation &amp; hCG</button>
+  </nav>
+
+  <!-- TAB 1: ANTENATAL & SCAN WINDOW CALCULATOR -->
+  <section id="panel-anc" class="panel active">
+    <div class="card">
+      <div class="card-title">
+        <span>Antenatal &amp; Scan Planner</span>
+        <button class="btn-secondary" onclick="resetAncToday()">Reset</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="ancLmp">Last Menstrual Period (LMP)</label>
+          <input type="date" id="ancLmp" onchange="calcANC()" />
+        </div>
+        <div class="form-group">
+          <label for="ancCycle">Cycle Length (Days)</label>
+          <input type="number" id="ancCycle" value="28" min="21" max="45" oninput="calcANC()" />
+        </div>
+      </div>
+
+      <div id="ancResults" style="margin-top: 8px;">
+        <div class="highlight-box">
+          <div>
+            <div class="highlight-label">Current Gestational Age</div>
+            <div class="highlight-value" id="resGA">--</div>
+            <span class="badge badge-info" id="resTrimester">Trimester --</span>
+          </div>
+          <div style="text-align: right;">
+            <div class="highlight-label">Expected Delivery (EDD)</div>
+            <div class="highlight-value" id="resEDD">--</div>
+          </div>
+        </div>
+
+        <div class="result-row">
+          <span>NT / NB Scan (11 – 13+6 wks)</span>
+          <span id="resNT">--</span>
+        </div>
+        <div class="result-row">
+          <span>Anomaly / TIFFA Scan (18 – 20 wks)</span>
+          <span id="resAnomaly">--</span>
+        </div>
+        <div class="result-row">
+          <span>GDM / OGTT Screening (24 – 28 wks)</span>
+          <span id="resGDM">--</span>
+        </div>
+        <div class="result-row">
+          <span>Growth &amp; Doppler Scan (32 – 36 wks)</span>
+          <span id="resGrowth">--</span>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top: 12px; margin-bottom: 0;">
+        <label for="ancPatient">Patient First Name (Optional — leave blank for privacy)</label>
+        <input type="text" id="ancPatient" placeholder="e.g. Sneha" />
+      </div>
+
+      <button class="btn-whatsapp" onclick="shareANCWhatsApp()">
+        Share Antenatal Care Slip on WhatsApp
+      </button>
+    </div>
+  </section>
+
+  <!-- TAB 2: PCOS & METABOLIC RISK QUICK-SCORER -->
+  <section id="panel-pcos" class="panel">
+    <div class="card">
+      <div class="card-title">
+        <span>PCOS &amp; Insulin Resistance Scorer</span>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="pcosWeight">Weight (kg)</label>
+          <input type="number" id="pcosWeight" value="64" min="30" max="180" step="0.1" oninput="calcPCOS()" />
+        </div>
+        <div class="form-group">
+          <label for="pcosHeight">Height (cm)</label>
+          <input type="number" id="pcosHeight" value="156" min="120" max="210" step="0.5" oninput="calcPCOS()" />
+        </div>
+        <div class="form-group">
+          <label for="pcosGlucose">Fasting Glucose (mg/dL)</label>
+          <input type="number" id="pcosGlucose" value="96" min="40" max="400" step="1" oninput="calcPCOS()" />
+        </div>
+        <div class="form-group">
+          <label for="pcosInsulin">Fasting Insulin (µIU/mL)</label>
+          <input type="number" id="pcosInsulin" value="14.5" min="1" max="150" step="0.1" oninput="calcPCOS()" />
+        </div>
+      </div>
+
+      <div class="form-grid" style="margin-top: 8px;">
+        <div class="highlight-box" style="flex-direction: column; align-items: flex-start; margin-bottom: 0;">
+          <div class="highlight-label">Asian-Indian BMI</div>
+          <div class="highlight-value" id="resBMI">--</div>
+          <span class="badge badge-warn" id="resBMIBadge">--</span>
+        </div>
+        <div class="highlight-box" style="flex-direction: column; align-items: flex-start; margin-bottom: 0;">
+          <div class="highlight-label">HOMA-IR Score</div>
+          <div class="highlight-value" id="resHOMA">--</div>
+          <span class="badge badge-warn" id="resHOMABadge">--</span>
+        </div>
+      </div>
+
+      <div class="result-row" style="margin-top: 10px;">
+        <span>Ideal Weight Range (BMI 18.5–22.9)</span>
+        <span id="resIdealWt">--</span>
+      </div>
+
+      <div class="sub-note">
+        <strong>Clinical Reference:</strong> Asian-Indian BMI cut-offs: Normal 18.5–22.9, Overweight 23.0–24.9, Obese ≥25.0 kg/m². HOMA-IR ≥2.0 suggests early insulin resistance; ≥3.0 indicates significant insulin resistance.
+      </div>
+
+      <button class="btn-whatsapp" onclick="sharePCOSWhatsApp()">
+        Share PCOS Wellness Guide on WhatsApp
+      </button>
+    </div>
+  </section>
+
+  <!-- TAB 3: OVULATION & BETA-HCG TIMELINE PLANNER -->
+  <section id="panel-ovul" class="panel">
+    <div class="card">
+      <div class="card-title">
+        <span>Ovulation &amp; Beta-hCG Planner</span>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="ovulLmp">First Day of Last Period</label>
+          <input type="date" id="ovulLmp" onchange="calcOvul()" />
+        </div>
+        <div class="form-group">
+          <label for="ovulCycle">Average Cycle Length (Days)</label>
+          <input type="number" id="ovulCycle" value="28" min="21" max="45" oninput="calcOvul()" />
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-top: 8px;">
+        <div>
+          <div class="highlight-label">Peak Fertile Window</div>
+          <div class="highlight-value" id="resFertile" style="font-size: 16.5px;">--</div>
+        </div>
+        <div style="text-align: right;">
+          <div class="highlight-label">Est. Ovulation</div>
+          <div class="highlight-value" id="resOvulDay" style="font-size: 16.5px;">--</div>
+        </div>
+      </div>
+
+      <div class="result-row">
+        <span>Earliest Serum Beta-hCG Test</span>
+        <span id="resBetaHCG">--</span>
+      </div>
+      <div class="result-row">
+        <span>Earliest Home Urine Test (UPT)</span>
+        <span id="resUPT">--</span>
+      </div>
+      <div class="result-row">
+        <span>Next Expected Period Date</span>
+        <span id="resNextPeriod">--</span>
+      </div>
+
+      <button class="btn-whatsapp" onclick="shareOvulWhatsApp()">
+        Share Fertility Window on WhatsApp
+      </button>
+    </div>
+  </section>
+
+  <!-- Ethical Footer -->
+  <footer class="footer">
+    <div>Patient Awareness &amp; Clinical Utility Initiative by</div>
+    <div><strong>Meditrue Pharmaceuticals</strong></div>
+    <button class="admin-toggle" onclick="toggleAdminBox()">Personalize Link for a Doctor</button>
+
+    <!-- Built-in Doctor Link Generator for Field Use -->
+    <div class="admin-box" id="adminBox">
+      <div class="card-title" style="margin-bottom: 8px; font-size: 14px;">Generate Custom Doctor URL</div>
+      <div class="form-group">
+        <label for="genDrName">Doctor or Clinic Name</label>
+        <input type="text" id="genDrName" placeholder="e.g. Dr. Kulkarni Maternity Home" oninput="buildCustomUrl()" />
+      </div>
+      <div class="form-group">
+        <label for="genPortalUrl">Patient Education Portal Link (Google Drive / QR URL)</label>
+        <input type="text" id="genPortalUrl" oninput="buildCustomUrl()" />
+      </div>
+      <div class="form-group">
+        <label for="genOutputUrl">Ready-to-Share Personalized Link</label>
+        <input type="text" id="genOutputUrl" readonly />
+      </div>
+      <button class="btn-whatsapp" style="min-height: 40px; font-size: 13.5px; margin-top: 6px;" onclick="copyCustomUrl()">
+        Copy Personalized Link
+      </button>
+      <div class="copy-feedback" id="copyFeedback">Link copied! Paste directly into Doctor's WhatsApp.</div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // =========================================================================
+  // CONFIGURATION: Replace the URL below with your Meditrue Google Drive
+  // Patient Education Portal link once ready.
+  // =========================================================================
+  const DEFAULT_PORTAL_URL = "https://drive.google.com/";
+
+  let activeDoctorName = "";
+  let activePortalUrl = DEFAULT_PORTAL_URL;
+
+  // Date Helpers (Local noon avoids UTC/IST off-by-one shifts)
+  function parseLocalDate(dateStr) {
+    if (!dateStr) return null;
+    const [y, m, d] = dateStr.split("-").map(Number);
+    return new Date(y, m - 1, d, 12, 0, 0);
+  }
+
+  function toInputDateStr(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+    const d = String(dateObj.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function addDays(dateObj, days) {
+    const copy = new Date(dateObj.getTime());
+    copy.setDate(copy.getDate() + days);
+    return copy;
+  }
+
+  function formatDate(dateObj) {
+    return dateObj.toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    });
+  }
+
+  function formatShortDate(dateObj) {
+    return dateObj.toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short"
+    });
+  }
+
+  // Initialization from URL Parameters (?dr=... & optional ?portal=...)
+  function initApp() {
+    const params = new URLSearchParams(window.location.search);
+    const drParam = params.get("dr") || params.get("clinic") || params.get("doctor");
+    const portalParam = params.get("portal");
+
+    if (drParam && drParam.trim().length > 0) {
+      activeDoctorName = drParam.trim();
+      document.getElementById("clinicTitle").textContent = activeDoctorName;
+      document.getElementById("clinicSubtitle").textContent = "Women's Care & Fertility Assistant";
+      document.title = `${activeDoctorName} | Clinical Assistant`;
+    }
+
+    if (portalParam && portalParam.trim().length > 0) {
+      activePortalUrl = portalParam.trim();
+    }
+
+    document.getElementById("genPortalUrl").value = activePortalUrl;
+    if (activeDoctorName) {
+      document.getElementById("genDrName").value = activeDoctorName;
+    }
+    buildCustomUrl();
+
+    // Set sensible initial dates so calculators work immediately on load
+    const today = new Date();
+    today.setHours(12, 0, 0, 0);
+    document.getElementById("ancLmp").value = toInputDateStr(addDays(today, -60)); // ~8w4d sample
+    document.getElementById("ovulLmp").value = toInputDateStr(addDays(today, -10));
+
+    calcANC();
+    calcPCOS();
+    calcOvul();
+  }
+
+  function switchTab(tabKey, btnEl) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btnEl.classList.add("active");
+    document.getElementById(`panel-${tabKey}`).classList.add("active");
+  }
+
+  // -------------------------------------------------------------------------
+  // TAB 1: ANTENATAL & SCAN CALCULATOR
+  // -------------------------------------------------------------------------
+  let ancSummaryData = {};
+
+  function resetAncToday() {
+    const today = new Date();
+    today.setHours(12, 0, 0, 0);
+    document.getElementById("ancLmp").value = toInputDateStr(today);
+    document.getElementById("ancCycle").value = 28;
+    calcANC();
+  }
+
+  function calcANC() {
+    const lmpStr = document.getElementById("ancLmp").value;
+    const cycleLen = parseInt(document.getElementById("ancCycle").value, 10) || 28;
+    const lmp = parseLocalDate(lmpStr);
+    if (!lmp) return;
+
+    const today = new Date();
+    today.setHours(12, 0, 0, 0);
+
+    const cycleAdjustment = cycleLen - 28;
+    const effectiveLmp = addDays(lmp, cycleAdjustment);
+    const edd = addDays(effectiveLmp, 280);
+
+    const diffDays = Math.round((today - effectiveLmp) / (1000 * 60 * 60 * 24));
+    let gaText = "Pre-conception / LMP in future";
+    let trimText = "Not yet pregnant";
+
+    if (diffDays >= 0) {
+      const weeks = Math.floor(diffDays / 7);
+      const days = diffDays % 7;
+      gaText = `${weeks}W ${days}D`;
+      if (weeks < 14) trimText = "Trimester 1 (0–13 wks)";
+      else if (weeks < 28) trimText = "Trime

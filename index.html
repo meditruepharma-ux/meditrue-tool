@@ -26,7 +26,8 @@ label{display:block;font-size:12px;font-weight:700;color:var(--m);margin-bottom:
 input{width:100%;padding:8px 10px;border:1.5px solid var(--b);border-radius:9px;font-size:14px;background:#fff}
 .res{background:var(--pl);border:1.5px solid #99f6e4;border-radius:11px;padding:11px 13px;margin:8px 0}
 .res strong{font-size:20px;color:var(--pd)}
-.srow{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f5f9;font-size:13.5px}
+.srow{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #f1f5f9;font-size:13px}
+.srow strong{text-align:right;white-space:nowrap}
 .wabtn{width:100%;border:none;background:var(--wa);color:#fff;padding:12px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;margin-top:9px}
 .wabtn.alt{background:#0f172a;margin-top:7px}
 .lbar{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#f1f5f9;padding:5px;border-radius:10px;margin-bottom:8px}
@@ -132,13 +133,19 @@ function calcANC(){
   curTri=w<14?0:w<28?1:2;
   const tri=curTri===0?'Trimester 1 (0–13 wks)':curTri===1?'Trimester 2 (14–27 wks)':'Trimester 3 (28–40 wks)';
   $('ancRes').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><div><small>Gestational Age</small><br><strong>${w}W ${d}D</strong><br><small>${tri}</small></div><div style="text-align:right"><small>Expected Delivery (EDD)</small><br><strong>${fmtD(edd)}</strong></div></div>`;
-  const sc=[['NT / NB Scan (11–13+6 wks)',77+adj,97+adj],['Anomaly / TIFFA Scan (18–20 wks)',126+adj,140+adj],['GDM / OGTT Screening (24–28 wks)',168+adj,196+adj],['Growth & Doppler (32–36 wks)',224+adj,252+adj]];
+  const sc=[
+    ['Early Dating & Viability Scan (6–9 wks)',42+adj,63+adj],
+    ['NT / NB Scan (11–13+6 wks)',77+adj,97+adj],
+    ['Anomaly / TIFFA Scan (18–22 wks)',126+adj,154+adj],
+    ['GDM / OGTT Screening (24–28 wks)',168+adj,196+adj],
+    ['Growth / Doppler (32–36 wks, if clinically indicated)',224+adj,252+adj]
+  ];
   $('scanList').innerHTML=sc.map(s=>`<div class="srow"><span>${s[0]}</span><strong>${fmtD(addD(lmp,s[1]))} – ${fmtD(addD(lmp,s[2]))}</strong></div>`).join('');
 }
 function waANC(){
   if(!$('lmp').value){alert('Please select LMP date first.');return}
   const nm=$('pName').value.trim(),txt=$('ancRes').innerText.replace(/\n+/g,' | '),sc=[...document.querySelectorAll('#scanList .srow')].map(r=>'• '+r.innerText.replace('\n',': ')).join('\n');
-  openWA(`*Antenatal & Scan Schedule*${nm?'\nPatient: *'+nm+'*':''}\n${txt}\n\n*Upcoming Scans:*\n${sc}\n\n📖 *Trimester Diet, Safe Exercise & Care Guide (English / मराठी / हिंदी):*\n${guideURL(curTri)}`);
+  openWA(`*Antenatal & Scan Schedule*${nm?'\nPatient: *'+nm+'*':''}\n${txt}\n\n*Recommended Scan & Screening Windows:*\n${sc}\n\n📖 *Trimester Diet, Safe Exercise & Care Guide (English / मराठी / हिंदी):*\n${guideURL(curTri)}`);
 }
 function calcPCOS(){
   const g=parseFloat($('fGlu').value),i=parseFloat($('fIns').value),l=parseFloat($('lh').value),f=parseFloat($('fsh').value);
@@ -161,13 +168,13 @@ warn:'<b>Immediate Doctor Contact:</b> Vaginal bleeding/spotting, fluid leakage,
 cards:[
 {t:'1st Trimester (Weeks 1–13): Foundation & Nausea Care',s:[
 {h:'1. Modern Nutrition (+0 Extra Calories Needed)',b:['"Eating for two" is a myth in early pregnancy; focus on folate- & choline-rich foods (spinach, methi, sprouted moong/matki, lentils, curd, soaked almonds, walnuts).','Eat small meals every 2.5–3 hrs to steady blood sugar and reduce nausea. Keep dry snacks (roasted chana, khakhra, toast) beside your bed before rising.']},
-{h:'2. Safe Exercise & Checkups',b:['Walk 20–25 mins daily + 5 mins deep breathing & pelvic floor (Kegel) squeezes. Avoid overheating, heavy lifting, or exhaustion.','Sip 8–10 glasses of fluids between meals. Complete your NT/NB scan at 11–13+6 weeks.']}]},
+{h:'2. Safe Exercise & Key Scans',b:['Walk 20–25 mins daily + 5 mins deep breathing & pelvic floor (Kegel) squeezes. Avoid overheating, heavy lifting, or exhaustion.','Sip 8–10 glasses of fluids between meals. Complete Early Dating/Viability scan (6–9 wks) and NT/NB scan (11–13+6 wks) as advised.']}]},
 {t:'2nd Trimester (Weeks 14–27): Rapid Growth & Bone Building',s:[
 {h:'1. Modern Nutrition (+350 Extra Calories/Day)',b:['Target 65–75 g daily protein (thick dal, paneer, curd, tofu, sprouts, soy, peanuts, pumpkin/sesame seeds, eggs/fish) as baby\'s skeleton and blood volume expand.','Pair iron-rich foods (greens, halim, dates, legumes) with Vitamin C (lemon, amla). Keep tea, coffee & milk 2 hrs away from iron meals/supplements.']},
-{h:'2. Safe Exercise & Scans (ACOG Guidelines)',b:['Do 25–30 mins brisk walking or prenatal yoga (Cat-Cow, Butterfly pose, pelvic tilts) 5 days/week. After 16–20 wks, avoid exercises lying flat on your back.','Complete Anomaly/TIFFA scan (18–20 wks) and GDM/OGTT sugar test (24–28 wks).']}]},
+{h:'2. Safe Exercise & Scans (ISUOG / ACOG Guidelines)',b:['Do 25–30 mins brisk walking or prenatal yoga (Cat-Cow, Butterfly pose, pelvic tilts) 5 days/week. After 16–20 wks, avoid exercises lying flat on your back.','Complete detailed Anomaly / TIFFA scan (18–22 wks) and GDM/OGTT sugar test (24–28 wks).']}]},
 {t:'3rd Trimester (Weeks 28–40): Brain Growth & Birth Prep',s:[
 {h:'1. Modern Nutrition (+450 Extra Calories/Day)',b:['Eat 5–6 small meals daily and finish dinner 2 hrs before bed to prevent heartburn. Include magnesium- & potassium-rich foods (banana, coconut water, spinach, nuts, pumpkin seeds, ragi) to prevent night calf cramps.']},
-{h:'2. Sleep Posture, Exercise & Baby Movements',b:['Continue 20–30 min walks, wall squats & bedtime calf stretches. Always sleep on your LEFT side with a pillow between your knees for optimal placental blood flow.','Count baby movements after meals (≥10 movements in 2 hrs). Do Growth/Doppler scan at 32–36 wks.']}]},
+{h:'2. Sleep Posture, Exercise & Monitoring',b:['Continue 20–30 min walks, wall squats & bedtime calf stretches. Always sleep on your LEFT side with a pillow between your knees for optimal placental blood flow.','Count baby movements after meals (≥10 movements in 2 hrs). Growth / Doppler scans at 32–36 wks are done as clinically indicated by your gynecologist.']}]},
 {t:'Foods & Habits to Strictly Avoid',s:[
 {h:'1. Unsafe Foods, Medicines & Exercise Limits',b:['Avoid raw/unpasteurized milk, raw/half-cooked eggs, undercooked meat/fish, excess raw papaya/pineapple, sugary sodas, alcohol & tobacco. Limit tea/coffee to 1–2 small cups daily.','Never take any painkiller or unprescribed medicine without asking your gynecologist. Stop exercise if dizzy, breathless, or having cramps/bleeding.']}]},
 {t:'PCOS & Preconception Metabolic Lifestyle Guide',s:[
@@ -180,13 +187,13 @@ warn:'<b>तात्काळ डॉक्टरांशी संपर्क
 cards:[
 {t:'पहिली तिमाही (१–१३ आठवडे): पायाभरणी व मळमळ काळजी',s:[
 {h:'१. आधुनिक आहारशास्त्र (+० अतिरिक्त कॅलरीज)',b:['पहिल्या ३ महिन्यांत "दोन जणांचे जेवण" नको; पालक, मेथी, मोड आलेले मूग/मटकी, डाळी, दही, ताक, भिजवलेले बदाम व अक्रोड घ्या.','मळमळ टाळण्यासाठी दर २.५–३ तासांनी थोडे-थोडे खा आणि सकाळी उठण्यापूर्वी भाजलेले चणे, खाकरा किंवा टोस्टचे २–३ घास घ्या.']},
-{h:'२. सुरक्षित व्यायाम व तपासण्या',b:['दररोज २०–२५ मिनिटे संथ चाला व ५ मिनिटे दीर्घ श्वसन आणि Kegel व्यायाम करा. ११–१३+६ आठवड्यांत NT/NB स्कॅन पूर्ण करा.']}]},
+{h:'२. सुरक्षित व्यायाम व तपासण्या',b:['दररोज २०–२५ मिनिटे संथ चाला व ५ मिनिटे दीर्घ श्वसन आणि Kegel व्यायाम करा. डॉक्टरांच्या सल्ल्याने ६–९ आठवड्यांत Early Dating स्कॅन व ११–१३+६ आठवड्यांत NT/NB स्कॅन पूर्ण करा.']}]},
 {t:'दुसरी तिमाही (१४–२७ आठवडे): बाळाची वाढ व हाडांची मजबुती',s:[
 {h:'१. आधुनिक आहारशास्त्र (दररोज +३५० अतिरिक्त कॅलरीज)',b:['दररोज ६५–७५ ग्रॅम प्रथिने घ्या: घट्ट वरण, पनीर, दही, सोयाबीन, कडधान्ये, शेंगदाणे, भोपळ्याच्या/तिळाच्या बिया (मांसाहारी असल्यास अंडी/मासे).','लोहयुक्त अन्नासोबत लिंबू/आवळा घ्या. चहा, कॉफी व दूध जेवणापासून किंवा लोह गोळ्यांपासून २ तास दूर ठेवा.']},
-{h:'२. सुरक्षित व्यायाम व तपासण्या',b:['आठवड्यातून ५ दिवस २५–३० मिनिटे चाला किंवा मार्जारासन व बद्धकोनासन करा. १६–२० आठवड्यांनंतर पाठीवर सपाट झोपून व्यायाम टाळा. १८–२० आठवड्यांत Anomaly स्कॅन व २४–२८ आठवड्यांत शुगर (OGTT) तपासणी करा.']}]},
+{h:'२. सुरक्षित व्यायाम व तपासण्या',b:['आठवड्यातून ५ दिवस २५–३० मिनिटे चाला किंवा मार्जारासन व बद्धकोनासन करा. १६–२० आठवड्यांनंतर पाठीवर सपाट झोपून व्यायाम टाळा. १८–२२ आठवड्यांत Anomaly / TIFFA स्कॅन व २४–२८ आठवड्यांत शुगर (OGTT) तपासणी करा.']}]},
 {t:'तिसरी तिमाही (२८–४० आठवडे): मेंदूचा विकास व प्रसूती तयारी',s:[
 {h:'१. आधुनिक आहारशास्त्र (दररोज +४५० अतिरिक्त कॅलरीज)',b:['अ‍ॅसिडिटी टाळण्यासाठी दिवसभरात ५–६ वेळा थोडे-थोडे जेवा आणि रात्री झोपण्यापूर्वी २ तास आधी जेवण घ्या. पोटऱ्यांचे गोळे टाळण्यासाठी केळी, नारळपाणी, पालक, सुकामेवा व नाचणी घ्या.']},
-{h:'२. झोपण्याची पद्धत व बाळाची हालचाल',b:['दररोज २०–३० मिनिटे संथ चाला व झोपण्यापूर्वी पायांचे स्ट्रेचिंग करा. बाळाला उत्तम रक्तपुरवठा होण्यासाठी नेहमी डाव्या कुशीवर (Left side) झोपा. जेवणानंतर २ तासांत किमान १० हालचाली मोजा. ३२–३६ आठवड्यांत Growth स्कॅन करा.']}]},
+{h:'२. झोपण्याची पद्धत व बाळाची हालचाल',b:['दररोज २०–३० मिनिटे संथ चाला व झोपण्यापूर्वी पायांचे स्ट्रेचिंग करा. बाळाला उत्तम रक्तपुरवठा होण्यासाठी नेहमी डाव्या कुशीवर (Left side) झोपा. जेवणानंतर २ तासांत किमान १० हालचाली मोजा. ३२–३६ आठवड्यांत Growth / Doppler स्कॅन डॉक्टरांच्या वैद्यकीय गरजेनुसार केला जातो.']}]},
 {t:'गरोदरपणात काय टाळावे (महत्त्वाची पथ्ये)',s:[
 {h:'१. टाळायचे अन्नपदार्थ व औषधे',b:['कच्चे दूध, कच्ची अंडी, अर्धवट शिजवलेले मांस/मासे, अति कच्ची पपई/अननस, बेकरीचे गोड पदार्थ, कोल्ड्रिंक्स, तंबाखू व मद्यपान पूर्णपणे टाळा. डॉक्टरांच्या सल्ल्याशिवाय कोणतीही गोळी घेऊ नका.']}]},
 {t:'PCOS आणि हार्मोन्स संतुलन जीवनशैली',s:[
@@ -199,13 +206,13 @@ warn:'<b>तुरंत डॉक्टर से संपर्क करे�
 cards:[
 {t:'पहली तिमाही (1–13 सप्ताह): नींव और मिचली की देखभाल',s:[
 {h:'1. आधुनिक पोषण (+0 अतिरिक्त कैलोरी)',b:['पहले 3 महीनों में "दो लोगों का खाना" जरूरी नहीं; पालक, मेथी, अंकुरित मूंग/चना, दालें, दही, छाछ, भीगे बादाम व अखरोट लें।','मिचली से बचने के लिए हर 2.5–3 घंटे में थोड़ा-थोड़ा खाएं और सुबह उठने से पहले भुने चने, खाखरा या टोस्ट लें।']},
-{h:'2. सुरक्षित व्यायाम व जांच',b:['रोज 20–25 मिनट टहलें और 5 मिनट प्राणायाम व Kegel व्यायाम करें। 11–13+6 सप्ताह में NT/NB स्कैन करवाएं।']}]},
+{h:'2. सुरक्षित व्यायाम व जांच',b:['रोज 20–25 मिनट टहलें और 5 मिनट प्राणायाम व Kegel व्यायाम करें। डॉक्टर की सलाह अनुसार 6–9 सप्ताह में Early Dating स्कैन और 11–13+6 सप्ताह में NT/NB स्कैन करवाएं।']}]},
 {t:'दूसरी तिमाही (14–27 सप्ताह): तेज विकास व हड्डियों की मजबूती',s:[
 {h:'1. आधुनिक पोषण (रोजाना +350 अतिरिक्त कैलोरी)',b:['रोज 65–75 ग्राम प्रोटीन लें: गाढ़ी दाल, पनीर, दही, सोयाबीन, अंकुरित अनाज, मूंगफली, कद्दू/तिल के बीज (मांसाहारी हैं तो अंडे/मछली)।','आयरन युक्त भोजन के साथ नींबू/आंवला लें। चाय, कॉफी व दूध भोजन या आयरन की गोलियों से 2 घंटे दूर रखें।']},
-{h:'2. सुरक्षित व्यायाम व जांच',b:['सप्ताह में 5 दिन 25–30 मिनट तेज चलें या मार्जरासन व बद्धकोनासन करें। 16–20 सप्ताह के बाद पीठ के बल सीधे लेटकर व्यायाम न करें। 18–20 सप्ताह में Anomaly स्कैन और 24–28 सप्ताह में शुगर (OGTT) जांच करवाएं।']}]},
+{h:'2. सुरक्षित व्यायाम व जांच',b:['सप्ताह में 5 दिन 25–30 मिनट तेज चलें या मार्जरासन व बद्धकोनासन करें। 16–20 सप्ताह के बाद पीठ के बल सीधे लेटकर व्यायाम न करें। 18–22 सप्ताह में Anomaly / TIFFA स्कैन और 24–28 सप्ताह में शुगर (OGTT) जांच करवाएं।']}]},
 {t:'तीसरी तिमाही (28–40 सप्ताह): मस्तिष्क विकास व प्रसव तैयारी',s:[
 {h:'1. आधुनिक पोषण (रोजाना +450 अतिरिक्त कैलोरी)',b:['एसिडिटी से बचने के लिए दिन में 5–6 बार थोड़ा-थोड़ा भोजन करें और रात का खाना सोने से 2 घंटे पहले खा लें। पैरों की ऐंठन रोकने के लिए केला, नारियल पानी, पालक, मेवे व रागी लें।']},
-{h:'2. सोने की मुद्रा व शिशु की हलचल',b:['रोज 20–30 मिनट हल्की सैर और सोने से पहले पिंडलियों की स्ट्रेचिंग करें। शिशु तक भरपूर रक्त प्रवाह के लिए हमेशा बाईं करवट (Left side) सोएं। भोजन के बाद 2 घंटे में कम से कम 10 हलचल गिनें। 32–36 सप्ताह में Growth स्कैन करवाएं।']}]},
+{h:'2. सोने की मुद्रा व शिशु की हलचल',b:['रोज 20–30 मिनट हल्की सैर और सोने से पहले पिंडलियों की स्ट्रेचिंग करें। शिशु तक भरपूर रक्त प्रवाह के लिए हमेशा बाईं करवट (Left side) सोएं। भोजन के बाद 2 घंटे में कम से कम 10 हलचल गिनें। 32–36 सप्ताह में Growth / Doppler स्कैन डॉक्टर की चिकित्सीय आवश्यकता अनुसार किया जाता है।']}]},
 {t:'गर्भावस्था में क्या न करें (जरूरी सावधानियां)',s:[
 {h:'1. वर्जित खाद्य पदार्थ व दवाएं',b:['कच्चा दूध, कच्चे अंडे, अधपका मांस/मछली, अधिक कच्चा पपीता/अनानास, बेकरी मिठाइयां, कोल्ड्रिंक्स, तंबाखू व शराब से दूर रहें। डॉक्टर से पूछे बिना कोई दवा न लें।']}]},
 {t:'PCOS और हार्मोन संतुलन जीवनशैली',s:[

@@ -9,9 +9,11 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{background:var(--bg);color:var(--t);line-height:1.5;padding:10px 12px 30px}
 .wrap{max-width:760px;margin:0 auto}
-.hdr{background:linear-gradient(135deg,#115e59,#0f766e);color:#fff;padding:14px 17px;border-radius:15px;margin-bottom:9px}
+.hdr{background:linear-gradient(135deg,#115e59,#0f766e);color:#fff;padding:14px 17px;border-radius:15px;margin-bottom:8px}
 .hdr span{font-size:10.5px;font-weight:800;background:rgba(255,255,255,.18);padding:3px 9px;border-radius:99px;text-transform:uppercase}
 .hdr h1{font-size:19px;margin:6px 0 2px;font-weight:800}.hdr p{font-size:12.5px;opacity:.92}
+.drbar{background:#fff;padding:7px 10px;border-radius:11px;margin-bottom:8px;display:flex;gap:7px;align-items:center;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.drbar span{font-size:12.5px;font-weight:800;color:var(--pd);white-space:nowrap}
 .nav{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;background:#cbd5e1;padding:5px;border-radius:12px;margin-bottom:10px}
 .nbtn{border:none;background:transparent;padding:9px 6px;border-radius:9px;font-size:13px;font-weight:800;color:#334155;cursor:pointer}
 .nbtn.on{background:#fff;color:var(--pd);box-shadow:0 1px 4px rgba(0,0,0,.08)}
@@ -20,7 +22,7 @@ body{background:var(--bg);color:var(--t);line-height:1.5;padding:10px 12px 30px}
 .ct{font-size:16px;font-weight:800;color:var(--pd);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center}
 .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 label{display:block;font-size:12px;font-weight:700;color:var(--m);margin-bottom:3px}
-input{width:100%;padding:9px 10px;border:1.5px solid var(--b);border-radius:9px;font-size:14.5px;background:#fff}
+input{width:100%;padding:8px 10px;border:1.5px solid var(--b);border-radius:9px;font-size:14px;background:#fff}
 .res{background:var(--pl);border:1.5px solid #99f6e4;border-radius:11px;padding:11px 13px;margin:8px 0}
 .res strong{font-size:20px;color:var(--pd)}
 .srow{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f5f9;font-size:13.5px}
@@ -37,8 +39,8 @@ input{width:100%;padding:9px 10px;border:1.5px solid var(--b);border-radius:9px;
 .sec ul{padding-left:16px;font-size:13.5px;color:#1e293b}.sec li{margin-bottom:3px}
 .warn{background:#fef2f2;border:1.5px solid #fecaca;border-left:4px solid #dc2626;border-radius:9px;padding:10px 12px;margin-top:8px;font-size:13px;color:#7f1d1d}
 .kbox{background:#f0fdf4;border:1.5px solid #86efac;border-radius:11px;padding:12px;text-align:center;margin-bottom:8px}
-.kbtn{background:#15803d;color:#fff;border:none;padding:12px 18px;border-radius:99px;font-size:16px;font-weight:800;cursor:pointer;margin:8px 0}
-.vlink{display:block;background:#fff;border:1.5px solid var(--b);border-radius:9px;padding:10px 12px;margin-bottom:7px;text-decoration:none;color:var(--t);font-weight:700;font-size:13.5px}
+.kbtn{background:#15803d;color:#fff;border:none;padding:11px 18px;border-radius:99px;font-size:15px;font-weight:800;cursor:pointer;margin:7px 0}
+.vlink{display:block;background:#fff;border:1.5px solid var(--b);border-radius:9px;padding:9px 11px;margin-bottom:7px;text-decoration:none;color:var(--t);font-weight:700;font-size:13.5px}
 .vlink span{display:block;font-size:12px;color:var(--p);margin-top:2px}
 .foot{text-align:center;font-size:11.5px;color:var(--m);margin-top:12px}
 </style>
@@ -46,6 +48,7 @@ input{width:100%;padding:9px 10px;border:1.5px solid var(--b);border-radius:9px;
 <body>
 <div class="wrap">
   <div class="hdr"><span>Chair-Side Clinical Utility</span><h1>Women's Care & Fertility Assistant</h1><p>Antenatal, PCOS, Ovulation & Patient Assistance Education</p></div>
+  <div class="drbar"><span>👨‍⚕️ Doctor:</span><input id="drName" placeholder="Type Doctor / Clinic Name..." oninput="localStorage.setItem('mt_dr',this.value)" style="padding:6px 9px;font-size:13.5px"></div>
   <div class="nav">
     <button class="nbtn on" id="n-0" onclick="tab(0)">Antenatal & Scans</button>
     <button class="nbtn" id="n-1" onclick="tab(1)">PCOS & Metabolic</button>
@@ -110,6 +113,8 @@ input{width:100%;padding:9px 10px;border:1.5px solid var(--b);border-radius:9px;
 </div>
 <script>
 const $=id=>document.getElementById(id),fmtD=d=>d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+$('drName').value=localStorage.getItem('mt_dr')||'';
+function openWA(txt){const dr=$('drName').value.trim();window.open('https://wa.me/?text='+encodeURIComponent((dr?'*'+dr+'*\n\n':'')+txt),'_blank')}
 function tab(i){[0,1,2,3].forEach(x=>{$('n-'+x).classList.toggle('on',x===i);$('c-'+x).classList.toggle('on',x===i)})}
 function addD(d,n){const r=new Date(d);r.setDate(r.getDate()+n);return r}
 function resetANC(){$('lmp').value='';$('cyc').value=28;$('pName').value='';$('ancRes').innerHTML='Select LMP date above to calculate Gestational Age, EDD & Scan Dates.';$('scanList').innerHTML=''}
@@ -125,7 +130,7 @@ function calcANC(){
 function waANC(){
   if(!$('lmp').value){alert('Please select LMP date first.');return}
   const nm=$('pName').value.trim(),txt=$('ancRes').innerText.replace(/\n+/g,' | '),sc=[...document.querySelectorAll('#scanList .srow')].map(r=>'• '+r.innerText.replace('\n',': ')).join('\n');
-  window.open('https://wa.me/?text='+encodeURIComponent(`*Antenatal & Scan Schedule*${nm?'\nPatient: *'+nm+'*':''}\n${txt}\n\n*Upcoming Scans:*\n${sc}`),'_blank');
+  openWA(`*Antenatal & Scan Schedule*${nm?'\nPatient: *'+nm+'*':''}\n${txt}\n\n*Upcoming Scans:*\n${sc}`);
 }
 function calcPCOS(){
   const g=parseFloat($('fGlu').value),i=parseFloat($('fIns').value),l=parseFloat($('lh').value),f=parseFloat($('fsh').value);
@@ -185,7 +190,7 @@ tabs:['पहली तिमाही','दूसरी तिमाही','�
 warn:'<b>तुरंत डॉक्टर से संपर्क करें:</b> योनि से रक्तस्राव/धब्बे, पानी रिसाव, तेज सिरदर्द या धुंधला दिखना, चेहरे/हाथों में सूजन, तेज बुखार, पेशाब में जलन या तीसरी तिमाही में बच्चे की हलचल कम होने पर तुरंत दिखाएं।',
 cards:[
 {t:'पहली तिमाही (1–13 सप्ताह): नींव और मिचली की देखभाल',s:[
-{h:'1. आधुनिक पोषण (+0 अतिरिक्त कैलोरी)',b:['पहले 3 महीनों में "दो लोगों का खाना" जरूरी नहीं; पालक, मेथी, अंकुरित मूंग/चना, दालें, दही, छाछ, भीगे बादाम व अखरोट लें.','मिचली से बचने के लिए हर 2.5–3 घंटे में थोड़ा-थोड़ा खाएं और सुबह उठने से पहले भुने चने, खाखरा या टोस्ट लें।']},
+{h:'1. आधुनिक पोषण (+0 अतिरिक्त कैलोरी)',b:['पहले 3 महीनों में "दो लोगों का खाना" जरूरी नहीं; पालक, मेथी, अंकुरित मूंग/चना, दालें, दही, छाछ, भीगे बादाम व अखरोट लें।','मिचली से बचने के लिए हर 2.5–3 घंटे में थोड़ा-थोड़ा खाएं और सुबह उठने से पहले भुने चने, खाखरा या टोस्ट लें।']},
 {h:'2. सुरक्षित व्यायाम व जांच',b:['रोज 20–25 मिनट टहलें और 5 मिनट प्राणायाम व Kegel व्यायाम करें। 11–13+6 सप्ताह में NT/NB स्कैन करवाएं।']}]},
 {t:'दूसरी तिमाही (14–27 सप्ताह): तेज विकास व हड्डियों की मजबूती',s:[
 {h:'1. आधुनिक पोषण (रोजाना +350 अतिरिक्त कैलोरी)',b:['रोज 65–75 ग्राम प्रोटीन लें: गाढ़ी दाल, पनीर, दही, सोयाबीन, अंकुरित अनाज, मूंगफली, कद्दू/तिल के बीज (मांसाहारी हैं तो अंडे/मछली)।','आयरन युक्त भोजन के साथ नींबू/आंवला लें। चाय, कॉफी व दूध भोजन या आयरन की गोलियों से 2 घंटे दूर रखें।']},
@@ -204,7 +209,7 @@ function setL(l){L=l;['en','mr','hi'].forEach(x=>$('l-'+x).classList.toggle('on'
 function setT(t){T=t;renderG()}
 function addKick(){if(!kStart)kStart=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});kicks++;renderG()}
 function resetKick(){kicks=0;kStart=null;renderG()}
-function waKick(){window.open('https://wa.me/?text='+encodeURIComponent(`*Daily Fetal Movement (Kick) Count*\nStarted: ${kStart||'Now'}\nTotal Movements Recorded: *${kicks}*\nStatus: ${kicks>=10?'Reassuring (≥10 movements)':'Counting in progress'}`),'_blank')}
+function waKick(){openWA(`*Daily Fetal Movement (Kick) Count*\nStarted: ${kStart||'Now'}\nTotal Movements Recorded: *${kicks}*\nStatus: ${kicks>=10?'Reassuring (≥10 movements)':'Counting in progress'}`)}
 function renderG(){
   const d=D[L],c=d.cards[T];
   $('bOne').textContent=d.b1;$('bAll').textContent=d.b2;
@@ -223,7 +228,7 @@ function fmtG(c){return`*${c.t}*\n`+c.s.map(sec=>`\n*${sec.h}*\n`+sec.b.map(li=>
 function waGuide(all){
   const d=D[L],w=d.warn.replace(/<[^>]+>/g,'');
   const body=all?d.cards.slice(0,5).map(fmtG).join('\n\n──────────\n\n'):fmtG(d.cards[T]);
-  window.open('https://wa.me/?text='+encodeURIComponent(`*${d.ht}*\n\n${body}\n\n⚠️ ${w}`),'_blank');
+  openWA(`*${d.ht}*\n\n${body}\n\n⚠️ ${w}`);
 }
 renderG();
 </script>

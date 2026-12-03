@@ -48,8 +48,8 @@ input{width:100%;padding:8px 10px;border:1.5px solid var(--b);border-radius:9px;
 <body>
 <div class="wrap">
   <div class="hdr"><span>Chair-Side Clinical Utility</span><h1>Women's Care & Fertility Assistant</h1><p>Antenatal, PCOS, Ovulation & Patient Assistance Education</p></div>
-  <div class="drbar"><span>👨‍⚕️ Doctor:</span><input id="drName" placeholder="Type Doctor / Clinic Name..." oninput="localStorage.setItem('mt_dr',this.value)" style="padding:6px 9px;font-size:13.5px"></div>
-  <div class="nav">
+  <div class="drbar" id="drBar"><span>👨‍⚕️ Doctor:</span><input id="drName" placeholder="Type Doctor / Clinic Name..." oninput="localStorage.setItem('mt_dr',this.value)" style="padding:6px 9px;font-size:13.5px"></div>
+  <div class="nav" id="mainNav">
     <button class="nbtn on" id="n-0" onclick="tab(0)">Antenatal & Scans</button>
     <button class="nbtn" id="n-1" onclick="tab(1)">PCOS & Metabolic</button>
     <button class="nbtn" id="n-2" onclick="tab(2)">Ovulation & hCG</button>
@@ -66,7 +66,7 @@ input{width:100%;padding:8px 10px;border:1.5px solid var(--b);border-radius:9px;
     <div id="scanList"></div>
     <label style="margin-top:8px">Patient Name (Optional)</label>
     <input id="pName" placeholder="e.g. Sneha">
-    <button class="wabtn" onclick="waANC()">📲 Share Antenatal Slip on WhatsApp</button>
+    <button class="wabtn" onclick="waANC()">📲 Share Antenatal Slip + Care Guide Link</button>
   </div>
 
   <div class="card" id="c-1">
@@ -112,7 +112,8 @@ input{width:100%;padding:8px 10px;border:1.5px solid var(--b);border-radius:9px;
   <div class="foot">Educational Awareness Initiative • Always follow your gynecologist's personalized medical advice.</div>
 </div>
 <script>
-const $=id=>document.getElementById(id),fmtD=d=>d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+const $=id=>document.getElementById(id),fmtD=d=>d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}),BASE='https://meditruepharma-ux.github.io/meditrue-tool/';
+let curTri=0;
 $('drName').value=localStorage.getItem('mt_dr')||'';
 function openWA(txt){const dr=$('drName').value.trim();window.open('https://wa.me/?text='+encodeURIComponent((dr?'*'+dr+'*\n\n':'')+txt),'_blank')}
 function tab(i){[0,1,2,3].forEach(x=>{$('n-'+x).classList.toggle('on',x===i);$('c-'+x).classList.toggle('on',x===i)})}
@@ -122,7 +123,9 @@ function calcANC(){
   const v=$('lmp').value;if(!v)return;
   const lmp=new Date(v+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);
   const adj=(parseInt($('cyc').value)||28)-28,days=Math.floor((now-lmp)/864e5);
-  const w=Math.floor(days/7),d=days%7,edd=addD(lmp,280+adj),tri=w<14?'Trimester 1 (0–13 wks)':w<28?'Trimester 2 (14–27 wks)':'Trimester 3 (28–40 wks)';
+  const w=Math.floor(days/7),d=days%7,edd=addD(lmp,280+adj);
+  curTri=w<14?0:w<28?1:2;
+  const tri=curTri===0?'Trimester 1 (0–13 wks)':curTri===1?'Trimester 2 (14–27 wks)':'Trimester 3 (28–40 wks)';
   $('ancRes').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><div><small>Gestational Age</small><br><strong>${w}W ${d}D</strong><br><small>${tri}</small></div><div style="text-align:right"><small>Expected Delivery (EDD)</small><br><strong>${fmtD(edd)}</strong></div></div>`;
   const sc=[['NT / NB Scan (11–13+6 wks)',77+adj,97+adj],['Anomaly / TIFFA Scan (18–20 wks)',126+adj,140+adj],['GDM / OGTT Screening (24–28 wks)',168+adj,196+adj],['Growth & Doppler (32–36 wks)',224+adj,252+adj]];
   $('scanList').innerHTML=sc.map(s=>`<div class="srow"><span>${s[0]}</span><strong>${fmtD(addD(lmp,s[1]))} – ${fmtD(addD(lmp,s[2]))}</strong></div>`).join('');
@@ -130,7 +133,8 @@ function calcANC(){
 function waANC(){
   if(!$('lmp').value){alert('Please select LMP date first.');return}
   const nm=$('pName').value.trim(),txt=$('ancRes').innerText.replace(/\n+/g,' | '),sc=[...document.querySelectorAll('#scanList .srow')].map(r=>'• '+r.innerText.replace('\n',': ')).join('\n');
-  openWA(`*Antenatal & Scan Schedule*${nm?'\nPatient: *'+nm+'*':''}\n${txt}\n\n*Upcoming Scans:*\n${sc}`);
+  const link=`${BASE}?guide=1&t=${curTri}`;
+  openWA(`*Antenatal & Scan Schedule*${nm?'\nPatient: *'+nm+'*':''}\n${txt}\n\n*Upcoming Scans:*\n${sc}\n\n📖 *Trimester Diet, Safe Exercise & Care Guide (English / मराठी / हिंदी):*\n${link}`);
 }
 function calcPCOS(){
   const g=parseFloat($('fGlu').value),i=parseFloat($('fIns').value),l=parseFloat($('lh').value),f=parseFloat($('fsh').value);
@@ -228,7 +232,12 @@ function fmtG(c){return`*${c.t}*\n`+c.s.map(sec=>`\n*${sec.h}*\n`+sec.b.map(li=>
 function waGuide(all){
   const d=D[L],w=d.warn.replace(/<[^>]+>/g,'');
   const body=all?d.cards.slice(0,5).map(fmtG).join('\n\n──────────\n\n'):fmtG(d.cards[T]);
-  openWA(`*${d.ht}*\n\n${body}\n\n⚠️ ${w}`);
+  openWA(`*${d.ht}*\n\n${body}\n\n⚠️ ${w}\n\n🔗 *Interactive Care Guide & Kick Counter:*\n${BASE}?guide=1&t=${T}`);
+}
+const qp=new URLSearchParams(location.search);
+if(qp.get('guide')==='1'){
+  $('drBar').style.display='none';$('mainNav').style.display='none';
+  tab(3);const qt=parseInt(qp.get('t'));if(!isNaN(qt)&&qt>=0&&qt<=5)T=qt;
 }
 renderG();
 </script>

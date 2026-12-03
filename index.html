@@ -12,8 +12,9 @@ body{background:var(--bg);color:var(--t);line-height:1.5;padding:10px 12px 30px}
 .hdr{background:linear-gradient(135deg,#115e59,#0f766e);color:#fff;padding:14px 17px;border-radius:15px;margin-bottom:8px}
 .hdr span{font-size:11px;font-weight:800;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:99px;text-transform:uppercase}
 .hdr h1{font-size:19px;margin:6px 0 2px;font-weight:800}.hdr p{font-size:12.5px;opacity:.92}
-.drbar{background:#fff;padding:7px 10px;border-radius:11px;margin-bottom:8px;display:flex;gap:7px;align-items:center;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.drbar{background:#fff;padding:7px 10px;border-radius:11px;margin-bottom:8px;display:flex;gap:6px;align-items:center;box-shadow:0 1px 4px rgba(0,0,0,.04)}
 .drbar span{font-size:12.5px;font-weight:800;color:var(--pd);white-space:nowrap}
+.drbtn{border:none;background:var(--pd);color:#fff;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer}
 .nav{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;background:#cbd5e1;padding:5px;border-radius:12px;margin-bottom:10px}
 .nbtn{border:none;background:transparent;padding:9px 6px;border-radius:9px;font-size:13px;font-weight:800;color:#334155;cursor:pointer}
 .nbtn.on{background:#fff;color:var(--pd);box-shadow:0 1px 4px rgba(0,0,0,.08)}
@@ -48,7 +49,7 @@ input{width:100%;padding:8px 10px;border:1.5px solid var(--b);border-radius:9px;
 <body>
 <div class="wrap">
   <div class="hdr"><span id="hBadge">Chair-Side Clinical Utility</span><h1 id="hMain">Women's Care & Fertility Assistant</h1><p id="hSub">Antenatal, PCOS, Ovulation & Patient Assistance Education</p></div>
-  <div class="drbar" id="drBar"><span>👨‍⚕️ Doctor:</span><input id="drName" placeholder="Type Doctor / Clinic Name..." oninput="localStorage.setItem('mt_dr',this.value)" style="padding:6px 9px;font-size:13.5px"></div>
+  <div class="drbar" id="drBar"><span>👨‍⚕️ Doctor:</span><input id="drName" placeholder="Type Doctor Name..." oninput="localStorage.setItem('mt_dr',this.value)" style="padding:6px 8px;font-size:13.5px"><button class="drbtn" onclick="shareToDr()">📲 Send to Dr</button></div>
   <div class="nav" id="mainNav">
     <button class="nbtn on" id="n-0" onclick="tab(0)">Antenatal & Scans</button>
     <button class="nbtn" id="n-1" onclick="tab(1)">PCOS & Metabolic</button>
@@ -112,10 +113,12 @@ input{width:100%;padding:8px 10px;border:1.5px solid var(--b);border-radius:9px;
   <div class="foot">Educational Awareness Initiative • Always follow your gynecologist's personalized medical advice.</div>
 </div>
 <script>
-const $=id=>document.getElementById(id),fmtD=d=>d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}),BASE='https://meditruepharma-ux.github.io/meditrue-tool/';
+const $=id=>document.getElementById(id),fmtD=d=>d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}),BASE='https://meditruepharma-ux.github.io/meditrue-tool/',qp=new URLSearchParams(location.search);
 let curTri=0;
+const _pdr=qp.get('dr');if(_pdr)localStorage.setItem('mt_dr',_pdr);
 $('drName').value=localStorage.getItem('mt_dr')||'';
 function guideURL(t){const dr=$('drName').value.trim();return`${BASE}?guide=1&t=${t}${dr?'&dr='+encodeURIComponent(dr):''}`}
+function shareToDr(){const dr=$('drName').value.trim();if(!dr){alert('Please type the Doctor\'s name first.');return}const drLink=`${BASE}?dr=${encodeURIComponent(dr)}`,ptLink=guideURL(0);window.open('https://wa.me/?text='+encodeURIComponent(`Respected *${dr}*,\n\nHere is your personalized *Women's Care & Fertility Assistant* for quick chair-side Antenatal/Scan dates, PCOS HOMA-IR, Beta-hCG doubling, and 3-language Patient Care Guides (English / मराठी / हिंदी):\n\n🩺 *Your Clinic Clinical Tool:*\n${drLink}\n\n📖 *Direct Patient Care Link (to forward to your patients):*\n${ptLink}`),'_blank')}
 function openWA(txt){const dr=$('drName').value.trim();window.open('https://wa.me/?text='+encodeURIComponent((dr?'*'+dr+'*\n\n':'')+txt),'_blank')}
 function tab(i){[0,1,2,3].forEach(x=>{$('n-'+x).classList.toggle('on',x===i);$('c-'+x).classList.toggle('on',x===i)})}
 function addD(d,n){const r=new Date(d);r.setDate(r.getDate()+n);return r}
@@ -234,7 +237,6 @@ function waGuide(all){
   const body=all?d.cards.slice(0,5).map(fmtG).join('\n\n──────────\n\n'):fmtG(d.cards[T]);
   openWA(`*${d.ht}*\n\n${body}\n\n⚠️ ${w}\n\n🔗 *Interactive Care Guide & Kick Counter:*\n${guideURL(T)}`);
 }
-const qp=new URLSearchParams(location.search);
 if(qp.get('guide')==='1'){
   $('drBar').style.display='none';$('mainNav').style.display='none';
   const qdr=qp.get('dr');if(qdr){$('drName').value=qdr;$('hBadge').textContent='👨‍⚕️ '+qdr}else{$('hBadge').textContent='Patient Care Education'}

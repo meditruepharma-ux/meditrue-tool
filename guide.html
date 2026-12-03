@@ -2,169 +2,102 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
 <title>Pregnancy Care, Nutrition & Exercise Guide</title>
 <style>
 :root{--p:#0f766e;--pd:#115e59;--pl:#f0fdfa;--wa:#16a34a;--bg:#e2e8f0;--c:#fff;--t:#0f172a;--m:#475569;--b:#cbd5e1}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-body{background:var(--bg);color:var(--t);line-height:1.6;padding:12px 14px 36px}
-.wrap{max-width:780px;margin:0 auto}
-.hdr{background:linear-gradient(135deg,#115e59,#0f766e);color:#fff;padding:18px 20px;border-radius:16px;margin-bottom:12px}
-.hdr span{font-size:11px;font-weight:800;letter-spacing:.7px;background:rgba(255,255,255,.16);padding:3px 10px;border-radius:99px;text-transform:uppercase}
-.hdr h1{font-size:21px;margin:8px 0 3px;font-weight:800}
-.hdr p{font-size:13.5px;opacity:.92}
-.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--c);padding:6px;border-radius:12px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
-.lbtn{border:none;background:transparent;padding:9px;border-radius:9px;font-size:15px;font-weight:800;color:var(--m);cursor:pointer}
+body{background:var(--bg);color:var(--t);line-height:1.55;padding:12px 14px 32px}
+.wrap{max-width:760px;margin:0 auto}
+.hdr{background:linear-gradient(135deg,#115e59,#0f766e);color:#fff;padding:16px 18px;border-radius:15px;margin-bottom:10px}
+.hdr span{font-size:11px;font-weight:800;background:rgba(255,255,255,.18);padding:3px 9px;border-radius:99px;text-transform:uppercase}
+.hdr h1{font-size:20px;margin:7px 0 2px;font-weight:800}.hdr p{font-size:13px;opacity:.92}
+.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--c);padding:6px;border-radius:12px;margin-bottom:9px}
+.lbtn{border:none;background:transparent;padding:8px;border-radius:9px;font-size:15px;font-weight:800;color:var(--m);cursor:pointer}
 .lbtn.on{background:var(--pd);color:#fff}
-.tbar{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}
-@media(min-width:600px){.tbar{grid-template-columns:repeat(4,1fr)}}
-.tbtn{border:1.5px solid var(--b);background:var(--c);padding:9px 8px;border-radius:11px;font-size:13px;font-weight:800;color:var(--t);cursor:pointer;text-align:center}
+.tbar{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:10px}
+@media(min-width:580px){.tbar{grid-template-columns:repeat(4,1fr)}}
+.tbtn{border:1.5px solid var(--b);background:var(--c);padding:8px 6px;border-radius:10px;font-size:12.5px;font-weight:800;color:var(--t);cursor:pointer}
 .tbtn.on{background:var(--pl);border-color:var(--p);color:var(--pd)}
-.card{background:var(--c);border-radius:16px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.ctitle{font-size:18px;font-weight:800;color:var(--pd);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #f1f5f9}
-.sec{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid var(--p);border-radius:11px;padding:12px 14px;margin-bottom:11px}
-.sec h3{font-size:15px;font-weight:800;color:var(--pd);margin-bottom:5px}
-.sec ul{padding-left:18px;font-size:14.5px;color:#1e293b}
-.sec li{margin-bottom:5px}
-.warn{background:#fef2f2;border:1.5px solid #fecaca;border-left:5px solid #dc2626;border-radius:11px;padding:12px 14px;margin-top:12px;font-size:14px;color:#7f1d1d}
-.warn strong{display:block;font-size:15px;margin-bottom:4px;color:#991b1b}
-.wabtns{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
-@media(min-width:560px){.wabtns{grid-template-columns:1fr 1fr}}
-.wabtn{border:none;background:var(--wa);color:#fff;padding:13px;border-radius:11px;font-size:14.5px;font-weight:800;cursor:pointer}
+.card{background:var(--c);border-radius:15px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.ctitle{font-size:17px;font-weight:800;color:var(--pd);margin-bottom:10px;padding-bottom:7px;border-bottom:2px solid #f1f5f9}
+.sec{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid var(--p);border-radius:10px;padding:11px 13px;margin-bottom:10px}
+.sec h3{font-size:14.5px;font-weight:800;color:var(--pd);margin-bottom:4px}
+.sec ul{padding-left:17px;font-size:14px;color:#1e293b}.sec li{margin-bottom:4px}
+.warn{background:#fef2f2;border:1.5px solid #fecaca;border-left:5px solid #dc2626;border-radius:10px;padding:11px 13px;margin-top:10px;font-size:13.5px;color:#7f1d1d}
+.wabtns{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+@media(min-width:540px){.wabtns{grid-template-columns:1fr 1fr}}
+.wabtn{border:none;background:var(--wa);color:#fff;padding:12px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer}
 .wabtn.alt{background:#0f172a}
-.foot{text-align:center;font-size:12px;color:var(--m);margin-top:14px}
+.foot{text-align:center;font-size:11.5px;color:var(--m);margin-top:12px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="hdr">
-    <span>Evidence-Based Antenatal Education</span>
-    <h1 id="hTitle">Pregnancy Care, Nutrition & Exercise Guide</h1>
-    <p id="hSub">Scientifically accurate trimester guidance for expectant mothers</p>
-  </div>
-  <div class="bar">
-    <button class="lbtn on" id="l-en" onclick="setL('en')">English</button>
-    <button class="lbtn" id="l-mr" onclick="setL('mr')">मराठी</button>
-    <button class="lbtn" id="l-hi" onclick="setL('hi')">हिंदी</button>
-  </div>
+  <div class="hdr"><span>Evidence-Based Antenatal Education</span><h1 id="hTitle">Pregnancy Care, Nutrition & Exercise Guide</h1><p id="hSub">Scientifically accurate trimester guidance for expectant mothers</p></div>
+  <div class="bar"><button class="lbtn on" id="l-en" onclick="setL('en')">English</button><button class="lbtn" id="l-mr" onclick="setL('mr')">मराठी</button><button class="lbtn" id="l-hi" onclick="setL('hi')">हिंदी</button></div>
   <div class="tbar" id="tBar"></div>
   <div class="card">
-    <div class="ctitle" id="cTitle"></div>
-    <div id="cBody"></div>
-    <div class="warn" id="wBox"></div>
-    <div class="wabtns">
-      <button class="wabtn" onclick="sendWA(false)" id="bOne">📲 Share This Section on WhatsApp</button>
-      <button class="wabtn alt" onclick="sendWA(true)" id="bAll">📋 Share Complete 3-Trimester Guide</button>
-    </div>
+    <div class="ctitle" id="cTitle"></div><div id="cBody"></div><div class="warn" id="wBox"></div>
+    <div class="wabtns"><button class="wabtn" onclick="sendWA(false)" id="bOne">📲 Share This Section on WhatsApp</button><button class="wabtn alt" onclick="sendWA(true)" id="bAll">📋 Share Complete 3-Trimester Guide</button></div>
   </div>
   <div class="foot" id="fNote">Educational awareness guide only. Always follow your gynecologist's personalized medical advice.</div>
 </div>
 <script>
 let L='en',T=0;
 const D={
-en:{
-  ht:'Pregnancy Care, Nutrition & Exercise Guide',hs:'Scientifically accurate trimester guidance for expectant mothers',
-  b1:'📲 Share This Section on WhatsApp',b2:'📋 Share Complete 3-Trimester Guide',
-  fn:'Educational awareness guide only. Always follow your gynecologist\'s personalized medical advice.',
-  tabs:['1st Trimester (1–13 Wks)','2nd Trimester (14–27 Wks)','3rd Trimester (28–40 Wks)','Avoid & Red Flags'],
-  warn:'<strong>Immediate Doctor Contact (Warning Signs):</strong> Contact your gynecologist immediately if you notice vaginal bleeding or spotting, fluid leakage, severe headache with blurred vision, sudden swelling of face/hands, high fever, burning urination, or reduced baby movements in the 3rd trimester.',
-  cards:[
-    {t:'First Trimester (Weeks 1–13): Foundation & Nausea Care',s:[
-      {h:'1. Modern Nutrition Science (+0 Extra Calories Needed)',b:['"Eating for two" is a myth in the first 3 months; calorie needs remain normal, while micronutrient quality is critical for the baby\'s brain, neural tube, and heart formation.','Eat small, frequent meals every 2.5–3 hours to keep blood sugar steady and reduce morning sickness.','Focus on folate- and choline-rich whole foods: dark leafy greens (spinach, fenugreek), sprouted moong/matki, lentils, curd, buttermilk, soaked almonds, and walnuts.','Keep a dry snack (roasted chana, whole-wheat khakhra, or toast) beside your bed and eat 2–3 bites before standing up in the morning.']},
-      {h:'2. Safe Exercise & Daily Activity',b:['Light-to-moderate walking for 20–25 minutes daily improves circulation, mood, and digestion without overexertion.','Practice gentle deep diaphragmatic breathing and basic pelvic floor (Kegel) squeezes for 5 minutes daily.','Avoid overheating, hot saunas, heavy lifting, or exercising to exhaustion during early pregnancy fatigue.']},
-      {h:'3. Hydration, Sleep & Checkups',b:['Sip 8–10 glasses of fluids daily (water, lemon water, coconut water, ginger-infused warm water) between meals rather than gulping large amounts with food.','Follow your gynecologist\'s prescribed antenatal regimen faithfully and complete your NT/NB ultrasound scan between 11 and 13+6 weeks.']}
-    ]},
-    {t:'Second Trimester (Weeks 14–27): Rapid Growth & Bone Building',s:[
-      {h:'1. Modern Nutrition Science (+350 Extra Calories/Day)',b:['Your baby\'s skeleton, muscles, and brain grow rapidly now, and maternal blood volume expands by nearly 40–50%.','Prioritize daily protein (65–75 g/day): include thick dal, paneer, curd, tofu, sprouted pulses, soy, roasted peanuts, pumpkin/sesame seeds, and eggs/fish if non-vegetarian.','Boost natural iron and calcium absorption: pair iron-rich foods (greens, garden cress/halim, dates, legumes) with Vitamin C (lemon, amla, orange). Keep tea, coffee, and milk at least 2 hours away from iron-rich meals or prescribed supplements.']},
-      {h:'2. Safe Exercise & Posture (ACOG Guidelines)',b:['Aim for 25–30 minutes of brisk walking or prenatal yoga 5 days a week to support healthy weight gain and lower gestational diabetes risk.','Include safe stretches: Cat-Cow pose (Marjaryasana) for lower back relief, Butterfly pose (Baddha Konasana) for hip flexibility, and pelvic tilts.','After 16–20 weeks, avoid exercises that require lying flat on your back for long periods, as the growing uterus can compress major blood vessels.']},
-      {h:'3. Key Scans & Screening',b:['Complete your detailed Anomaly / TIFFA scan at 18–20 weeks and your Gestational Diabetes (OGTT) blood sugar screening at 24–28 weeks.']}
-    ]},
-    {t:'Third Trimester (Weeks 28–40): Brain Myelination & Birth Prep',s:[
-      {h:'1. Modern Nutrition Science (+450 Extra Calories/Day)',b:['Peak fetal brain development and healthy weight gain occur in the final 12 weeks.','Switch to 5–6 small, balanced meals daily to prevent acid reflux and heartburn caused by upward pressure on the stomach; finish dinner at least 2 hours before bedtime.','Include magnesium- and potassium-rich foods (banana, coconut water, spinach, soaked nuts, pumpkin seeds, ragi/nachni) to support muscle relaxation and prevent night-time calf cramps.']},
-      {h:'2. Safe Exercise & Sleep Posture',b:['Continue gentle 20–30 minute daily walks, supported wall squats, pelvic rocking, and calf stretches before sleep to ease leg cramps and pelvic pressure.','Always sleep on your side—preferably the LEFT side—with a pillow between your knees to maximize blood and oxygen flow to the placenta.']},
-      {h:'3. Daily Fetal Movement Count (DFMC)',b:['After meals, rest on your left side and count baby movements; you should feel at least 10 distinct movements within 2 hours. Complete your Growth & Doppler scan at 32–36 weeks.']}
-    ]},
-    {t:'Foods & Habits to Strictly Avoid Throughout Pregnancy',s:[
-      {h:'1. Unsafe Foods & Beverages',b:['Avoid raw or unpasteurized milk/soft cheeses, raw or half-cooked eggs, undercooked meat/fish, and unwashed raw salads from outside eateries.','Avoid excess raw papaya, excess pineapple, high-sugar bakery sweets, and packaged sugary sodas that spike blood sugar.','Completely avoid alcohol, tobacco, passive smoke, and excess caffeine (limit tea/coffee to max 1–2 small cups daily, away from meals).']},
-      {h:'2. Medication & Exercise Precautions',b:['Never take any over-the-counter painkiller, herbal powder, or unprescribed medicine without asking your gynecologist first.','Stop exercising immediately if you experience dizziness, chest pain, shortness of breath before exertion, painful contractions, or bleeding.']}
-    ]}
-  ]
-},
-mr:{
-  ht:'गरोदरपणातील काळजी, आहार आणि सुरक्षित व्यायाम मार्गदर्शिका',hs:'आधुनिक वैद्यकीय विज्ञानावर आधारित तिमाहीनुसार संपूर्ण माहिती',
-  b1:'📲 हा भाग WhatsApp वर पाठवा',b2:'📋 संपूर्ण ३ तिमाही मार्गदर्शिका पाठवा',
-  fn:'ही केवळ शैक्षणिक माहिती आहे. नेहमी तुमच्या स्त्रीरोगतज्ज्ञांच्या वैयक्तिक सल्ल्याचे पालन करा.',
-  tabs:['पहिली तिमाही (१–१३ आठवडे)','दुसरी तिमाही (१४–२७ आठवडे)','तिसरी तिमाही (२८–४० आठवडे)','काय टाळावे व धोक्याची लक्षणे'],
-  warn:'<strong>तात्काळ डॉक्टरांशी संपर्क साधा (धोक्याची लक्षणे):</strong> योनीमार्गे रक्तस्त्राव किंवा डाग दिसणे, पाणी जाणे, तीव्र डोकेदुखी किंवा अंधुक दिसणे, चेहरा व हातांवर अचानक सूज येणे, जास्त ताप, लघवीला जळजळ होणे किंवा तिसऱ्या तिमाहीत बाळाची हालचाल कमी जाणवल्यास त्वरित डॉक्टरांना भेटा.',
-  cards:[
-    {t:'पहिली तिमाही (१ ते १३ आठवडे): पायाभरणी आणि मळमळीची काळजी',s:[
-      {h:'१. आधुनिक आहारशास्त्र (+० अतिरिक्त कॅलरीजची गरज)',b:['पहिल्या ३ महिन्यांत "दोन जणांचे जेवण" घेण्याची गरज नसते; कॅलरीज नेहमीप्रमाणेच ठेवाव्यात, परंतु बाळाच्या मेंदू व मणक्याच्या वाढीसाठी पोषक तत्त्वे अत्यंत महत्त्वाची असतात.','रक्तातील साखर स्थिर राहण्यासाठी आणि मळमळ कमी होण्यासाठी दर २.५ ते ३ तासांनी थोडे-थोडे पौष्टिक खावे.','आहारात हिरव्या पालेभाज्या (पालक, मेथी), मोड आलेले मूग/मटकी, डाळी, दही, ताक, भिजवलेले बदाम आणि अक्रोड यांचा समावेश करावा.','सकाळी अंथरुणातून उठण्यापूर्वी २–३ घास कोरडा खाऊ (भाजलेले चणे, खाकरा किंवा टोस्ट) खाल्ल्यास उलटी/मळमळ कमी होते.']},
-      {h:'२. सुरक्षित व्यायाम आणि हालचाल',b:['दररोज २० ते २५ मिनिटे संथ ते मध्यम गतीने चालण्याने रक्ताभिसरण सुधारते, पचन चांगले राहते आणि उत्साह टिकतो.','दररोज ५ मिनिटे दीर्घ श्वसन (प्राणायाम) आणि ओटीपोटाच्या स्नायूंचे सौम्य व्यायाम (Kegel) करावेत.','खूप थकवा येईल असा व्यायाम, अतिउष्णता किंवा जड वस्तू उचलणे टाळावे.']},
-      {h:'३. पाणी, झोप आणि तपासण्या',b:['दिवसभरात ८ ते १० ग्लास द्रवपदार्थ (पाणी, लिंबू सरबत, नारळपाणी, आल्याचे कोमट पाणी) जेवणाच्या मधल्या वेळेत थोडे-थोडे प्यावे.','डॉक्टरांनी दिलेली औषधे नियमित घ्यावीत आणि ११ ते १३+६ आठवड्यांत NT/NB सोनोग्राफी पूर्ण करावी.']}
-    ]},
-    {t:'दुसरी तिमाही (१४ ते २७ आठवडे): बाळाची झपाट्याने वाढ व हाडांची मजबुती',s:[
-      {h:'१. आधुनिक आहारशास्त्र (दररोज +३५० अतिरिक्त कॅलरीज)',b:['या काळात बाळाची हाडे, स्नायू व मेंदू वेगाने वाढतात आणि आईच्या शरीरातील रक्ताचे प्रमाण ४०–५०% वाढते.','दररोज प्रथिने (६५–७५ ग्रॅम) आवश्यक असतात: घट्ट वरण/डाळी, पनीर, दही, सोयाबीन, मोड आलेली कडधान्ये, शेंगदाणे, भोपळ्याच्या व तिळाच्या बिया (मांसाहारी असल्यास अंडी/मासे) घ्यावेत.','लोह आणि कॅल्शियम शोषणाचा नियम: लोहयुक्त अन्नासोबत (पालेभाज्या, अळीव, खजूर) लिंबू किंवा आवळा घ्यावा. चहा, कॉफी आणि दूध हे जेवणापासून किंवा डॉक्टरांच्या लोह गोळ्यांपासून किमान २ तास दूर ठेवावेत.']},
-      {h:'२. सुरक्षित व्यायाम आणि शरीराची ठेवण',b:['आठवड्यातून ५ दिवस २५–३० मिनिटे चालणे किंवा प्रसूतीपूर्व योगासने केल्याने वजन नियंत्रित राहते आणि गरोदरपणातील मधुमेहाचा (GDM) धोका कमी होतो.','कंबरदुखीसाठी मार्जारासन (Cat-Cow), ओटीपोटाच्या लवचिकतेसाठी बद्धकोनासन (Butterfly pose) आणि पेल्विक टिल्ट्स करावेत.','१६–२० आठवड्यांनंतर पाठीवर सपाट झोपून करायचे व्यायाम टाळावेत, कारण त्यामुळे रक्तवाहिन्यांवर दाब येऊ शकतो.']},
-      {h:'३. महत्त्वाच्या तपासण्या',b:['१८ ते २० आठवड्यांत Anomaly / TIFFA स्कॅन आणि २४ ते २८ आठवड्यांत रक्तातील साखरेची (OGTT) तपासणी करून घ्यावी.']}
-    ]},
-    {t:'तिसरी तिमाही (२८ ते ४० आठवडे): मेंदूचा विकास आणि प्रसूतीची तयारी',s:[
-      {h:'१. आधुनिक आहारशास्त्र (दररोज +४५० अतिरिक्त कॅलरीज)',b:['शेवटच्या १२ आठवड्यांत बाळाच्या मेंदूचा सर्वाधिक विकास होतो आणि वजन वेगाने वाढते.','पोटावर दाब आल्यामुळे होणारी जळजळ (Acidity) टाळण्यासाठी एकाच वेळी पोटभर न जेवता दिवसभरात ५–६ वेळा थोडे-थोडे खावे आणि रात्रीचे जेवण झोपण्यापूर्वी २ तास आधी घ्यावे.','रात्री पोटऱ्यांमध्ये येणारे गोळे (Leg cramps) टाळण्यासाठी केळी, नारळपाणी, पालक, भिजवलेला सुकामेवा, भोपळ्याच्या बिया आणि नाचणी आहारात ठेवावी.']},
-      {h:'२. सुरक्षित व्यायाम आणि झोपण्याची पद्धत',b:['दररोज २०–३० मिनिटे संथ चालणे, भिंतीचा आधार घेऊन हलके स्क्वॅट्स आणि झोपण्यापूर्वी पायांच्या पोटऱ्यांचे स्ट्रेचिंग करावे.','बाळाला आणि वारेला (Placenta) उत्तम रक्त व ऑक्सिजन पुरवठा होण्यासाठी नेहमी डाव्या कुशीवर (Left side) गुडघ्यांमध्ये उशी घेऊन झोपावे.']},
-      {h:'३. बाळाच्या हालचालींची मोजणी (DFMC)',b:['जेवणानंतर डाव्या कुशीवर विश्रांती घेत बाळाच्या हालचाली मोजाव्यात; २ तासांत किमान १० हालचाली जाणवल्या पाहिजेत. ३२–३६ आठवड्यांत Growth स्कॅन करावा.']}
-    ]},
-    {t:'गरोदरपणात काय टाळावे (महत्त्वाची पथ्ये)',s:[
-      {h:'१. टाळायचे अन्नपदार्थ आणि पेये',b:['कच्चे किंवा न उकळलेले दूध, कच्ची अंडी, अर्धवट शिजवलेले मांस/मासे आणि बाहेरील उघड्यावरचे कच्चे सॅलड खाऊ नये.','अति प्रमाणात कच्ची पपई, अननस, बेकरीचे गोड पदार्थ आणि साखरयुक्त कोल्ड्रिंक्स टाळावेत.','मद्यपान, तंबाखू, धुम्रपान (व धुराचा संपर्क) पूर्णपणे टाळावे; चहा-कॉफी दिवसभरात जास्तीत जास्त १–२ लहान कप घ्यावी.']},
-      {h:'२. औषधे आणि व्यायामाची काळजी',b:['स्त्रीरोगतज्ज्ञांच्या सल्ल्याशिवाय कोणतीही वेदनाशामक गोळी, काढा किंवा बाहेरचे औषध स्वतःहून घेऊ नये.','व्यायाम करताना चक्कर आल्यास, छातीत दुखल्यास, श्वास लागल्यास किंवा पोटात कळा आल्यास ताबडतोब थांबावे.']}
-    ]}
-  ]
-},
-hi:{
-  ht:'गर्भावस्था देखभाल, पोषण और सुरक्षित व्यायाम मार्गदर्शिका',hs:'आधुनिक चिकित्सा विज्ञान पर आधारित तिमाही-वार संपूर्ण जानकारी',
-  b1:'📲 यह भाग WhatsApp पर भेजें',b2:'📋 पूरी 3-तिमाही गाइड भेजें',
-  fn:'यह केवल शैक्षणिक जानकारी है। हमेशा अपनी स्त्री रोग विशेषज्ञ की व्यक्तिगत सलाह का पालन करें।',
-  tabs:['पहली तिमाही (1–13 सप्ताह)','दूसरी तिमाही (14–27 सप्ताह)','तीसरी तिमाही (28–40 सप्ताह)','क्या न करें व खतरे के संकेत'],
-  warn:'<strong>तुरंत डॉक्टर से संपर्क करें (खतरे के संकेत):</strong> योनि से रक्तस्राव या धब्बे दिखना, पानी रिसाव, तेज सिरदर्द या धुंधला दिखना, चेहरे और हाथों में अचानक सूजन, तेज बुखार, पेशाब में जलन, या तीसरी तिमाही में बच्चे की हलचल कम महसूस होने पर तुरंत डॉक्टर को दिखाएं।',
-  cards:[
-    {t:'पहली तिमाही (1 से 13 सप्ताह): नींव और मिचली की देखभाल',s:[
-      {h:'1. आधुनिक पोषण विज्ञान (+0 अतिरिक्त कैलोरी की जरूरत)',b:['पहले 3 महीनों में "दो लोगों का खाना" खाने की जरूरत नहीं होती; कैलोरी सामान्य रखें, लेकिन शिशु के मस्तिष्क और रीढ़ के विकास के लिए सूक्ष्म पोषक तत्व अत्यंत आवश्यक हैं।','ब्लड शुगर स्थिर रखने और सुबह की मिचली (Morning sickness) कम करने के लिए हर 2.5 से 3 घंटे में थोड़ा-थोड़ा पौष्टिक भोजन लें।','आहार में हरी पत्तेदार सब्जियां (पालक, मेथी), अंकुरित मूंग/चना, दालें, दही, छाछ, भीगे बादाम और अखरोट शामिल करें।','सुबह बिस्तर से उठने से पहले 2–3 कौर सूखा नाश्ता (भुने चने, खाखरा या टोस्ट) खाने से उल्टी-मिचली में राहत मिलती है।']},
-      {h:'2. सुरक्षित व्यायाम और दिनचर्या',b:['रोजाना 20–25 मिनट धीमी से मध्यम गति से टहलने से रक्त संचार और पाचन बेहतर रहता है।','प्रतिदिन 5 मिनट गहरी सांस लेने (प्राणायाम) और पेल्विक फ्लोर (Kegel) के हल्के व्यायाम करें।','अत्यधिक थकान देने वाले व्यायाम, तेज गर्मी या भारी वजन उठाने से बचें।']},
-      {h:'3. पानी, नींद और जांच',b:['दिन भर में 8–10 गिलास तरल पदार्थ (पानी, नींबू पानी, नारियल पानी, अदरक का गुनगुना पानी) भोजन के बीच में थोड़ा-थोड़ा पिएं।','डॉक्टर द्वारा दी गई दवाएं नियमित लें और 11 से 13+6 सप्ताह के बीच NT/NB अल्ट्रासाउंड स्कैन करवाएं।']}
-    ]},
-    {t:'दूसरी तिमाही (14 से 27 सप्ताह): तेज विकास और हड्डियों की मजबूती',s:[
-      {h:'1. आधुनिक पोषण विज्ञान (रोजाना +350 अतिरिक्त कैलोरी)',b:['इस समय शिशु की हड्डियों, मांसपेशियों और मस्तिष्क का तेजी से विकास होता है और मां के शरीर में रक्त की मात्रा 40–50% तक बढ़ती है।','रोजाना प्रोटीन (65–75 ग्राम) जरूर लें: गाढ़ी दाल, पनीर, दही, टोफू, सोयाबीन, अंकुरित अनाज, मूंगफली, कद्दू व तिल के बीज (मांसाहारी हैं तो अंडे/मछली) लें।','आयरन और कैल्शियम अवशोषण का नियम: आयरन युक्त भोजन (हरी सब्जियां, खजूर, दालें) के साथ नींबू या आंवला लें। चाय, कॉफी और दूध को भोजन या आयरन की गोलियों से कम से कम 2 घंटे दूर रखें।']},
-      {h:'2. सुरक्षित व्यायाम और मुद्रा (ACOG दिशानिर्देश)',b:['सप्ताह में 5 दिन 25–30 मिनट तेज टहलने या प्रसवपूर्व योगासन करने से वजन संतुलित रहता है और गर्भावस्था मधुमेह (GDM) का खतरा घटता है।','कमर दर्द से राहत के लिए मार्जरासन (Cat-Cow), कूल्हों के लचीलेपन के लिए बद्धकोणासन (Butterfly pose) और पेल्विक टिल्ट्स करें।','16–20 सप्ताह के बाद पीठ के बल सीधे लेटकर किए जाने वाले व्यायाम न करें, क्योंकि इससे प्रमुख रक्त वाहिकाओं पर दबाव पड़ सकता है।']},
-      {h:'3. प्रमुख जांचें',b:['18 से 20 सप्ताह में Anomaly / TIFFA स्कैन और 24 से 28 सप्ताह में शुगर (OGTT) की जांच अवश्य करवाएं।']}
-    ]},
-    {t:'तीसरी तिमाही (28 से 40 सप्ताह): मस्तिष्क विकास और प्रसव की तैयारी',s:[
-      {h:'1. आधुनिक पोषण विज्ञान (रोजाना +450 अतिरिक्त कैलोरी)',b:['अंतिम 12 सप्ताहों में शिशु के मस्तिष्क का सर्वाधिक विकास होता है और वजन तेजी से बढ़ता है।','पेट पर दबाव के कारण होने वाली एसिडिटी व सीने की जलन से बचने के लिए दिन में 5–6 बार थोड़ा-थोड़ा भोजन करें और रात का खाना सोने से 2 घंटे पहले खा लें।','रात में पैरों की मांसपेशियों में ऐंठन (Leg cramps) रोकने के लिए केला, नारियल पानी, पालक, भीगे मेवे, कद्दू के बीज और रागी आहार में शामिल करें।']},
-      {h:'2. सुरक्षित व्यायाम और सोने की मुद्रा',b:['रोजाना 20–30 मिनट हल्की सैर, दीवार के सहारे हल्के स्क्वॉट्स और सोने से पहले पिंडलियों (Calf) की स्ट्रेचिंग करें।','शिशु और प्लेसेंटा तक भरपूर रक्त व ऑक्सीजन पहुंचाने के लिए हमेशा बाईं करवट (Left side) घुटनों के बीच तकिया रखकर सोएं।']},
-      {h:'3. शिशु की हलचल की गिनती (DFMC)',b:['भोजन के बाद बाईं करवट आराम करते हुए शिशु की हलचल गिनें; 2 घंटे में कम से कम 10 हलचल महसूस होनी चाहिए। 32–36 सप्ताह में Growth स्कैन करवाएं।']}
-    ]},
-    {t:'गर्भावस्था में क्या न करें (जरूरी सावधानियां)',s:[
-      {h:'1. वर्जित खाद्य पदार्थ और पेय',b:['कच्चा या बिना उबला दूध, कच्चे अंडे, अधपका मांस/मछली और बाहर का खुला कच्चा सलाद न खाएं।','अधिक मात्रा में कच्चा पपीता, अनानास, बेकरी की मिठाइयां और मीठे पैक्ड कोल्ड ड्रिंक्स से बचें।','शराब, तंबाखू और धूम्रपान (व धुएं के संपर्क) से पूरी तरह दूर रहें; चाय-कॉफी दिन में अधिकतम 1–2 छोटे कप ही लें।']},
-      {h:'2. दवाओं और व्यायाम की सावधानी',b:['अपनी स्त्री रोग विशेषज्ञ से पूछे बिना कोई भी दर्द निवारक गोली, काढ़ा या बिना पर्ची की दवा न लें।','व्यायाम के दौरान चक्कर आने, सीने में दर्द, सांस फूलने या पेट में ऐंठन होने पर तुरंत रुक जाएं।']}
-    ]}
-  ]
+en:{ht:'Pregnancy Care, Nutrition & Exercise Guide',hs:'Scientifically accurate trimester guidance for expectant mothers',b1:'📲 Share This Section on WhatsApp',b2:'📋 Share Complete 3-Trimester Guide',fn:'Educational awareness guide only. Always follow your gynecologist\'s personalized medical advice.',
+tabs:['1st Trimester (1–13 Wks)','2nd Trimester (14–27 Wks)','3rd Trimester (28–40 Wks)','Avoid & Red Flags'],
+warn:'<b>Immediate Doctor Contact (Warning Signs):</b> Contact your gynecologist immediately if you notice vaginal bleeding/spotting, fluid leakage, severe headache with blurred vision, sudden swelling of face/hands, high fever, burning urination, or reduced baby movements in the 3rd trimester.',
+cards:[
+{t:'1st Trimester (Weeks 1–13): Foundation & Nausea Care',s:[
+{h:'1. Modern Nutrition (+0 Extra Calories Needed)',b:['"Eating for two" is a myth in the first 3 months; keep calories normal while focusing on folate- & choline-rich foods (spinach, methi, sprouted moong/matki, lentils, curd, soaked almonds, walnuts).','Eat small meals every 2.5–3 hrs to stabilize blood sugar and ease morning sickness. Keep dry snacks (roasted chana, khakhra, toast) beside your bed before standing up.']},
+{h:'2. Safe Exercise & Checkups',b:['Walk 20–25 mins daily at a comfortable pace + 5 mins deep breathing & pelvic floor (Kegel) squeezes. Avoid overheating, heavy lifting, or exhaustion.','Drink 8–10 glasses of fluids between meals. Complete your NT/NB scan at 11–13+6 weeks.']}]},
+{t:'2nd Trimester (Weeks 14–27): Rapid Growth & Bone Building',s:[
+{h:'1. Modern Nutrition (+350 Extra Calories/Day)',b:['Target 65–75 g daily protein (thick dal, paneer, curd, tofu, sprouts, soy, peanuts, pumpkin/sesame seeds, eggs/fish) as baby\'s skeleton and maternal blood volume expand.','Pair iron-rich foods (greens, halim, dates, legumes) with Vitamin C (lemon, amla). Keep tea, coffee, and milk at least 2 hours away from iron meals or prescribed supplements.']},
+{h:'2. Safe Exercise & Scans (ACOG Guidelines)',b:['Do 25–30 mins brisk walking or prenatal yoga (Cat-Cow, Butterfly pose, pelvic tilts) 5 days/week. After 16–20 weeks, avoid exercises lying flat on your back.','Complete your Anomaly/TIFFA scan (18–20 wks) and GDM/OGTT sugar test (24–28 wks).']}]},
+{t:'3rd Trimester (Weeks 28–40): Brain Growth & Birth Prep',s:[
+{h:'1. Modern Nutrition (+450 Extra Calories/Day)',b:['Eat 5–6 small meals daily and finish dinner 2 hrs before sleep to prevent acidity. Include magnesium- & potassium-rich foods (banana, coconut water, spinach, nuts, pumpkin seeds, ragi) to prevent night calf cramps.']},
+{h:'2. Sleep Posture, Exercise & Baby Movements',b:['Continue gentle 20–30 min walks, supported wall squats, and bedtime calf stretches. Always sleep on your LEFT side with a pillow between your knees for optimal placental blood flow.','Count baby movements after meals (at least 10 movements in 2 hrs). Do Growth/Doppler scan at 32–36 wks.']}]},
+{t:'Foods & Habits to Strictly Avoid',s:[
+{h:'1. Unsafe Foods & Medicines',b:['Avoid raw/unpasteurized milk, raw/half-cooked eggs, undercooked meat/fish, excess raw papaya/pineapple, sugary sodas, alcohol, and tobacco. Limit tea/coffee to 1–2 small cups daily.','Never take any painkiller, herbal powder, or unprescribed medicine without asking your gynecologist. Stop exercise immediately if dizzy, breathless, or having cramps/bleeding.']}]}]},
+mr:{ht:'गरोदरपणातील काळजी, आहार आणि सुरक्षित व्यायाम मार्गदर्शिका',hs:'आधुनिक वैद्यकीय विज्ञानावर आधारित तिमाहीनुसार संपूर्ण माहिती',b1:'📲 हा भाग WhatsApp वर पाठवा',b2:'📋 संपूर्ण ३ तिमाही मार्गदर्शिका पाठवा',fn:'ही केवळ शैक्षणिक माहिती आहे. नेहमी तुमच्या स्त्रीरोगतज्ज्ञांच्या वैयक्तिक सल्ल्याचे पालन करा.',
+tabs:['पहिली तिमाही (१–१३ आठवडे)','दुसरी तिमाही (१४–२७ आठवडे)','तिसरी तिमाही (२८–४० आठवडे)','काय टाळावे व धोक्याची लक्षणे'],
+warn:'<b>तात्काळ डॉक्टरांशी संपर्क साधा:</b> योनीमार्गे रक्तस्त्राव/डाग, पाणी जाणे, तीव्र डोकेदुखी किंवा अंधुक दिसणे, चेहरा व हातांवर अचानक सूज, जास्त ताप, लघवीला जळजळ किंवा तिसऱ्या तिमाहीत बाळाची हालचाल कमी जाणवल्यास त्वरित डॉक्टरांना भेटा.',
+cards:[
+{t:'पहिली तिमाही (१–१३ आठवडे): पायाभरणी आणि मळमळीची काळजी',s:[
+{h:'१. आधुनिक आहारशास्त्र (+० अतिरिक्त कॅलरीज)',b:['पहिल्या ३ महिन्यांत "दोन जणांचे जेवण" नको; पालक, मेथी, मोड आलेले मूग/मटकी, डाळी, दही, ताक, भिजवलेले बदाम व अक्रोड घ्या.','मळमळ टाळण्यासाठी दर २.५–३ तासांनी थोडे-थोडे खा आणि सकाळी उठण्यापूर्वी भाजलेले चणे, खाकरा किंवा टोस्टचे २–३ घास घ्या.']},
+{h:'२. सुरक्षित व्यायाम व तपासण्या',b:['दररोज २०–२५ मिनिटे संथ चाला व ५ मिनिटे दीर्घ श्वसन (प्राणायाम) आणि Kegel व्यायाम करा. जड वस्तू उचलणे व अतिथकवा टाळा.','दिवसभरात ८–१० ग्लास पाणी/ताक/नारळपाणी प्या. ११–१३+६ आठवड्यांत NT/NB स्कॅन पूर्ण करा.']}]},
+{t:'दुसरी तिमाही (१४–२७ आठवडे): बाळाची वाढ व हाडांची मजबुती',s:[
+{h:'१. आधुनिक आहारशास्त्र (दररोज +३५० अतिरिक्त कॅलरीज)',b:['दररोज ६५–७५ ग्रॅम प्रथिने घ्या: घट्ट वरण, पनीर, दही, सोयाबीन, कडधान्ये, शेंगदाणे, भोपळ्याच्या/तिळाच्या बिया (मांसाहारी असल्यास अंडी/मासे).','लोहयुक्त अन्नासोबत (पालेभाज्या, अळीव, खजूर) लिंबू/आवळा घ्या. चहा, कॉफी व दूध जेवणापासून किंवा लोह गोळ्यांपासून २ तास दूर ठेवा.']},
+{h:'२. सुरक्षित व्यायाम व तपासण्या',b:['आठवड्यातून ५ दिवस २५–३० मिनिटे चाला किंवा मार्जारासन व बद्धकोनासन करा. १६–२० आठवड्यांनंतर पाठीवर सपाट झोपून व्यायाम टाळा.','१८–२० आठवड्यांत Anomaly स्कॅन व २४–२८ आठवड्यांत शुगर (OGTT) तपासणी करा.']}]},
+{t:'तिसरी तिमाही (२८–४० आठवडे): मेंदूचा विकास व प्रसूतीची तयारी',s:[
+{h:'१. आधुनिक आहारशास्त्र (दररोज +४५० अतिरिक्त कॅलरीज)',b:['अ‍ॅसिडिटी टाळण्यासाठी दिवसभरात ५–६ वेळा थोडे-थोडे जेवा आणि रात्री झोपण्यापूर्वी २ तास आधी जेवण घ्या. पोटऱ्यांचे गोळे टाळण्यासाठी केळी, नारळपाणी, पालक, सुकामेवा व नाचणी घ्या.']},
+{h:'२. झोपण्याची पद्धत, व्यायाम व बाळाची हालचाल',b:['दररोज २०–३० मिनिटे संथ चाला, भिंतीच्या आधारे हलके स्क्वॅट्स व झोपण्यापूर्वी पायांचे स्ट्रेचिंग करा. बाळाला उत्तम रक्तपुरवठा होण्यासाठी नेहमी डाव्या कुशीवर (Left side) झोपा.','जेवणानंतर २ तासांत बाळाच्या किमान १० हालचाली मोजा. ३२–३६ आठवड्यांत Growth स्कॅन करा.']}]},
+{t:'गरोदरपणात काय टाळावे (महत्त्वाची पथ्ये)',s:[
+{h:'१. टाळायचे अन्नपदार्थ व औषधे',b:['कच्चे दूध, कच्ची अंडी, अर्धवट शिजवलेले मांस/मासे, अति कच्ची पपई/अननस, बेकरीचे गोड पदार्थ, कोल्ड्रिंक्स, तंबाखू व मद्यपान पूर्णपणे टाळा. चहा-कॉफी १–२ लहान कपपर्यंत मर्यादित ठेवा.','डॉक्टरांच्या सल्ल्याशिवाय कोणतीही वेदनाशामक गोळी किंवा काढा घेऊ नका. चक्कर किंवा पोटात दुखल्यास व्यायाम थांबवा.']}]}]},
+hi:{ht:'गर्भावस्था देखभाल, पोषण और सुरक्षित व्यायाम मार्गदर्शिका',hs:'आधुनिक चिकित्सा विज्ञान पर आधारित तिमाही-वार संपूर्ण जानकारी',b1:'📲 यह भाग WhatsApp पर भेजें',b2:'📋 पूरी 3-तिमाही गाइड भेजें',fn:'यह केवल शैक्षणिक जानकारी है। हमेशा अपनी स्त्री रोग विशेषज्ञ की व्यक्तिगत सलाह का पालन करें।',
+tabs:['पहली तिमाही (1–13 सप्ताह)','दूसरी तिमाही (14–27 सप्ताह)','तीसरी तिमाही (28–40 सप्ताह)','क्या न करें व खतरे के संकेत'],
+warn:'<b>तुरंत डॉक्टर से संपर्क करें:</b> योनि से रक्तस्राव/धब्बे, पानी रिसाव, तेज सिरदर्द या धुंधला दिखना, चेहरे/हाथों में अचानक सूजन, तेज बुखार, पेशाब में जलन या तीसरी तिमाही में बच्चे की हलचल कम महसूस होने पर तुरंत डॉक्टर को दिखाएं।',
+cards:[
+{t:'पहली तिमाही (1–13 सप्ताह): नींव और मिचली की देखभाल',s:[
+{h:'1. आधुनिक पोषण (+0 अतिरिक्त कैलोरी)',b:['पहले 3 महीनों में "दो लोगों का खाना" जरूरी नहीं; पालक, मेथी, अंकुरित मूंग/चना, दालें, दही, छाछ, भीगे बादाम व अखरोट लें।','मिचली से बचने के लिए हर 2.5–3 घंटे में थोड़ा-थोड़ा खाएं और सुबह उठने से पहले भुने चने, खाखरा या टोस्ट के 2–3 कौर लें।']},
+{h:'2. सुरक्षित व्यायाम व जांच',b:['रोज 20–25 मिनट टहलें और 5 मिनट गहरी सांस (प्राणायाम) व Kegel व्यायाम करें। भारी वजन व अत्यधिक थकान से बचें।','दिन में 8–10 गिलास तरल पदार्थ लें। 11–13+6 सप्ताह में NT/NB स्कैन करवाएं।']}]},
+{t:'दूसरी तिमाही (14–27 सप्ताह): तेज विकास व हड्डियों की मजबूती',s:[
+{h:'1. आधुनिक पोषण (रोजाना +350 अतिरिक्त कैलोरी)',b:['रोज 65–75 ग्राम प्रोटीन लें: गाढ़ी दाल, पनीर, दही, सोयाबीन, अंकुरित अनाज, मूंगफली, कद्दू/तिल के बीज (मांसाहारी हैं तो अंडे/मछली)।','आयरन युक्त भोजन (हरी सब्जियां, खजूर, दालें) के साथ नींबू/आंवला लें। चाय, कॉफी व दूध भोजन या आयरन की गोलियों से 2 घंटे दूर रखें।']},
+{h:'2. सुरक्षित व्यायाम व जांच',b:['सप्ताह में 5 दिन 25–30 मिनट तेज चलें या मार्जरासन व बद्धकोनासन करें। 16–20 सप्ताह के बाद पीठ के बल सीधे लेटकर व्यायाम न करें।','18–20 सप्ताह में Anomaly स्कैन और 24–28 सप्ताह में शुगर (OGTT) जांच करवाएं।']}]},
+{t:'तीसरी तिमाही (28–40 सप्ताह): मस्तिष्क विकास व प्रसव की तैयारी',s:[
+{h:'1. आधुनिक पोषण (रोजाना +450 अतिरिक्त कैलोरी)',b:['एसिडिटी से बचने के लिए दिन में 5–6 बार थोड़ा-थोड़ा भोजन करें और रात का खाना सोने से 2 घंटे पहले खा लें। पैरों की ऐंठन रोकने के लिए केला, नारियल पानी, पालक, मेवे व रागी लें।']},
+{h:'2. सोने की मुद्रा, व्यायाम व शिशु की हलचल',b:['रोज 20–30 मिनट हल्की सैर, दीवार के सहारे हल्के स्क्वॉट्स और सोने से पहले पिंडलियों की स्ट्रेचिंग करें। शिशु तक भरपूर रक्त प्रवाह के लिए हमेशा बाईं करवट (Left side) सोएं।','भोजन के बाद 2 घंटे में बच्चे की कम से कम 10 हलचल गिनें। 32–36 सप्ताह में Growth स्कैन करवाएं।']}]},
+{t:'गर्भावस्था में क्या न करें (जरूरी सावधानियां)',s:[
+{h:'1. वर्जित खाद्य पदार्थ व दवाएं',b:['कच्चा दूध, कच्चे अंडे, अधपका मांस/मछली, अधिक कच्चा पपीता/अनानास, बेकरी मिठाइयां, कोल्ड्रिंक्स, तंबाखू व शराब से पूरी तरह दूर रहें। चाय-कॉफी 1–2 छोटे कप तक सीमित रखें।','डॉक्टर से पूछे बिना कोई दर्द निवारक गोली या काढ़ा न लें। चक्कर या पेट दर्द होने पर व्यायाम तुरंत रोक दें।']}]}]}
 };
 const $=id=>document.getElementById(id);
 function setL(l){L=l;['en','mr','hi'].forEach(x=>$('l-'+x).classList.toggle('on',x===l));render()}
 function setT(t){T=t;render()}
-function render(){
-  const d=D[L],c=d.cards[T];
-  $('hTitle').textContent=d.ht;$('hSub').textContent=d.hs;
-  $('bOne').textContent=d.b1;$('bAll').textContent=d.b2;$('fNote').textContent=d.fn;
-  $('tBar').innerHTML=d.tabs.map((x,i)=>`<button class="tbtn ${i===T?'on':''}" onclick="setT(${i})">${x}</button>`).join('');
-  $('cTitle').textContent=c.t;
-  $('cBody').innerHTML=c.s.map(sec=>`<div class="sec"><h3>${sec.h}</h3><ul>${sec.b.map(li=>`<li>${li}</li>`).join('')}</ul></div>`).join('');
-  $('wBox').innerHTML=d.warn;
-}
-function fmtCard(c){return`*${c.t}*\n`+c.s.map(sec=>`\n*${sec.h}*\n`+sec.b.map(li=>`• ${li}`).join('\n')).join('\n')}
-function sendWA(all){
-  const d=D[L],plainW=d.warn.replace(/<[^>]+>/g,'');
-  const body=all?d.cards.map(fmtCard).join('\n\n────────────────\n\n'):fmtCard(d.cards[T]);
-  const msg=`*${d.ht}*\n\n${body}\n\n⚠️ ${plainW}`;
-  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
-}
+function render(){const d=D[L],c=d.cards[T];$('hTitle').textContent=d.ht;$('hSub').textContent=d.hs;$('bOne').textContent=d.b1;$('bAll').textContent=d.b2;$('fNote').textContent=d.fn;$('tBar').innerHTML=d.tabs.map((x,i)=>`<button class="tbtn ${i===T?'on':''}" onclick="setT(${i})">${x}</button>`).join('');$('cTitle').textContent=c.t;$('cBody').innerHTML=c.s.map(sec=>`<div class="sec"><h3>${sec.h}</h3><ul>${sec.b.map(li=>`<li>${li}</li>`).join('')}</ul></div>`).join('');$('wBox').innerHTML=d.warn}
+function fmt(c){return`*${c.t}*\n`+c.s.map(sec=>`\n*${sec.h}*\n`+sec.b.map(li=>`• ${li}`).join('\n')).join('\n')}
+function sendWA(all){const d=D[L],w=d.warn.replace(/<[^>]+>/g,''),b=all?d.cards.map(fmt).join('\n\n──────────\n\n'):fmt(d.cards[T]);window.open('https://wa.me/?text='+encodeURIComponent(`*${d.ht}*\n\n${b}\n\n⚠️ ${w}`),'_blank')}
 render();
 </script>
 </body>

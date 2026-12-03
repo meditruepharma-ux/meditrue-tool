@@ -2,196 +2,193 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Women's Care & Fertility Assistant | Meditrue Pharmaceuticals</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>Women's Care & Fertility Assistant</title>
 <style>
-:root{--p:#0f766e;--pd:#115e59;--pl:#f0fdfa;--wa:#16a34a;--bg:#f1f5f9;--c:#fff;--t:#0f172a;--m:#475569;--b:#cbd5e1}
+:root{--p:#0f766e;--pd:#115e59;--pl:#f0fdfa;--wa:#16a34a;--bg:#e2e8f0;--c:#fff;--t:#0f172a;--m:#475569;--b:#cbd5e1}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-body{background:var(--bg);color:var(--t);line-height:1.45;padding-bottom:30px}
-.wrap{max-width:520px;margin:0 auto;padding:11px}
-.hdr{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;padding:14px;border-radius:14px;margin-bottom:10px}
-.badge-top{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;background:rgba(255,255,255,.18);padding:3px 8px;border-radius:99px;margin-bottom:4px}
-.hdr h1{font-size:18.5px;font-weight:700}.hdr p{font-size:12px;opacity:.92;margin-top:2px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#e2e8f0;padding:5px;border-radius:12px;margin-bottom:10px}
-.tbtn,.lbtn{border:none;background:transparent;color:var(--m);font-size:13px;font-weight:600;padding:9px 5px;border-radius:9px;cursor:pointer}
-.tbtn.on,.lbtn.on{background:var(--c);color:var(--pd);box-shadow:0 2px 5px rgba(0,0,0,.08)}
-.lbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;background:#e2e8f0;padding:5px;border-radius:10px;margin-bottom:10px}
-.pnl{display:none}.pnl.on{display:block}
-.card{background:var(--c);border-radius:14px;padding:13px;border:1px solid #e2e8f0;margin-bottom:10px}
-.card.hl{border:2px solid var(--p)}
-.ctitle{font-size:14.5px;font-weight:700;color:var(--pd);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.fg{margin-bottom:8px}
-label{display:block;font-size:12px;font-weight:600;color:var(--m);margin-bottom:3px}
-input{width:100%;min-height:40px;padding:8px 10px;border:1px solid var(--b);border-radius:10px;font-size:15px;background:#f8fafc;color:var(--t)}
-.hbox{background:var(--pl);border:1px solid #99f6e4;border-radius:11px;padding:9px 11px;margin:7px 0 8px;display:flex;justify-content:space-between;align-items:center}
-.hlbl{font-size:11px;font-weight:600;color:var(--pd)}.hval{font-size:17.5px;font-weight:800;color:var(--pd)}
-.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-top:2px;background:#e0f2fe;color:#0369a1}
-.ok{background:#dcfce7;color:#166534}.warn{background:#fef3c7;color:#92400e}.bad{background:#fee2e2;color:#991b1b}
-.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #e2e8f0;font-size:13px;gap:8px}
-.row:last-child{border:none}.row span:first-child{color:var(--m)}.row span:last-child{font-weight:700;text-align:right}
-.glist{padding-left:16px;font-size:13.5px}.glist li{margin-bottom:7px}
-.rflag{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:8px 10px;border-radius:9px;font-size:12.5px;margin-top:7px}
-.btn-wa{width:100%;min-height:44px;background:var(--wa);color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px}
-.btn-sec{background:#e2e8f0;color:var(--t);border:none;border-radius:8px;padding:7px 10px;font-size:12px;font-weight:600;cursor:pointer}
-.ftr{text-align:center;margin-top:14px;font-size:12px;color:var(--m)}.ftr strong{color:var(--pd)}
-.lnk{margin-top:8px;font-size:13px;font-weight:600;color:#0284c7;text-decoration:underline;background:none;border:none;cursor:pointer}
-.gbox{display:none;margin-top:10px;text-align:left;background:#fff;border:1px solid var(--b);border-radius:12px;padding:11px}
-.gbox.open{display:block}
-.note{font-size:11.5px;color:var(--m);background:#f8fafc;padding:8px;border-radius:8px;margin-top:7px}
+body{background:var(--bg);color:var(--t);line-height:1.5;padding:10px 12px 30px}
+.wrap{max-width:760px;margin:0 auto}
+.hdr{background:linear-gradient(135deg,#115e59,#0f766e);color:#fff;padding:15px 18px;border-radius:15px;margin-bottom:9px}
+.hdr span{font-size:10.5px;font-weight:800;background:rgba(255,255,255,.18);padding:3px 9px;border-radius:99px;text-transform:uppercase}
+.hdr h1{font-size:19.5px;margin:6px 0 2px;font-weight:800}.hdr p{font-size:12.5px;opacity:.92}
+.nav{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;background:#cbd5e1;padding:5px;border-radius:12px;margin-bottom:10px}
+.nbtn{border:none;background:transparent;padding:9px 6px;border-radius:9px;font-size:13px;font-weight:800;color:#334155;cursor:pointer}
+.nbtn.on{background:#fff;color:var(--pd);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card{background:var(--c);border-radius:15px;padding:15px;box-shadow:0 2px 8px rgba(0,0,0,.05);display:none}
+.card.on{display:block}
+.ct{font-size:16.5px;font-weight:800;color:var(--pd);margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+label{display:block;font-size:12px;font-weight:700;color:var(--m);margin-bottom:3px}
+input,select{width:100%;padding:9px 10px;border:1.5px solid var(--b);border-radius:9px;font-size:14.5px;background:#fff}
+.res{background:var(--pl);border:1.5px solid #99f6e4;border-radius:11px;padding:11px 13px;margin:8px 0}
+.res strong{font-size:20px;color:var(--pd)}
+.srow{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f5f9;font-size:13.5px}
+.wabtn{width:100%;border:none;background:var(--wa);color:#fff;padding:12px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;margin-top:10px}
+.wabtn.alt{background:#0f172a;margin-top:7px}
+.lbar{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#f1f5f9;padding:5px;border-radius:10px;margin-bottom:8px}
+.lbtn{border:none;background:transparent;padding:7px;border-radius:8px;font-size:14px;font-weight:800;color:var(--m);cursor:pointer}
+.lbtn.on{background:var(--pd);color:#fff}
+.tbar{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-bottom:9px}
+.tbtn{border:1.5px solid var(--b);background:#fff;padding:7px 5px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer}
+.tbtn.on{background:var(--pl);border-color:var(--p);color:var(--pd)}
+.sec{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid var(--p);border-radius:9px;padding:10px 12px;margin-bottom:8px}
+.sec h4{font-size:14px;font-weight:800;color:var(--pd);margin-bottom:4px}
+.sec ul{padding-left:16px;font-size:13.5px;color:#1e293b}.sec li{margin-bottom:3px}
+.warn{background:#fef2f2;border:1.5px solid #fecaca;border-left:4px solid #dc2626;border-radius:9px;padding:10px 12px;margin-top:8px;font-size:13px;color:#7f1d1d}
+.foot{text-align:center;font-size:11.5px;color:var(--m);margin-top:12px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="hdr">
-    <div class="badge-top" id="cBadge">Chair-Side Clinical Utility</div>
-    <h1 id="cTitle">Women's Care &amp; Fertility Assistant</h1>
-    <p id="cSub">Instant Antenatal, PCOS, Ovulation &amp; Patient Guides</p>
-  </header>
-  <nav class="tabs">
-    <button class="tbtn on" id="b-anc" onclick="go('anc')">Antenatal &amp; Scans</button>
-    <button class="tbtn" id="b-pcos" onclick="go('pcos')">PCOS &amp; Metabolic</button>
-    <button class="tbtn" id="b-ovul" onclick="go('ovul')">Ovulation &amp; hCG</button>
-    <button class="tbtn" id="b-guides" onclick="go('guides')">Patient Guides</button>
-  </nav>
-  <section id="p-anc" class="pnl on">
-    <div class="card">
-      <div class="ctitle"><span>Antenatal &amp; Scan Planner</span><button class="btn-sec" onclick="rstAnc()">Reset</button></div>
-      <div class="grid2">
-        <div class="fg"><label>Last Menstrual Period (LMP)</label><input type="date" id="ancLmp" onchange="cAnc()"></div>
-        <div class="fg"><label>Cycle Length (Days)</label><input type="number" id="ancCyc" value="28" min="21" max="45" oninput="cAnc()"></div>
-      </div>
-      <div class="hbox">
-        <div><div class="hlbl">Gestational Age</div><div class="hval" id="rGA">--</div><span class="tag" id="rTrim">Trimester --</span></div>
-        <div style="text-align:right"><div class="hlbl">Expected Delivery (EDD)</div><div class="hval" id="rEDD">--</div></div>
-      </div>
-      <div class="row"><span>NT / NB Scan (11–13+6 wks)</span><span id="rNT">--</span></div>
-      <div class="row"><span>Anomaly / TIFFA Scan (18–20 wks)</span><span id="rAnom">--</span></div>
-      <div class="row"><span>GDM / OGTT Screening (24–28 wks)</span><span id="rGDM">--</span></div>
-      <div class="row"><span>Growth &amp; Doppler (32–36 wks)</span><span id="rGrw">--</span></div>
-      <div class="fg" style="margin-top:8px;margin-bottom:0"><label>Patient First Name (Optional)</label><input type="text" id="ancPt" placeholder="e.g. Sneha"></div>
-      <button class="btn-wa" onclick="wAnc()">Share Antenatal Slip + Trimester Guide</button>
+  <div class="hdr"><span>Chair-Side Clinical Utility</span><h1>Women's Care & Fertility Assistant</h1><p>Instant Antenatal, PCOS, Ovulation & Patient Care Guides</p></div>
+  <div class="nav">
+    <button class="nbtn on" id="n-0" onclick="tab(0)">Antenatal & Scans</button>
+    <button class="nbtn" id="n-1" onclick="tab(1)">PCOS & Metabolic</button>
+    <button class="nbtn" id="n-2" onclick="tab(2)">Ovulation & hCG</button>
+    <button class="nbtn" id="n-3" onclick="tab(3)">Patient Guides</button>
+  </div>
+
+  <div class="card on" id="c-0">
+    <div class="ct"><span>Antenatal & Scan Planner</span><button onclick="resetANC()" style="border:none;background:#e2e8f0;padding:4px 9px;border-radius:7px;font-size:12px;font-weight:700">Reset</button></div>
+    <div class="r2">
+      <div><label>Last Menstrual Period (LMP)</label><input type="date" id="lmp" onchange="calcANC()"></div>
+      <div><label>Cycle Length (Days)</label><input type="number" id="cyc" value="28" min="21" max="45" onchange="calcANC()"></div>
     </div>
-  </section>
-  <section id="p-pcos" class="pnl">
-    <div class="card">
-      <div class="ctitle"><span>PCOS &amp; Insulin Resistance Scorer</span></div>
-      <div class="grid2">
-        <div class="fg"><label>Weight (kg)</label><input type="number" id="pWt" value="64" step="0.1" oninput="cPcos()"></div>
-        <div class="fg"><label>Height (cm)</label><input type="number" id="pHt" value="156" step="0.5" oninput="cPcos()"></div>
-        <div class="fg"><label>Fasting Glucose (mg/dL)</label><input type="number" id="pGlu" value="96" oninput="cPcos()"></div>
-        <div class="fg"><label>Fasting Insulin (µIU/mL)</label><input type="number" id="pIns" value="14.5" step="0.1" oninput="cPcos()"></div>
-      </div>
-      <div class="grid2">
-        <div class="hbox" style="flex-direction:column;align-items:flex-start;margin:4px 0"><div class="hlbl">Asian-Indian BMI</div><div class="hval" id="rBMI">--</div><span class="tag warn" id="bBMI">--</span></div>
-        <div class="hbox" style="flex-direction:column;align-items:flex-start;margin:4px 0"><div class="hlbl">HOMA-IR Score</div><div class="hval" id="rHoma">--</div><span class="tag warn" id="bHoma">--</span></div>
-      </div>
-      <div class="row"><span>Ideal Weight (BMI 18.5–22.9)</span><span id="rIdl">--</span></div>
-      <div class="note">Asian-Indian BMI: Normal 18.5–22.9, Overweight 23.0–24.9, Obese ≥25.0. HOMA-IR ≥2.0 indicates early insulin resistance.</div>
-      <button class="btn-wa" onclick="wPcos()">Share PCOS Summary + Diet Guide</button>
+    <div class="res" id="ancRes">Select LMP date above to calculate Gestational Age, EDD & Scan Dates.</div>
+    <div id="scanList"></div>
+    <label style="margin-top:8px">Patient Name (Optional)</label>
+    <input id="pName" placeholder="e.g. Sneha">
+    <button class="wabtn" onclick="waANC()">📲 Share Antenatal Slip on WhatsApp</button>
+  </div>
+
+  <div class="card" id="c-1">
+    <div class="ct"><span>PCOS & Insulin Resistance (HOMA-IR)</span></div>
+    <div class="r2">
+      <div><label>Fasting Glucose (mg/dL)</label><input type="number" id="fGlu" placeholder="e.g. 92" oninput="calcPCOS()"></div>
+      <div><label>Fasting Insulin (µIU/mL)</label><input type="number" id="fIns" placeholder="e.g. 14" oninput="calcPCOS()"></div>
     </div>
-  </section>
-  <section id="p-ovul" class="pnl">
-    <div class="card">
-      <div class="ctitle"><span>Ovulation &amp; Beta-hCG Planner</span></div>
-      <div class="grid2">
-        <div class="fg"><label>First Day of Last Period</label><input type="date" id="ovLmp" onchange="cOvul()"></div>
-        <div class="fg"><label>Cycle Length (Days)</label><input type="number" id="ovCyc" value="28" min="21" max="45" oninput="cOvul()"></div>
-      </div>
-      <div class="hbox">
-        <div><div class="hlbl">Peak Fertile Window</div><div class="hval" id="rFert" style="font-size:15px">--</div></div>
-        <div style="text-align:right"><div class="hlbl">Est. Ovulation</div><div class="hval" id="rOv" style="font-size:15px">--</div></div>
-      </div>
-      <div class="row"><span>Earliest Serum Beta-hCG Test</span><span id="rBhcg">--</span></div>
-      <div class="row"><span>Earliest Home Urine Test (UPT)</span><span id="rUpt">--</span></div>
-      <div class="row"><span>Next Expected Period</span><span id="rNxt">--</span></div>
-      <button class="btn-wa" onclick="wOvul()">Share Fertility Dates + Preconception Guide</button>
+    <div class="r2">
+      <div><label>Day 2/3 LH (mIU/mL)</label><input type="number" id="lh" placeholder="e.g. 12.5" oninput="calcPCOS()"></div>
+      <div><label>Day 2/3 FSH (mIU/mL)</label><input type="number" id="fsh" placeholder="e.g. 5.2" oninput="calcPCOS()"></div>
     </div>
-  </section>
-  <section id="p-guides" class="pnl">
+    <div class="res" id="pcosRes">Enter values above to calculate HOMA-IR & LH:FSH ratio.</div>
+  </div>
+
+  <div class="card" id="c-2">
+    <div class="ct"><span>Ovulation Window & Beta-hCG Doubling</span></div>
+    <div class="r2">
+      <div><label>First Beta-hCG (mIU/mL)</label><input type="number" id="h1" placeholder="e.g. 420" oninput="calcHCG()"></div>
+      <div><label>Second Beta-hCG (mIU/mL)</label><input type="number" id="h2" placeholder="e.g. 950" oninput="calcHCG()"></div>
+    </div>
+    <label>Hours Between Both Tests</label>
+    <input type="number" id="hrs" value="48" oninput="calcHCG()">
+    <div class="res" id="hcgRes">Enter serial Beta-hCG values to check 48-hour rise & doubling time.</div>
+  </div>
+
+  <div class="card" id="c-3">
+    <div class="ct"><span>Pregnancy Care, Nutrition & Exercise Guide</span></div>
     <div class="lbar">
-      <button class="lbtn on" id="lg-en" onclick="setL('en')">English</button>
-      <button class="lbtn" id="lg-mr" onclick="setL('mr')">मराठी</button>
-      <button class="lbtn" id="lg-hi" onclick="setL('hi')">हिंदी</button>
+      <button class="lbtn on" id="l-en" onclick="setL('en')">English</button>
+      <button class="lbtn" id="l-mr" onclick="setL('mr')">मराठी</button>
+      <button class="lbtn" id="l-hi" onclick="setL('hi')">हिंदी</button>
     </div>
-    <div class="card" id="g-anc"><div class="ctitle"><span id="gt-anc"></span></div><div id="gb-anc"></div><button class="btn-sec" style="width:100%;margin-top:8px" onclick="wGuide('anc',$('gt-anc').textContent)">Send This Guide on WhatsApp</button></div>
-    <div class="card" id="g-pcos"><div class="ctitle"><span id="gt-pcos"></span></div><div id="gb-pcos"></div><button class="btn-sec" style="width:100%;margin-top:8px" onclick="wGuide('pcos',$('gt-pcos').textContent)">Send This Guide on WhatsApp</button></div>
-    <div class="card" id="g-ovul"><div class="ctitle"><span id="gt-ovul"></span></div><div id="gb-ovul"></div><button class="btn-sec" style="width:100%;margin-top:8px" onclick="wGuide('ovul',$('gt-ovul').textContent)">Send This Guide on WhatsApp</button></div>
-    <div class="card" id="g-pnc"><div class="ctitle"><span id="gt-pnc"></span></div><div id="gb-pnc"></div><button class="btn-sec" style="width:100%;margin-top:8px" onclick="wGuide('pnc',$('gt-pnc').textContent)">Send This Guide on WhatsApp</button></div>
-    <div class="note" id="g-note"></div>
-  </section>
-  <footer class="ftr">
-    <div>Patient Awareness &amp; Clinical Utility Initiative by</div>
-    <div><strong>Meditrue Pharmaceuticals</strong></div>
-    <button class="lnk" id="togBtn" onclick="togGen()">Personalize Link for a Doctor</button>
-    <div class="gbox" id="genBox">
-      <div class="ctitle" style="font-size:14px">Generate Custom Doctor URL</div>
-      <div class="fg"><label>Doctor or Clinic Name</label><input type="text" id="drIn" placeholder="e.g. Dr. Pratibha Chavan - Galaxy Hospital" oninput="mkUrl()"></div>
-      <div class="fg"><label>Ready-to-Share Personalized Link</label><input type="text" id="drOut" readonly></div>
-      <button class="btn-wa" style="min-height:40px;font-size:13.5px;margin-top:4px" onclick="cpUrl()">Copy Personalized Link</button>
-      <div id="cpMsg" style="display:none;color:#15803d;font-size:12px;font-weight:700;margin-top:6px">Copied! Paste into Doctor's WhatsApp.</div>
-    </div>
-  </footer>
+    <div class="tbar" id="tBar"></div>
+    <h3 id="gTitle" style="font-size:15.5px;color:var(--pd);margin-bottom:8px"></h3>
+    <div id="gBody"></div>
+    <div class="warn" id="gWarn"></div>
+    <button class="wabtn" onclick="waGuide(false)" id="bOne">📲 Share This Section on WhatsApp</button>
+    <button class="wabtn alt" onclick="waGuide(true)" id="bAll">📋 Share Complete 3-Trimester Guide</button>
+  </div>
+
+  <div class="foot">Patient Awareness & Clinical Utility Initiative • Always follow your gynecologist's advice.</div>
 </div>
 <script>
-let dr="",lg="en",A={},P={},O={};
-const $=id=>document.getElementById(id),base=()=>location.origin+location.pathname;
-const gUrl=k=>{const u=new URLSearchParams();if(dr)u.set("dr",dr);if(k)u.set("guide",k);if(lg!=="en")u.set("lang",lg);const s=u.toString();return s?base()+"?"+s:base();};
-const pD=s=>{if(!s)return null;const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d,12,0,0);};
-const add=(d,n)=>{const c=new Date(d);c.setDate(c.getDate()+n);return c;};
-const fD=d=>d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
-const fS=d=>d.toLocaleDateString("en-IN",{day:"2-digit",month:"short"});
-const inD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-const G={
-  en:{
-    t:["1. Pregnancy Care, Comfort & Red-Flag Guide","2. PCOS & Insulin Balance Lifestyle","3. Preconception & Fertility Checklist","4. Post-Delivery & Lactation Care"],
-    b:[
-      ["Trimester 1 (Wks 1–13): Take prescribed prenatal tablets daily. Eat dry snacks before rising for nausea, include greens & dals, and do NT scan (11–13+6 wks).","Trimester 2 (Wks 14–27): Eat daily protein & iron foods (dal, paneer, curd, sprouts, nuts, eggs) with prescribed tablets. Do Anomaly Scan (18–20 wks) & GDM test (24–28 wks).","Trimester 3 (Wks 28–40): Stay hydrated, sleep on your left side, stretch calves before bed, and do Growth & Doppler scan (32–36 wks).","Tablet & Comfort Tips: Keep a 2-hour gap between iron tablets and tea, coffee, or milk. Have an early, light dinner for acidity and fiber + water for constipation."],
-      ["Balanced Indian Plate: Pair chapati or rice with dal, curd, paneer, or sabzi so blood sugar rises slowly.","15-Min Post-Meal Walk: Walk briskly for 10–15 mins after lunch and dinner to support insulin balance.","90-Day Consistency: Egg follicles take ~90 days to mature. Daily nutrition, sleep before 11 PM, and prescribed therapy work over 3–6 months."],
-      ["90-Day Preparation: Egg & sperm maturation take 75–90 days. Balanced diet, healthy weight, and prescribed preconception care 3 months prior support healthy conception.","Testing Window: Wait until your scheduled Beta-hCG or missed-period date before testing.","Partner Health: Avoid smoking, alcohol, late nights, and excess heat to protect sperm quality."],
-      ["Postnatal Nutrition: Drink plenty of water and include dals, paneer, curd, greens, dates, and nuts/seeds for recovery & lactation.","Rest & Follow-Up: Rest when baby sleeps, continue prescribed postnatal tablets, and complete your 6-week checkup."]
-    ],
-    rf:["Contact Clinic Immediately If You Notice","Vaginal bleeding/spotting, severe headache with blurred vision, sudden face/hand swelling, or reduced baby movements in Trimester 3."],
-    n:"Educational diet & lifestyle checklist only. Always follow your doctor's prescription."
-  },
-  mr:{
-    t:["१. गरोदरपणातील काळजी, आहार आणि महत्त्वाची लक्षणे","२. PCOS आणि इन्सुलिन संतुलन जीवनशैली","३. गर्भधारणेपूर्वीची तयारी (Preconception)","४. प्रसूतीनंतरची काळजी आणि स्तनपान"],
-    b:[
-      ["पहिला तिमाही (१–१३ आठवडे): डॉक्टरांची औषधे रोज घ्या. मळमळीसाठी सकाळी कोरडा खाऊ खा, पालेभाज्या व डाळी घ्या आणि ११–१३+६ आठवड्यांत NT स्कॅन करा.","दुसरा तिमाही (१४–२७ आठवडे): रोज प्रथिने व लोहयुक्त आहार (डाळ, पनीर, दही, कडधान्ये, सुकामेवा, अंडी) घ्या. १८–२० आठवड्यांत ॲनॉमली स्कॅन व २४–२८ आठवड्यांत शुगर तपासणी करा.","तिसरा तिमाही (२८–४० आठवडे): भरपूर पाणी प्या, डाव्या कुशीवर झोपा, झोपण्यापूर्वी पायांचे स्ट्रेचिंग करा आणि ३२–३६ आठवड्यांत ग्रोथ स्कॅन करा.","औषध व दैनंदिन उपाय: लोहाच्या गोळ्या आणि चहा, कॉफी किंवा दुधात २ तासांचे अंतर ठेवा. ॲसिडिटीसाठी रात्री लवकर व हलके जेवण घ्या."],
-      ["संतुलित भारतीय आहार: चपाती किंवा भातासोबत डाळ, दही, पनीर किंवा भाजी घ्या.","जेवणानंतर १५ मिनिटे चालणे: दुपारच्या व रात्रीच्या जेवणानंतर १०–१५ मिनिटे झपझप चाला.","९० दिवसांचे सातत्य: स्त्रीबीज तयार होण्यास ~९० दिवस लागतात. नियमित आहार, रात्री ११ पूर्वी झोप व डॉक्टरांचे उपचार ३–६ महिने सुरू ठेवा."],
-      ["९० दिवसांची पूर्वतयारी: स्त्रीबीज व शुक्राणू परिपक्व होण्यास ७५–९० दिवस लागतात. ३ महिने आधीपासून संतुलित आहार व डॉक्टरांची औषधे घ्या.","तपासणीची योग्य वेळ: डॉक्टरांनी सांगितलेल्या Beta-hCG किंवा पाळी चुकल्याच्या तारखेपर्यंत थांबा.","जोडीदाराची काळजी: धूम्रपान, मद्यपान, जागरण व अतिउष्णता टाळा."],
-      ["पोषक आहार व पाणी: दूध वाढीसाठी भरपूर पाणी, डाळी, पनीर, दही, पालेभाज्या, खजूर व सुकामेवा घ्या.","विश्रांती व औषधे: बाळाच्या झोपेनुसार विश्रांती घ्या, प्रसूतीनंतरची औषधे व ६ आठवड्यांची तपासणी पूर्ण करा."]
-    ],
-    rf:["तात्काळ डॉक्टरांशी संपर्क साधा","योनीमार्गे रक्तस्त्राव, तीव्र डोकेदुखी किंवा अंधुक दिसणे, चेहरा व हातांवर अचानक सूज येणे, किंवा तिसऱ्या तिमाहीत बाळाची हालचाल कमी जाणवणे."],
-    n:"ही माहिती केवळ आहार व जीवनशैली मार्गदर्शनासाठी आहे. नेहमी आपल्या डॉक्टरांच्या सल्ल्यानुसारच औषधे घ्या."
-  },
-  hi:{
-    t:["१. गर्भावस्था देखभाल, आहार और जरूरी संकेत","२. PCOS और इंसुलिन संतुलन जीवनशैली","३. गर्भधारण से पहले की तैयारी (Preconception)","४. प्रसव के बाद देखभाल और स्तनपान"],
-    b:[
-      ["पहली तिमाही (१–१३ सप्ताह): डॉक्टर की दवाइयाँ रोज़ लें। मतली के लिए सुबह सूखा नाश्ता लें, हरी सब्ज़ियाँ व दाल खाएँ और ११–१३+६ सप्ताह में NT स्कैन करवाएँ।","दूसरी तिमाही (१४–२७ सप्ताह): रोज़ प्रोटीन व आयरन युक्त आहार (दाल, पनीर, दही, अंकुरित अनाज, सूखे मेवे, अंडे) लें। १८–२० सप्ताह में एनोमली स्कैन व २४–२८ सप्ताह में शुगर जाँच करवाएँ।","तीसरी तिमाही (२८–४० सप्ताह): भरपूर पानी पिएँ, बाईं करवट सोएँ, सोने से पहले पैरों की स्ट्रेचिंग करें और ३२–३६ सप्ताह में ग्रोथ स्कैन करवाएँ।","दवा व रोज़मर्रा के उपाय: आयरन की गोली और चाय, कॉफ़ी या दूध के बीच २ घंटे का अंतर रखें। एसिडिटी से बचने के लिए रात का खाना जल्दी व हल्का लें।"],
-      ["संतुलित भारतीय थाली: रोटी या चावल के साथ दाल, दही, पनीर या सब्ज़ी ज़रूर लें।","खाने के बाद १५ मिनट टहलें: दोपहर और रात के खाने के बाद १०–१५ मिनट तेज़ चलें।","९० दिनों की नियमितता: अंडाणु को परिपक्व होने में ~९० दिन लगते हैं। सही आहार, रात ११ बजे से पहले नींद और डॉक्टर की दवा ३–६ महीने जारी रखें।"],
-      ["९० दिनों की तैयारी: अंडाणु व शुक्राणु के विकास में ७५–९० दिन लगते हैं। ३ महीने पहले से संतुलित आहार और डॉक्टर की दवाइयाँ लें।","जाँच का सही समय: डॉक्टर द्वारा बताई Beta-hCG या पीरियड मिस होने की तारीख़ तक प्रतीक्षा करें।","पार्टनर की सेहत: धूम्रपान, शराब, देर रात जागने और अधिक गर्मी से बचें।"],
-      ["पोषक आहार और पानी: रिकवरी व स्तनपान के लिए भरपूर पानी, दाल, पनीर, दही, हरी सब्ज़ियाँ और सूखे मेवे लें।","आराम और दवाइयाँ: बच्चे की नींद के साथ आराम करें और डॉक्टर द्वारा दी गई दवाइयाँ व ६ सप्ताह की जाँच पूरी करें।"]
-    ],
-    rf:["तुरंत डॉक्टर से संपर्क करें","योनि से रक्तस्राव, तेज़ सिरदर्द या धुंधला दिखना, चेहरे/हाथों पर अचानक सूजन, या तीसरी तिमाही में बच्चे की हलचल कम महसूस होना।"],
-    n:"यह जानकारी केवल आहार और जीवनशैली मार्गदर्शन के लिए है। हमेशा अपने डॉक्टर की सलाह के अनुसार ही दवाइयाँ लें।"
-  }
+const $=id=>document.getElementById(id),fmtD=d=>d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+function tab(i){[0,1,2,3].forEach(x=>{$('n-'+x).classList.toggle('on',x===i);$('c-'+x).classList.toggle('on',x===i)})}
+function addD(d,n){const r=new Date(d);r.setDate(r.getDate()+n);return r}
+function resetANC(){$('lmp').value='';$('cyc').value=28;$('pName').value='';$('ancRes').innerHTML='Select LMP date above to calculate Gestational Age, EDD & Scan Dates.';$('scanList').innerHTML=''}
+function calcANC(){
+  const v=$('lmp').value;if(!v)return;
+  const lmp=new Date(v+'T00:00:00'),now=new Date();now.setHours(0,0,0,0);
+  const adj=(parseInt($('cyc').value)||28)-28,days=Math.floor((now-lmp)/864e5);
+  const w=Math.floor(days/7),d=days%7,edd=addD(lmp,280+adj),tri=w<14?'Trimester 1 (0–13 wks)':w<28?'Trimester 2 (14–27 wks)':'Trimester 3 (28–40 wks)';
+  $('ancRes').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><div><small>Gestational Age</small><br><strong>${w}W ${d}D</strong><br><small>${tri}</small></div><div style="text-align:right"><small>Expected Delivery (EDD)</small><br><strong>${fmtD(edd)}</strong></div></div>`;
+  const sc=[['NT / NB Scan (11–13+6 wks)',77+adj,97+adj],['Anomaly / TIFFA Scan (18–20 wks)',126+adj,140+adj],['GDM / OGTT Screening (24–28 wks)',168+adj,196+adj],['Growth & Doppler (32–36 wks)',224+adj,252+adj]];
+  $('scanList').innerHTML=sc.map(s=>`<div class="srow"><span>${s[0]}</span><strong>${fmtD(addD(lmp,s[1]))} – ${fmtD(addD(lmp,s[2]))}</strong></div>`).join('');
+}
+function waANC(){
+  if(!$('lmp').value){alert('Please select LMP date first.');return}
+  const nm=$('pName').value.trim(),txt=$('ancRes').innerText.replace(/\n+/g,' | '),sc=[...document.querySelectorAll('#scanList .srow')].map(r=>'• '+r.innerText.replace('\n',': ')).join('\n');
+  window.open('https://wa.me/?text='+encodeURIComponent(`*Antenatal & Scan Schedule*${nm?'\nPatient: *'+nm+'*':''}\n${txt}\n\n*Upcoming Scans:*\n${sc}`),'_blank');
+}
+function calcPCOS(){
+  const g=parseFloat($('fGlu').value),i=parseFloat($('fIns').value),l=parseFloat($('lh').value),f=parseFloat($('fsh').value);
+  let out=[];
+  if(g&&i){const h=(g*i)/405;out.push(`HOMA-IR: <strong>${h.toFixed(2)}</strong> (${h>=2.5?'Insulin Resistance Likely':h>=1.9?'Early IR':'Normal < 1.9'})`)}
+  if(l&&f){const r=l/f;out.push(`LH : FSH Ratio: <strong>${r.toFixed(2)} : 1</strong> (${r>=2?'Elevated (PCOS Pattern)':'Normal'})`)}
+  if(out.length)$('pcosRes').innerHTML=out.join('<br>');
+}
+function calcHCG(){
+  const a=parseFloat($('h1').value),b=parseFloat($('h2').value),t=parseFloat($('hrs').value)||48;
+  if(!a||!b||a<=0||b<=0)return;
+  const pct=((b-a)/a)*100,r48=(Math.pow(b/a,48/t)-1)*100,dt=(t*Math.log(2))/Math.log(b/a);
+  $('hcgRes').innerHTML=`48-Hr Change: <strong>${r48>=0?'+':''}${r48.toFixed(1)}%</strong> (${pct>=53?'Normal Viable Rise ≥ 53%':'Suboptimal / Needs Correlation'})<br>Doubling Time: <strong>${dt>0?dt.toFixed(1)+' hrs':'Declining'}</strong>`;
+}
+let L='en',T=0;
+const D={
+en:{ht:'Pregnancy Care, Nutrition & Exercise Guide',b1:'📲 Share This Section on WhatsApp',b2:'📋 Share Complete 3-Trimester Guide',
+tabs:['1st Trimester (1–13 Wks)','2nd Trimester (14–27 Wks)','3rd Trimester (28–40 Wks)','Avoid & Red Flags'],
+warn:'<b>Immediate Doctor Contact (Warning Signs):</b> Vaginal bleeding/spotting, fluid leakage, severe headache with blurred vision, sudden swelling of face/hands, high fever, burning urination, or reduced baby movements in the 3rd trimester.',
+cards:[
+{t:'1st Trimester (Weeks 1–13): Foundation & Nausea Care',s:[
+{h:'1. Modern Nutrition (+0 Extra Calories Needed)',b:['"Eating for two" is a myth in the first 3 months; keep calories normal while focusing on folate- & choline-rich foods (spinach, methi, sprouted moong/matki, lentils, curd, soaked almonds, walnuts).','Eat small meals every 2.5–3 hrs to stabilize blood sugar and ease morning sickness. Keep dry snacks (roasted chana, khakhra, toast) beside your bed before standing up.']},
+{h:'2. Safe Exercise & Checkups',b:['Walk 20–25 mins daily at a comfortable pace + 5 mins deep breathing & pelvic floor (Kegel) squeezes. Avoid overheating, heavy lifting, or exhaustion.','Drink 8–10 glasses of fluids between meals. Complete your NT/NB scan at 11–13+6 weeks.']}]},
+{t:'2nd Trimester (Weeks 14–27): Rapid Growth & Bone Building',s:[
+{h:'1. Modern Nutrition (+350 Extra Calories/Day)',b:['Target 65–75 g daily protein (thick dal, paneer, curd, tofu, sprouts, soy, peanuts, pumpkin/sesame seeds, eggs/fish) as baby\'s skeleton and maternal blood volume expand.','Pair iron-rich foods (greens, halim, dates, legumes) with Vitamin C (lemon, amla). Keep tea, coffee, and milk at least 2 hours away from iron meals or prescribed supplements.']},
+{h:'2. Safe Exercise & Scans (ACOG Guidelines)',b:['Do 25–30 mins brisk walking or prenatal yoga (Cat-Cow, Butterfly pose, pelvic tilts) 5 days/week. After 16–20 weeks, avoid exercises lying flat on your back.','Complete your Anomaly/TIFFA scan (18–20 wks) and GDM/OGTT sugar test (24–28 wks).']}]},
+{t:'3rd Trimester (Weeks 28–40): Brain Growth & Birth Prep',s:[
+{h:'1. Modern Nutrition (+450 Extra Calories/Day)',b:['Eat 5–6 small meals daily and finish dinner 2 hrs before sleep to prevent acidity. Include magnesium- & potassium-rich foods (banana, coconut water, spinach, nuts, pumpkin seeds, ragi) to prevent night calf cramps.']},
+{h:'2. Sleep Posture, Exercise & Baby Movements',b:['Continue gentle 20–30 min walks, supported wall squats, and bedtime calf stretches. Always sleep on your LEFT side with a pillow between your knees for optimal placental blood flow.','Count baby movements after meals (at least 10 movements in 2 hrs). Do Growth/Doppler scan at 32–36 wks.']}]},
+{t:'Foods & Habits to Strictly Avoid',s:[
+{h:'1. Unsafe Foods & Medicines',b:['Avoid raw/unpasteurized milk, raw/half-cooked eggs, undercooked meat/fish, excess raw papaya/pineapple, sugary sodas, alcohol, and tobacco. Limit tea/coffee to 1–2 small cups daily.','Never take any painkiller, herbal powder, or unprescribed medicine without asking your gynecologist. Stop exercise immediately if dizzy, breathless, or having cramps/bleeding.']}]}]},
+mr:{ht:'गरोदरपणातील काळजी, आहार आणि सुरक्षित व्यायाम मार्गदर्शिका',b1:'📲 हा भाग WhatsApp वर पाठवा',b2:'📋 संपूर्ण ३ तिमाही मार्गदर्शिका पाठवा',
+tabs:['पहिली तिमाही (१–१३ आठवडे)','दुसरी तिमाही (१४–२७ आठवडे)','तिसरी तिमाही (२८–४० आठवडे)','काय टाळावे व धोक्याची लक्षणे'],
+warn:'<b>तात्काळ डॉक्टरांशी संपर्क साधा:</b> योनीमार्गे रक्तस्त्राव/डाग, पाणी जाणे, तीव्र डोकेदुखी किंवा अंधुक दिसणे, चेहरा व हातांवर अचानक सूज, जास्त ताप, लघवीला जळजळ किंवा तिसऱ्या तिमाहीत बाळाची हालचाल कमी जाणवल्यास त्वरित भेटा.',
+cards:[
+{t:'पहिली तिमाही (१–१३ आठवडे): पायाभरणी आणि मळमळीची काळजी',s:[
+{h:'१. आधुनिक आहारशास्त्र (+० अतिरिक्त कॅलरीज)',b:['पहिल्या ३ महिन्यांत "दोन जणांचे जेवण" नको; पालक, मेथी, मोड आलेले मूग/मटकी, डाळी, दही, ताक, भिजवलेले बदाम व अक्रोड घ्या.','मळमळ टाळण्यासाठी दर २.५–३ तासांनी थोडे-थोडे खा आणि सकाळी उठण्यापूर्वी भाजलेले चणे, खाकरा किंवा टोस्टचे २–३ घास घ्या.']},
+{h:'२. सुरक्षित व्यायाम व तपासण्या',b:['दररोज २०–२५ मिनिटे संथ चाला व ५ मिनिटे दीर्घ श्वसन (प्राणायाम) आणि Kegel व्यायाम करा. जड वस्तू उचलणे व अतिथकवा टाळा.','दिवसभरात ८–१० ग्लास पाणी/ताक/नारळपाणी प्या. ११–१३+६ आठवड्यांत NT/NB स्कॅन पूर्ण करा.']}]},
+{t:'दुसरी तिमाही (१४–२७ आठवडे): बाळाची वाढ व हाडांची मजबुती',s:[
+{h:'१. आधुनिक आहारशास्त्र (दररोज +३५० अतिरिक्त कॅलरीज)',b:['दररोज ६५–७५ ग्रॅम प्रथिने घ्या: घट्ट वरण, पनीर, दही, सोयाबीन, कडधान्ये, शेंगदाणे, भोपळ्याच्या/तिळाच्या बिया (मांसाहारी असल्यास अंडी/मासे).','लोहयुक्त अन्नासोबत (पालेभाज्या, अळीव, खजूर) लिंबू/आवळा घ्या. चहा, कॉफी व दूध जेवणापासून किंवा लोह गोळ्यांपासून २ तास दूर ठेवा.']},
+{h:'२. सुरक्षित व्यायाम व तपासण्या',b:['आठवड्यातून ५ दिवस २५–३० मिनिटे चाला किंवा मार्जारासन व बद्धकोनासन करा. १६–२० आठवड्यांनंतर पाठीवर सपाट झोपून व्यायाम टाळा.','१८–२० आठवड्यांत Anomaly स्कॅन व २४–२८ आठवड्यांत शुगर (OGTT) तपासणी करा.']}]},
+{t:'तिसरी तिमाही (२८–४० आठवडे): मेंदूचा विकास व प्रसूतीची तयारी',s:[
+{h:'१. आधुनिक आहारशास्त्र (दररोज +४५० अतिरिक्त कॅलरीज)',b:['अ‍ॅसिडिटी टाळण्यासाठी दिवसभरात ५–६ वेळा थोडे-थोडे जेवा आणि रात्री झोपण्यापूर्वी २ तास आधी जेवण घ्या. पोटऱ्यांचे गोळे टाळण्यासाठी केळी, नारळपाणी, पालक, सुकामेवा व नाचणी घ्या.']},
+{h:'२. झोपण्याची पद्धत, व्यायाम व बाळाची हालचाल',b:['दररोज २०–३० मिनिटे संथ चाला, भिंतीच्या आधारे हलके स्क्वॅट्स व झोपण्यापूर्वी पायांचे स्ट्रेचिंग करा. बाळाला उत्तम रक्तपुरवठा होण्यासाठी नेहमी डाव्या कुशीवर (Left side) झोपा.','जेवणानंतर २ तासांत बाळाच्या किमान १० हालचाली मोजा. ३२–३६ आठवड्यांत Growth स्कॅन करा.']}]},
+{t:'गरोदरपणात काय टाळावे (महत्त्वाची पथ्ये)',s:[
+{h:'१. टाळायचे अन्नपदार्थ व औषधे',b:['कच्चे दूध, कच्ची अंडी, अर्धवट शिजवलेले मांस/मासे, अति कच्ची पपई/अननस, बेकरीचे गोड पदार्थ, कोल्ड्रिंक्स, तंबाखू व मद्यपान पूर्णपणे टाळा. चहा-कॉफी १–२ लहान कपपर्यंत मर्यादित ठेवा.','डॉक्टरांच्या सल्ल्याशिवाय कोणतीही वेदनाशामक गोळी किंवा काढा घेऊ नका. चक्कर किंवा पोटात दुखल्यास व्यायाम थांबवा.']}]}]},
+hi:{ht:'गर्भावस्था देखभाल, पोषण और सुरक्षित व्यायाम मार्गदर्शिका',b1:'📲 यह भाग WhatsApp पर भेजें',b2:'📋 पूरी 3-तिमाही गाइड भेजें',
+tabs:['पहली तिमाही (1–13 सप्ताह)','दूसरी तिमाही (14–27 सप्ताह)','तीसरी तिमाही (28–40 सप्ताह)','क्या न करें व खतरे के संकेत'],
+warn:'<b>तुरंत डॉक्टर से संपर्क करें:</b> योनि से रक्तस्राव/धब्बे, पानी रिसाव, तेज सिरदर्द या धुंधला दिखना, चेहरे/हाथों में अचानक सूजन, तेज बुखार, पेशाब में जलन या तीसरी तिमाही में बच्चे की हलचल कम महसूस होने पर तुरंत दिखाएं।',
+cards:[
+{t:'पहली तिमाही (1–13 सप्ताह): नींव और मिचली की देखभाल',s:[
+{h:'1. आधुनिक पोषण (+0 अतिरिक्त कैलोरी)',b:['पहले 3 महीनों में "दो लोगों का खाना" जरूरी नहीं; पालक, मेथी, अंकुरित मूंग/चना, दालें, दही, छाछ, भीगे बादाम व अखरोट लें।','मिचली से बचने के लिए हर 2.5–3 घंटे में थोड़ा-थोड़ा खाएं और सुबह उठने से पहले भुने चने, खाखरा या टोस्ट के 2–3 कौर लें।']},
+{h:'2. सुरक्षित व्यायाम व जांच',b:['रोज 20–25 मिनट टहलें और 5 मिनट गहरी सांस (प्राणायाम) व Kegel व्यायाम करें। भारी वजन व अत्यधिक थकान से बचें।','दिन में 8–10 गिलास तरल पदार्थ लें। 11–13+6 सप्ताह में NT/NB स्कैन करवाएं।']}]},
+{t:'दूसरी तिमाही (14–27 सप्ताह): तेज विकास व हड्डियों की मजबूती',s:[
+{h:'1. आधुनिक पोषण (रोजाना +350 अतिरिक्त कैलोरी)',b:['रोज 65–75 ग्राम प्रोटीन लें: गाढ़ी दाल, पनीर, दही, सोयाबीन, अंकुरित अनाज, मूंगफली, कद्दू/तिल के बीज (मांसाहारी हैं तो अंडे/मछली)।','आयरन युक्त भोजन (हरी सब्जियां, खजूर, दालें) के साथ नींबू/आंवला लें। चाय, कॉफी व दूध भोजन या आयरन की गोलियों से 2 घंटे दूर रखें।']},
+{h:'2. सुरक्षित व्यायाम व जांच',b:['सप्ताह में 5 दिन 25–30 मिनट तेज चलें या मार्जरासन व बद्धकोनासन करें। 16–20 सप्ताह के बाद पीठ के बल सीधे लेटकर व्यायाम न करें।','18–20 सप्ताह में Anomaly स्कैन और 24–28 सप्ताह में शुगर (OGTT) जांच करवाएं।']}]},
+{t:'तीसरी तिमाही (28–40 सप्ताह): मस्तिष्क विकास व प्रसव की तैयारी',s:[
+{h:'1. आधुनिक पोषण (रोजाना +450 अतिरिक्त कैलोरी)',b:['एसिडिटी से बचने के लिए दिन में 5–6 बार थोड़ा-थोड़ा भोजन करें और रात का खाना सोने से 2 घंटे पहले खा लें। पैरों की ऐंठन रोकने के लिए केला, नारियल पानी, पालक, मेवे व रागी लें।']},
+{h:'2. सोने की मुद्रा, व्यायाम व शिशु की हलचल',b:['रोज 20–30 मिनट हल्की सैर, दीवार के सहारे हल्के स्क्वॉट्स और सोने से पहले पिंडलियों की स्ट्रेचिंग करें। शिशु तक भरपूर रक्त प्रवाह के लिए हमेशा बाईं करवट (Left side) सोएं।','भोजन के बाद 2 घंटे में बच्चे की कम से कम 10 हलचल गिनें। 32–36 सप्ताह में Growth स्कैन करवाएं।']}]},
+{t:'गर्भावस्था में क्या न करें (जरूरी सावधानियां)',s:[
+{h:'1. वर्जित खाद्य पदार्थ व दवाएं',b:['कच्चा दूध, कच्चे अंडे, अधपका मांस/मछली, अधिक कच्चा पपीता/अनानास, बेकरी मिठाइयां, कोल्ड्रिंक्स, तंबाखू व शराब से पूरी तरह दूर रहें। चाय-कॉफी 1–2 छोटे कप तक सीमित रखें।','डॉक्टर से पूछे बिना कोई दर्द निवारक गोली या काढ़ा न लें। चक्कर या पेट दर्द होने पर व्यायाम तुरंत रोक दें।']}]}]}
 };
-function setL(l){lg=G[l]?l:"en";document.querySelectorAll(".lbtn").forEach(b=>b.classList.remove("on"));$("lg-"+lg).classList.add("on");const d=G[lg];["anc","pcos","ovul","pnc"].forEach((k,i)=>{$("gt-"+k).textContent=d.t[i];const h=`<ul class="glist">${d.b[i].map(x=>{const p=x.split(": ");return `<li><b>${p[0]}:</b> ${p.slice(1).join(": ")}</li>`;}).join("")}</ul>`;$("gb-"+k).innerHTML=i===0?h+`<div class="rflag"><b>${d.rf[0]}:</b> ${d.rf[1]}</div>`:h;});$("g-note").textContent=d.n;}
-function go(k){document.querySelectorAll(".tbtn").forEach(b=>b.classList.remove("on"));document.querySelectorAll(".pnl").forEach(p=>p.classList.remove("on"));if($("b-"+k))$("b-"+k).classList.add("on");if($("p-"+k))$("p-"+k).classList.add("on");}
-function rstAnc(){const t=new Date();t.setHours(12,0,0,0);$("ancLmp").value=inD(t);$("ancCyc").value=28;cAnc();}
-function cAnc(){const lmp=pD($("ancLmp").value),cyc=+$("ancCyc").value||28;if(!lmp)return;const t=new Date();t.setHours(12,0,0,0);const eff=add(lmp,cyc-28),edd=add(eff,280),days=Math.round((t-eff)/864e5);let ga="Pre-conception",tr="Not yet pregnant";if(days>=0){const w=Math.floor(days/7),d=days%7;ga=`${w}W ${d}D`;tr=w<14?"Trimester 1 (0–13 wks)":w<28?"Trimester 2 (14–27 wks)":"Trimester 3 (28–40 wks)";}A={ga,tr,edd:fD(edd),nt:`${fS(add(eff,77))} – ${fD(add(eff,97))}`,anom:`${fS(add(eff,126))} – ${fD(add(eff,140))}`,gdm:`${fS(add(eff,168))} – ${fD(add(eff,196))}`};$("rGA").textContent=ga;$("rTrim").textContent=tr;$("rEDD").textContent=A.edd;$("rNT").textContent=A.nt;$("rAnom").textContent=A.anom;$("rGDM").textContent=A.gdm;$("rGrw").textContent=`${fS(add(eff,224))} – ${fD(add(eff,252))}`;}
-function cPcos(){const wt=+$("pWt").value,ht=+$("pHt").value,glu=+$("pGlu").value,ins=+$("pIns").value;if(wt>0&&ht>0){const hm=ht/100,bmi=wt/(hm*hm),b=$("bBMI");let cat="Normal",cls="ok";if(bmi<18.5){cat="Underweight";cls="warn";}else if(bmi>=25){cat="Obese";cls="bad";}else if(bmi>=23){cat="Overweight";cls="warn";}$("rBMI").textContent=bmi.toFixed(1)+" kg/m²";b.className="tag "+cls;b.textContent=cat;const idl=`${(18.5*hm*hm).toFixed(1)} – ${(22.9*hm*hm).toFixed(1)} kg`;$("rIdl").textContent=idl;P.bmi=bmi.toFixed(1)+" kg/m² ("+cat+")";P.idl=idl;}if(glu>0&&ins>0){const hm=(glu*ins)/405,hb=$("bHoma");let hcat="Optimal",hcls="ok";if(hm>=3){hcat="Significant IR";hcls="bad";}else if(hm>=2){hcat="Early IR";hcls="warn";}$("rHoma").textContent=hm.toFixed(2);hb.className="tag "+hcls;hb.textContent=hcat;P.homa=hm.toFixed(2)+" ("+hcat+")";}}
-function cOvul(){const lmp=pD($("ovLmp").value),cyc=+$("ovCyc").value||28;if(!lmp)return;const ov=add(lmp,cyc-14);O={fw:`${fS(add(ov,-4))} – ${fD(add(ov,1))}`,ov:fD(ov),bh:fD(add(ov,11)),up:fD(add(ov,14)),nx:fD(add(lmp,cyc))};$("rFert").textContent=O.fw;$("rOv").textContent=O.ov;$("rBhcg").textContent=O.bh;$("rUpt").textContent=O.up;$("rNxt").textContent=O.nx;}
-const sendWA=m=>window.open("https://wa.me/?text="+encodeURIComponent(m),"_blank");
-function wAnc(){const p=$("ancPt").value.trim();sendWA(`${p?`Dear *${p}*,`:"Hello,"}\nYour *Antenatal & Scan Schedule*:\n${dr?`*Clinic:* ${dr}\n`:""}• *Stage:* ${A.ga} (${A.tr})\n• *EDD:* ${A.edd}\n• *NT Scan:* ${A.nt}\n• *Anomaly Scan:* ${A.anom}\n• *GDM Sugar Check:* ${A.gdm}\n\n*Read Pregnancy Care & Diet Guide:*\n${gUrl("anc")}`);}
-function wPcos(){sendWA(`Hello,\nYour *PCOS & Metabolic Summary*:\n${dr?`*Clinic:* ${dr}\n`:""}• *BMI:* ${P.bmi}\n• *Ideal Weight:* ${P.idl}\n• *HOMA-IR:* ${P.homa}\n\n*Read PCOS Lifestyle Guide:*\n${gUrl("pcos")}`);}
-function wOvul(){sendWA(`Hello,\nYour *Fertility & Cycle Dates*:\n${dr?`*Clinic:* ${dr}\n`:""}• *Fertile Window:* ${O.fw}\n• *Est. Ovulation:* ${O.ov}\n• *Beta-hCG Test:* ${O.bh}\n• *Home UPT:* ${O.up}\n\n*Read Preconception Checklist:*\n${gUrl("ovul")}`);}
-function wGuide(k,t){sendWA(`Hello,\n${dr?`Shared by *${dr}*\n`:""}Read your *${t}*:\n${gUrl(k)}`);}
-function togGen(){const b=$("genBox");b.classList.toggle("open");if(b.classList.contains("open"))b.scrollIntoView({behavior:"smooth"});}
-function mkUrl(){const n=$("drIn").value.trim(),u=new URLSearchParams();if(n)u.set("dr",n);$("drOut").value=u.toString()?base()+"?"+u.toString():base();}
-function cpUrl(){const el=$("drOut");el.select();el.setSelectionRange(0,99999);if(navigator.clipboard)navigator.clipboard.writeText(el.value);document.execCommand("copy");$("cpMsg").style.display="block";setTimeout(()=>$("cpMsg").style.display="none",3000);}
-window.addEventListener("DOMContentLoaded",()=>{const q=new URLSearchParams(location.search),d=q.get("dr"),g=q.get("guide"),l=q.get("lang");if(d&&d.trim()){dr=d.trim();$("cTitle").textContent=dr;$("cSub").textContent="Women's Care & Fertility Assistant";$("drIn").value=dr;}setL(l||"en");mkUrl();const t=new Date();t.setHours(12,0,0,0);$("ancLmp").value=inD(add(t,-60));$("ovLmp").value=inD(add(t,-10));cAnc();cPcos();cOvul();if(g){go("guides");$("cBadge").textContent="Patient Care Guide";$("togBtn").style.display="none";if($("g-"+g)){$("g-"+g).classList.add("hl");$("g-"+g).scrollIntoView({behavior:"smooth"});}}});
+function setL(l){L=l;['en','mr','hi'].forEach(x=>$('l-'+x).classList.toggle('on',x===l));renderG()}
+function setT(t){T=t;renderG()}
+function renderG(){const d=D[L],c=d.cards[T];$('bOne').textContent=d.b1;$('bAll').textContent=d.b2;$('tBar').innerHTML=d.tabs.map((x,i)=>`<button class="tbtn ${i===T?'on':''}" onclick="setT(${i})">${x}</button>`).join('');$('gTitle').textContent=c.t;$('gBody').innerHTML=c.s.map(sec=>`<div class="sec"><h4>${sec.h}</h4><ul>${sec.b.map(li=>`<li>${li}</li>`).join('')}</ul></div>`).join('');$('gWarn').innerHTML=d.warn}
+function fmtG(c){return`*${c.t}*\n`+c.s.map(sec=>`\n*${sec.h}*\n`+sec.b.map(li=>`• ${li}`).join('\n')).join('\n')}
+function waGuide(all){const d=D[L],w=d.warn.replace(/<[^>]+>/g,''),b=all?d.cards.map(fmtG).join('\n\n──────────\n\n'):fmtG(d.cards[T]);window.open('https://wa.me/?text='+encodeURIComponent(`*${d.ht}*\n\n${b}\n\n⚠️ ${w}`),'_blank')}
+renderG();
 </script>
 </body>
 </html>
